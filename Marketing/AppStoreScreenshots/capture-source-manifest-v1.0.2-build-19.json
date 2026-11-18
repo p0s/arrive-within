@@ -28,7 +28,7 @@
     "Marketing/AppStoreScreenshots/scripts/physical-capture-provenance.ts",
     "Marketing/AppStoreScreenshots/scripts/physical-report-validators"
   ],
-  "source_revision": "38dc727b56f9eb616d52482f2a6a525bdd70bd0a199d008c3f89f22ec411fa91",
+  "source_revision": "f227be9a12fb786e04bc689fc0ee845809454c59c21aacc8f01aa2ed1de9dd72",
   "files": [
     {
       "path": "Apps/ArriveWithin/Resources/AppIcon.icon/Assets/living-shoot.png",
@@ -192,8 +192,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/AppTheme.swift",
-      "bytes": 6176,
-      "sha256": "c2f0f57bcf0a99c8350661391dc59a9a10949d28821ee6f6d4a84eb1c3c711e9"
+      "bytes": 6947,
+      "sha256": "21cc77ba754a7f69991d037f6b195fd5e559adcd243326700c1fd1887dabf893"
     },
     {
       "path": "Apps/ArriveWithin/Sources/ArriveWithinApp.swift",
@@ -202,13 +202,13 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/GardenView.swift",
-      "bytes": 8993,
-      "sha256": "cb29188e4596b61e773f07e6cb7e871d736bc7b8d74a14660a7946036a38a8da"
+      "bytes": 10364,
+      "sha256": "ba1125bc45ca6bb5950f0258edfde9958f2f0f1e9506c4e22a2249cc08880d84"
     },
     {
       "path": "Apps/ArriveWithin/Sources/GardenWebView.swift",
-      "bytes": 15902,
-      "sha256": "077d98e747bc06e0b3d0121432367fdcb1a6f3de3d3420d573889c9d47bd3752"
+      "bytes": 16548,
+      "sha256": "565d2f488c1e5c6487d84ba834a7545cdcb8b5623e07fa54393891b3348b7eb9"
     },
     {
       "path": "Apps/ArriveWithin/Sources/GuidedCaptionTimeline.swift",
@@ -342,8 +342,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Tests/ArriveWithinUITests/ArriveWithinUITests.swift",
-      "bytes": 71150,
-      "sha256": "0bc4cd62bd6a43762b4f8e857b2378b12257587cb0f73d59891e25d78904eee7"
+      "bytes": 72603,
+      "sha256": "aef29f4645cb27b5cc49b5037be41da638d71227b042a79380994704f956f9cf"
     },
     {
       "path": "Apps/ArriveWithin/Tests/ArriveWithinUITests/ArriveWithinVerificationUITests.swift",
@@ -2333,12 +2333,12 @@
     {
       "path": "Renderer/dist/renderer-manifest.json",
       "bytes": 389,
-      "sha256": "bf13a3267e23b5756a9d5e8aaf0c992ae494a8041ae828a98600ff4c8a895d0c"
+      "sha256": "991065daffbfe2d32973c8d814c9bf104e50792795e08fe35ab4fe526421e562"
     },
     {
       "path": "Renderer/dist/renderer.js",
-      "bytes": 780612,
-      "sha256": "2171967a308946be0a552439eef705fd3b1e53305666fbfa68f90feaab20add1"
+      "bytes": 780651,
+      "sha256": "c94eeeccac5c6dcaa5d05368eda17884f73767d2d39e79ec8c81276812f3bbc1"
     },
     {
       "path": "docs/qa/verification-profile.json",

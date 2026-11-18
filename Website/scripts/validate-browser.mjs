@@ -127,7 +127,8 @@ async function inspectRoute(browser, route, viewport) {
   await page.keyboard.press("Tab");
   const skipLinkWorks = await page.evaluate(() => document.activeElement.matches(".skip-link") && getComputedStyle(document.activeElement).clipPath === "none");
   await page.keyboard.press("Enter");
-  if (!skipLinkWorks || new URL(page.url()).hash !== "#main") throw new Error(`${route}/${viewport.id}: keyboard skip link failed`);
+  const skipTarget = await page.evaluate(() => location.hash);
+  if (!skipLinkWorks || skipTarget !== "#main") throw new Error(`${route}/${viewport.id}: keyboard skip link failed`);
   await page.locator(".brand-mark").first().evaluate(async (element) => {
     await /** @type {HTMLImageElement} */ (element).decode();
   });

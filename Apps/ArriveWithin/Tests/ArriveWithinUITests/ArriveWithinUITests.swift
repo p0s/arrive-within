@@ -326,6 +326,38 @@ final class ArriveWithinUITests: XCTestCase {
     try app.performAccessibilityAudit()
   }
 
+  func testLiveGardenOverlayKeepsContrastWhenAppearanceAndPhaseDiffer() throws {
+    for (appearance, clockFixture) in [("light", "dusk-v1"), ("dark", "day-v1")] {
+      let app = XCUIApplication()
+      app.launchArguments = [
+        "-ui-test-reset",
+        "-ui-test-seed", "424242",
+        "-ui-test-capture-provenance",
+        "-ui-test-marketing-clock", clockFixture,
+        "-ui-test-\(appearance)-appearance",
+      ]
+      app.launch()
+
+      XCTAssertTrue(app.buttons["onboarding.explore"].waitForExistence(timeout: 8))
+      app.buttons["onboarding.explore"].tap()
+      XCTAssertTrue(app.staticTexts["garden.stage"].waitForExistence(timeout: 8))
+      XCTAssertTrue(app.webViews["garden.renderer.ready"].waitForExistence(timeout: 8))
+      // Day and stage stay readable status; no separator glyph is drawn as its own text element.
+      XCTAssertTrue(app.staticTexts["Day 0 of 30"].exists)
+      XCTAssertFalse(app.staticTexts["·"].exists)
+      // The clock fixture requires the hidden provenance element, which is not product text.
+      try app.performAccessibilityAudit(for: .contrast) { issue in
+        issue.element?.identifier == "marketing.capture.provenance"
+      }
+
+      let screenshot = XCTAttachment(screenshot: app.screenshot())
+      screenshot.name = "Live garden overlay — \(appearance) appearance at \(clockFixture)"
+      screenshot.lifetime = .keepAlways
+      add(screenshot)
+      app.terminate()
+    }
+  }
+
   func testIPadAccessibilityTypeKeepsSidebarAndPracticeReachable() throws {
     let app = XCUIApplication()
     app.launchArguments = [

@@ -1,6 +1,6 @@
 # ADR 0015: Offer three practice actions to Siri and Shortcuts
 
-Status: accepted by the owner on 2026-11-04; source implemented; hosted adapter tests and Release and beta-SDK metadata checks pass locally; iOS 27 system tests and physical evidence pending
+Status: accepted by the owner on 2026-11-04; source implemented; hosted adapter tests pass locally on iPhone and iPad simulators, and Release and beta-SDK metadata checks pass locally; iOS 27 system tests and physical evidence pending. In the iPad simulator run the app's App Shortcut parameter update could not reach the system service, so shortcut registration remains unproven.
 
 ## Context
 

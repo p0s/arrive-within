@@ -5,6 +5,7 @@ import SwiftUI
 struct GardenView: View {
   let model: AppModel
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.colorScheme) private var systemColorScheme
   @Environment(\.horizontalSizeClass) private var horizontalSizeClass
   @Environment(\.locale) private var locale
   @Environment(\.scenePhase) private var scenePhase
@@ -15,6 +16,18 @@ struct GardenView: View {
 
   private var usesNativeFallback: Bool {
     model.forceNativeGarden || model.rendererFailureMessage != nil
+  }
+
+  private var overlayColorSchemeOverride: ColorScheme? {
+    guard let state = model.gardenState else { return nil }
+    return GardenOverlayAppearance.colorScheme(
+      for: state.localDayPhase,
+      usesNativeFallback: usesNativeFallback
+    )
+  }
+
+  private var overlayColorScheme: ColorScheme {
+    overlayColorSchemeOverride ?? systemColorScheme
   }
 
   var body: some View {
@@ -52,6 +65,7 @@ struct GardenView: View {
     .toolbar(.hidden, for: .navigationBar)
     .toolbarBackground(.ultraThinMaterial, for: .tabBar)
     .toolbarBackground(.visible, for: .tabBar)
+    .toolbarColorScheme(overlayColorSchemeOverride, for: .tabBar)
     .task { await model.updateReduceMotion(effectiveReduceMotion) }
     .animation(AppMotion.gentle(reduceMotion: effectiveReduceMotion), value: usesNativeFallback)
     .onChange(of: reduceMotion) { _, value in
@@ -63,22 +77,23 @@ struct GardenView: View {
   private func overlayControls(state: GardenState) -> some View {
     VStack(spacing: AppTheme.Spacing.compact) {
       HStack(alignment: .center, spacing: AppTheme.Spacing.compact) {
-        HStack(spacing: 6) {
+        // Spacing alone separates day and stage: a separator glyph would still be its own audited text element.
+        HStack(spacing: AppTheme.Spacing.standard) {
           Text(dayLabel(state.journeyDay))
-          Text("·")
-            .accessibilityHidden(true)
           Text(stageTitle(for: state.journeyDay))
             .accessibilityIdentifier("garden.stage")
         }
         .font(.footnote.weight(.semibold))
         .lineLimit(1)
         .minimumScaleFactor(0.82)
-        .foregroundStyle(.primary.opacity(0.88))
+        .accessibleSecondaryText()
         .padding(.horizontal, 12)
         .frame(minHeight: AppTheme.Size.minimumTouchTarget)
         .background {
-          Capsule().fill(.ultraThinMaterial)
+          // Overlay surfaces are opaque, so their own color, never the live scene behind them, backs their text.
+          AdaptiveCapsuleSurface()
         }
+        .environment(\.colorScheme, overlayColorScheme)
 
         Spacer()
 
@@ -87,13 +102,15 @@ struct GardenView: View {
         } label: {
           Image(systemName: "gearshape")
             .font(.body.weight(.semibold))
+            .foregroundStyle(AppTheme.accent(for: overlayColorScheme))
             .frame(
               width: AppTheme.Size.minimumTouchTarget,
               height: AppTheme.Size.minimumTouchTarget
             )
             .background {
-              AdaptiveCircleMaterial(material: .ultraThinMaterial)
+              AdaptiveCircleSurface()
             }
+            .environment(\.colorScheme, overlayColorScheme)
         }
         .keyboardShortcut(",", modifiers: .command)
         .accessibilityLabel(Text("garden.settings"))
@@ -151,8 +168,9 @@ struct GardenView: View {
     }
     .padding(4)
     .background {
-      Capsule().fill(.ultraThinMaterial)
+      AdaptiveCapsuleSurface()
     }
+    .environment(\.colorScheme, overlayColorScheme)
   }
 
   private var fallbackRecoveryControls: some View {
@@ -204,6 +222,16 @@ struct GardenView: View {
     if day == 0 { return "garden.seed.title" }
     if day == 30 { return "garden.mature.title" }
     return "garden.growing.title"
+  }
+}
+
+/// The live renderer draws the local phase whatever the system appearance is, so the controls
+/// over it take that phase's appearance: light over the day sky, dark over dawn, dusk, and night.
+/// The native fallback backdrop follows the system appearance, so its controls keep it (`nil`).
+enum GardenOverlayAppearance {
+  static func colorScheme(for phase: GardenDayPhase?, usesNativeFallback: Bool) -> ColorScheme? {
+    if usesNativeFallback { return nil }
+    return (phase ?? .day) == .day ? .light : .dark
   }
 }
 

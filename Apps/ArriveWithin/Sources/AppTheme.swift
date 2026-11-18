@@ -184,6 +184,34 @@ struct AdaptiveCircleMaterial: View {
   }
 }
 
+struct AdaptiveCircleSurface: View {
+  @Environment(\.colorSchemeContrast) private var contrast
+
+  var body: some View {
+    Circle()
+      .fill(Color(uiColor: .secondarySystemBackground))
+      .overlay {
+        if contrast == .increased || UITestAccessibilityOverrides.increasedContrast {
+          Circle().stroke(.primary.opacity(0.32), lineWidth: 1.5)
+        }
+      }
+  }
+}
+
+struct AdaptiveCapsuleSurface: View {
+  @Environment(\.colorSchemeContrast) private var contrast
+
+  var body: some View {
+    Capsule()
+      .fill(Color(uiColor: .secondarySystemBackground))
+      .overlay {
+        if contrast == .increased || UITestAccessibilityOverrides.increasedContrast {
+          Capsule().stroke(.primary.opacity(0.28), lineWidth: 1.5)
+        }
+      }
+  }
+}
+
 private struct ProminentActionButtonModifier: ViewModifier {
   func body(content: Content) -> some View {
     content
