@@ -3,7 +3,7 @@
   "status": "passed-source-intent",
   "generated_at": null,
   "generation_time_policy": "omitted-for-byte-reproducibility",
-  "source_sha256": "11797f2aaca7e9bab8148d0828a07599dc65aff6738e29c74fb7b6d29c099f6c",
+  "source_sha256": "92d44248151e55b7552b56bb14ea35c5daca32b3e177914560c760efe8750ec7",
   "checks_total": 40,
   "checks_passed": 40,
   "checks_failed": 0,

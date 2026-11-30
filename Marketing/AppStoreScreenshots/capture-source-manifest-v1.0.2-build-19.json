@@ -28,7 +28,7 @@
     "Marketing/AppStoreScreenshots/scripts/physical-capture-provenance.ts",
     "Marketing/AppStoreScreenshots/scripts/physical-report-validators"
   ],
-  "source_revision": "f227be9a12fb786e04bc689fc0ee845809454c59c21aacc8f01aa2ed1de9dd72",
+  "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
   "files": [
     {
       "path": "Apps/ArriveWithin/Resources/AppIcon.icon/Assets/living-shoot.png",
@@ -202,8 +202,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/GardenView.swift",
-      "bytes": 10364,
-      "sha256": "ba1125bc45ca6bb5950f0258edfde9958f2f0f1e9506c4e22a2249cc08880d84"
+      "bytes": 10729,
+      "sha256": "fda22bca8b2da066692af63a5e6d28ef86a4bc4790d45d7295b2ffd41680569e"
     },
     {
       "path": "Apps/ArriveWithin/Sources/GardenWebView.swift",
@@ -217,8 +217,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/GuidedLibraryView.swift",
-      "bytes": 13267,
-      "sha256": "f490e70e253d67eb1a7442af774bdbe94972f446f6600f345c7f62bd80aa557c"
+      "bytes": 12955,
+      "sha256": "69d0f5aa52e55f0c8d36b726a6b34e70b65fde27bc2bc4fce7ebeac7d1a5d600"
     },
     {
       "path": "Apps/ArriveWithin/Sources/JournalAudioController.swift",
@@ -297,8 +297,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/PracticeView.swift",
-      "bytes": 29869,
-      "sha256": "cea425299019577158ebd7f52349d8ac27423c36fda9c07a815a46d36ae38169"
+      "bytes": 30203,
+      "sha256": "c44d330734564829c9799e1263d3b778bd896f8e702ffa5d41fe4336e19dc38c"
     },
     {
       "path": "Apps/ArriveWithin/Sources/PremiumGardenStyles.swift",
@@ -312,8 +312,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/ProductShell.swift",
-      "bytes": 5529,
-      "sha256": "c400291e397fbbe719d5ccfc7ac09201c9cece554fd729b676fd487ea3833894"
+      "bytes": 5662,
+      "sha256": "5ffba1c4d5d4b43c4eaa072a4506d8ddba200c03a5d66ce6af46e41740e50997"
     },
     {
       "path": "Apps/ArriveWithin/Sources/ReminderNotifications.swift",
@@ -342,8 +342,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Tests/ArriveWithinUITests/ArriveWithinUITests.swift",
-      "bytes": 72603,
-      "sha256": "aef29f4645cb27b5cc49b5037be41da638d71227b042a79380994704f956f9cf"
+      "bytes": 74623,
+      "sha256": "13fddee22873919809b5017b04a04c252462d6d89939f8085c8a418f2fa0b2a6"
     },
     {
       "path": "Apps/ArriveWithin/Tests/ArriveWithinUITests/ArriveWithinVerificationUITests.swift",
@@ -2357,8 +2357,8 @@
     },
     {
       "path": "scripts/run_guarded_physical_xcode_tests.sh",
-      "bytes": 3238,
-      "sha256": "927ae7127ed6394db36c8dd1f19b862d801f895fec96ec4115805918625518dd"
+      "bytes": 3691,
+      "sha256": "cca658fceaeb726635cbfa9d7c7d042065ce6a88ba25b4453600c6c2706b2f2d"
     },
     {
       "path": "scripts/run_guarded_xcode_tests.sh",

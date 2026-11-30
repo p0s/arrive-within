@@ -60,6 +60,10 @@ non-pool builds described in ADR-0015; they are not part of this profile.
 
 This meditation app has no trip or location acceptance scenario. Physical-device
 notification delivery, real permission changes, background scheduling, audio and
-Live Activity behavior remain hardware-only proof outside this profile. An empty
+Live Activity behavior remain hardware-only proof outside this profile. The
+guarded physical runner's `intents` scope runs the same App Intents system tests
+on a device with iOS 27 or later, in the same isolated namespace. This scope
+accepts selectors only from `ArriveWithinAppIntentsTests`. It rejects other
+test targets before acquiring the device. Record the result as hardware evidence. An empty
 physical lane means not applicable to this bounded invocation, not hardware
 verification or release approval.

@@ -150,9 +150,11 @@ struct GardenView: View {
             model.selectedSection = section
           }
         } label: {
+          // Titles may wrap at larger text sizes instead of being held to one line, as the iPad sidebar's titles may.
           Label(section.title, systemImage: section.systemImage)
             .font(.subheadline.weight(.semibold))
-            .lineLimit(1)
+            .lineLimit(nil)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, 12)
             .frame(minHeight: AppTheme.Size.minimumTouchTarget)
             .foregroundStyle(section == .garden ? Color.white : Color.primary)
@@ -163,6 +165,8 @@ struct GardenView: View {
             .accessibilityIdentifier("navigation.sidebar.\(section.rawValue)")
         }
         .buttonStyle(.plain)
+        // Declares the whole capsule, not only the drawn icon and title, as the tap target and the accessibility frame.
+        .contentShape([.interaction, .accessibility], Capsule())
         .accessibilityAddTraits(section == .garden ? .isSelected : [])
       }
     }

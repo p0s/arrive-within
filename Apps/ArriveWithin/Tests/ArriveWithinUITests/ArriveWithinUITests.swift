@@ -315,15 +315,62 @@ final class ArriveWithinUITests: XCTestCase {
     app.launch()
 
     XCTAssertTrue(app.buttons["onboarding.explore"].waitForExistence(timeout: 8))
+    // Each audit records every issue it finds, not only the first; any issue still fails the test.
+    continueAfterFailure = true
     try app.performAccessibilityAudit()
+    continueAfterFailure = false
 
     app.buttons["onboarding.explore"].tap()
     XCTAssertTrue(app.staticTexts["garden.nativeFallback.message"].waitForExistence(timeout: 8))
+    continueAfterFailure = true
     try app.performAccessibilityAudit()
+    continueAfterFailure = false
 
     app.buttons["garden.meditate"].tap()
     XCTAssertTrue(app.descendants(matching: .any)["practice.mode"].waitForExistence(timeout: 5))
-    try app.performAccessibilityAudit()
+    continueAfterFailure = true
+    try app.performAccessibilityAudit { issue in
+      var description = issue.detailedDescription
+      if let element = issue.element, element.exists {
+        description += "\n\(element.identifier) \(element.label) \(element.frame)"
+      }
+      let attachment = XCTAttachment(string: description)
+      attachment.name = "Practice accessibility audit issue"
+      self.add(attachment)
+      return false
+    }
+  }
+
+  func testGuidedLibraryContrastWithResultsAndEmptyFavorites() throws {
+    for largeText in [false, true] {
+      let app = XCUIApplication()
+      app.launchArguments = ["-ui-test-reset", "-ui-test-seed", "424242", "-ui-test-native-garden"]
+      if largeText {
+        app.launchArguments += [
+          "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityExtraExtraExtraLarge",
+          "-ui-test-dynamic-type-ax5",
+        ]
+      }
+      app.launch()
+      app.buttons["onboarding.explore"].tap()
+      app.buttons["garden.meditate"].tap()
+      let favorites = app.switches["Favorites only"].firstMatch
+      XCTAssertTrue(favorites.waitForExistence(timeout: 8))
+      let size = largeText ? "AX5" : "Default"
+      continueAfterFailure = true
+      try XCTContext.runActivity(named: "\(size) guided library with results") { _ in
+        try app.performAccessibilityAudit(for: .contrast)
+      }
+      reveal({ favorites.switches.firstMatch }, in: app).tap()
+      let count = app.staticTexts["guided.results.count"]
+      XCTAssertTrue(count.waitForExistence(timeout: 5))
+      XCTAssertEqual(count.label, "0 practices")
+      try XCTContext.runActivity(named: "\(size) guided library with empty favorites") { _ in
+        try app.performAccessibilityAudit(for: .contrast)
+      }
+      continueAfterFailure = false
+      app.terminate()
+    }
   }
 
   func testLiveGardenOverlayKeepsContrastWhenAppearanceAndPhaseDiffer() throws {
