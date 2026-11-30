@@ -34,6 +34,8 @@ The selected six-slide story uses Garden growth, Journey rhythm/milestones, and 
 
 ## Local capture and export
 
+Build 19 has its own historical screenshot receipt. The release validator reads the approved exports from their frozen public Git tree and checks all 24 PNGs and four contact sheets. A source archive can verify the same receipt if it contains those original export bytes. The candidate's capture and export validators check the current matrix.
+
 1. Freeze the app and capture-test inputs. Run `pnpm generate:capture-source-manifest`, include the manifest in a clean signed source commit, then rerun the generator and confirm it makes no change. Use that exact commit and manifest revision for every capture bundle. The app's processed build metadata and each XCTest proof bind to this source.
 
 2. Run the two selected-state tests and two Garden-day tests on each simulator family through the installed simulator pool. Each invocation produces one result bundle with exactly two passing locale tests. The tests select `dusk-v1` or `day-v1` internally; capture time does not depend on the system clock.

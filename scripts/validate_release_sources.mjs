@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { createHash } from "node:crypto";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
@@ -537,6 +537,22 @@ record(
 );
 
 const build19Sets = build19Review.screenshots?.sets ?? [];
+// The signed public source snapshot preserves the exports Apple received for build 19.
+const build19ExportTree = "dc3cced6355945bb556ffc5f471f9655573bea50";
+const hasBuild19ExportTree = spawnSync("git", ["--no-lazy-fetch", "cat-file", "-e", `${build19ExportTree}^{tree}`], { cwd: root }).status === 0;
+
+function build19ExportBytes(directory, filename) {
+  const file = `${directory}/${filename}`;
+  if (hasBuild19ExportTree) {
+    return execFileSync("git", ["--no-lazy-fetch", "cat-file", "blob", `${build19ExportTree}:${file}`], {
+      cwd: root,
+      maxBuffer: 16 * 1024 * 1024,
+    });
+  }
+  // An exported source archive can still prove the receipt if it includes the approved bytes.
+  return readFileSync(pathFromRoot(`Marketing/AppStoreScreenshots/exports/${file}`));
+}
+
 equal("release-train.build19-screenshot-matrix", build19Sets.map((set) => `${set.locale}/${set.device}`).sort(), [
   "de-DE/ipad-13", "de-DE/iphone-6.9", "en-US/ipad-13", "en-US/iphone-6.9",
 ]);
@@ -547,22 +563,25 @@ record(
     && build19Review.screenshots?.apple_md5_sizes_dimensions_order_verified === true
     && build19Sets.length === 4
     && build19Sets.every((set) => {
-      const directory = `Marketing/AppStoreScreenshots/exports/${set.locale}/${set.device}`;
+      const directory = `${set.locale}/${set.device}`;
       const dimensions = set.device === "iphone-6.9" ? [1320, 2868] : [2064, 2752];
-      return set.delivery_state === "COMPLETE"
-        && set.contact_sheet_sha256 === sha256File(`${directory}/_contact-sheet.jpg`)
+      return ["en-US", "de-DE"].includes(set.locale) && ["iphone-6.9", "ipad-13"].includes(set.device)
+        && set.delivery_state === "COMPLETE"
+        && set.contact_sheet_sha256 === sha256Bytes(build19ExportBytes(directory, "_contact-sheet.jpg"))
         && set.items?.length === 6
         && set.items.every((item, index) => {
-          const bytes = readFileSync(pathFromRoot(`${directory}/${item.filename}`));
+          if (!/^\d{2}-[a-z0-9.-]+\.png$/.test(item.filename)) return false;
+          const bytes = build19ExportBytes(directory, item.filename);
           return item.order === index + 1
             && item.filename.startsWith(`${String(index + 1).padStart(2, "0")}-`)
             && item.bytes === bytes.length
             && item.width === dimensions[0] && item.height === dimensions[1]
+            && bytes.length >= 24 && bytes.readUInt32BE(16) === item.width && bytes.readUInt32BE(20) === item.height
             && item.sha256 === sha256Bytes(bytes)
             && item.apple_source_checksum_md5 === createHash("md5").update(bytes).digest("hex");
         });
     }),
-  "the recorded 24-image Apple checksum observation must match the exact approved local PNG bytes and numbered order",
+  "the build-19 Apple receipt must match the approved export bytes, dimensions and numbered order",
 );
 record(
   "release-train.build19-public-boundary",
