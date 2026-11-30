@@ -1,4 +1,4 @@
-export const CURRENT_RENDERER_SOURCE_SHA256 = "c3f8327851c077074f60c7899cdad57f299c52c58fb496870a522f139489d8f4";
+export const CURRENT_RENDERER_SOURCE_SHA256 = "14b4e5a31adaf2789c47ac8ba67bffaf25c12d5cf5475f1632adff6df6741dcc";
 export const CURRENT_GARDEN_SCHEMA_SHA256 = "a73eb83fd1326b3c113663db54005a93024862fa630d8f92a4f3cf1fecc08fee";
 
 export function isExactCurrentRendererArtifact({

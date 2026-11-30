@@ -24,7 +24,7 @@
       "Renderer/src/world-model.ts",
       "Shared/GardenState.schema.json"
     ],
-    "renderer_source_sha256": "c3f8327851c077074f60c7899cdad57f299c52c58fb496870a522f139489d8f4",
+    "renderer_source_sha256": "14b4e5a31adaf2789c47ac8ba67bffaf25c12d5cf5475f1632adff6df6741dcc",
     "garden_state_schema_sha256": "a73eb83fd1326b3c113663db54005a93024862fa630d8f92a4f3cf1fecc08fee",
     "product_state": "safe synthetic GardenState values accepted by the shipping typed bridge and rendered by the real bundled Three.js renderer"
   },
@@ -35,7 +35,7 @@
       "device_scale_factor": 1
     },
     "browser": "chromium",
-    "browser_version": "156.0.8078.79",
+    "browser_version": "158.0.8127.37",
     "playwright_version": "1.61.1",
     "external_network": "blocked",
     "external_requests_observed": 0,
@@ -47,7 +47,7 @@
         "id": "00-seed",
         "label": "Before the first practice",
         "path": "output/frames/01-00-seed.png",
-        "sha256": "b5e344c884e3c1e15639873514402edaa8c66f8415fe4de9711dc321aaeeb933",
+        "sha256": "6fd3d1c1f5b9ade0ea3aae246f39bfbd43525a7c086eaf9d55f334a93779a8f9",
         "state_sha256": "cc05c4ab40d068396493f6a746b0f137f7b8ce4e4353d550e01090bac0d2fb2f",
         "journey_day": 0,
         "highest_milestone": 0
@@ -56,7 +56,7 @@
         "id": "01-roots",
         "label": "Practice day 1 · first permanent growth",
         "path": "output/frames/02-01-roots.png",
-        "sha256": "88f656b6306fbaa0164c1818a0c70496f491eb2c3a3144bd441d6542e3d801c1",
+        "sha256": "33e777da912156b0586e60d790dd43eb4cea0f05d0b4ce65f41b661f0523ade3",
         "state_sha256": "d8d09d5960fdefc4979affec6296b10be20b583318b6b5a14997832e9d138efd",
         "journey_day": 1,
         "highest_milestone": 0
@@ -65,7 +65,7 @@
         "id": "05-water",
         "label": "Practice day 5 · Earth II",
         "path": "output/frames/03-05-water.png",
-        "sha256": "8079d83324df4d8e365aed6a70a4d5737883b9494161c416990acf557217bec7",
+        "sha256": "c8abaef63555892d7617e52e52e649841c8bc2a5a8c09a0368a37f9bf4095af5",
         "state_sha256": "c86bccecbaf6e82f17b07fda2ceeaa255bb76eebd03ccfb7785a2b1bd18dddf4",
         "journey_day": 5,
         "highest_milestone": 2
@@ -74,7 +74,7 @@
         "id": "09-warmth",
         "label": "Practice day 9 · Water I",
         "path": "output/frames/04-09-warmth.png",
-        "sha256": "4e6425aeeeb09755ef45e15321bf20f4359dbd03949389d536f42644558c15c1",
+        "sha256": "59df7a355bf0f1dc33f401a333191a11dc5623193e6cc61897243f03904a23ef",
         "state_sha256": "e2829345f1b102ae2d9a1e8edca09bc78bebb61b3fdb191026366ca5bb7d7727",
         "journey_day": 9,
         "highest_milestone": 4
@@ -83,7 +83,7 @@
         "id": "15-sanctuary",
         "label": "Practice day 15 · Fire I",
         "path": "output/frames/05-15-sanctuary.png",
-        "sha256": "13fba913e1b3a0eec6545eb41dfddf1af1994fecdaa47a0cc684ebe7c400004f",
+        "sha256": "3b9a8f9621087826dcc8b09961d2267db4e36038459fe97df8decfd386f931b5",
         "state_sha256": "c5cec1c8ae690adaacde73a2e63508a02cef518f1412664fb53cf0bf34f47a78",
         "journey_day": 15,
         "highest_milestone": 7
@@ -92,7 +92,7 @@
         "id": "30-living-world",
         "label": "Practice day 30",
         "path": "output/frames/06-30-living-world.png",
-        "sha256": "0ac7193bb1a92b55445c55f07a80b1d673d42143d225505f80179b7d5450cb69",
+        "sha256": "2c573178e3efa0fb831d6327999f605f7a04049a5dac04d1010b56a60f727887",
         "state_sha256": "4e3eb9407b34e676f6b4b040ae77837308e7f6641f9dc848c0164c8ce55186b4",
         "journey_day": 30,
         "highest_milestone": 15
@@ -119,20 +119,20 @@
   },
   "output": {
     "output/garden-growth-v1.mp4": {
-      "bytes": 914989,
-      "sha256": "402d99cf3a44a3ab43400d899b7530569521f10b45f3b6c9c94a40a30435a58e"
+      "bytes": 873893,
+      "sha256": "277a73ce4dbcdb18034289399201a28958abb93fd330ee227c07592db0c892be"
     },
     "output/garden-growth-poster.png": {
-      "bytes": 185843,
-      "sha256": "9728b50c02b1a968c243d32010aad064116b6d3a82f970a46daa5b60a85aeaad"
+      "bytes": 166954,
+      "sha256": "a288415e0a063bd20faab2a7685ba2b01c87039241503ce19b282b4fe75bc200"
     },
     "output/social-preview.png": {
-      "bytes": 206999,
-      "sha256": "9745bcace4b06196db6171229fed0fe97294ed0c480d7805fc24af27c63f2524"
+      "bytes": 193510,
+      "sha256": "e6654d17dcba353ff90e78bf61888e34c28a30949af8f7ed37859a63e094a4d8"
     },
     "output/growth-contact-sheet.jpg": {
-      "bytes": 71638,
-      "sha256": "7f4846f438874fdf1de93432bb7f6f2366cd12f8056c01bc0e437a56058fa244"
+      "bytes": 70164,
+      "sha256": "4a1df81cba7d5612b01273d109dd86fed8fe11c9d13d2a1560ee71ac373cd7ac"
     }
   },
   "rights": {
