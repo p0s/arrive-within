@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { randomBytes, randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { chmod, cp, link, lstat, mkdir, mkdtemp, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -23,6 +23,23 @@ const current = {
   source_manifest_path: "capture-source-manifest-v1.0.2-build-19.json",
   source_manifest_sha256: "2".repeat(64),
 };
+
+function sortedJsonValue(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sortedJsonValue);
+  if (value !== null && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)
+      .map(([key, entry]) => [key, sortedJsonValue(entry)]));
+  }
+  return value;
+}
+
+function canonicalJson(value: unknown): string {
+  const encoded = JSON.stringify(sortedJsonValue(value));
+  if (encoded === undefined) throw new Error("test JSON value could not be encoded");
+  // Match Python json.dumps(..., sort_keys=True, separators=(",", ":")) used by
+  // the native registry, including its default ASCII escaping.
+  return encoded.replace(/[\u007f-\uffff]/g, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
 
 function bundle(device: DeviceId, role: "selected" | "garden-day", hash: string): CaptureResultBundle {
   const tests = [
@@ -127,13 +144,18 @@ async function durableOriginalControls(): Promise<number> {
     temporaryRoot: path.join(base, "temporary-results"),
     originalsRoot: path.join(base, "originals"),
     receiptsRoot: path.join(base, "receipts"),
+    durableStateRoot: path.join(base, "state"),
   };
-  const project = path.join(base, "project");
+  const project = path.join(base, "project-µ");
   const simulatorID = randomUUID().toUpperCase();
   let controls = 0;
   const token = () => `20261106T094449Z-${1000 + controls}-${randomBytes(5).toString("hex")}`;
 
-  async function receipt(id: string, changes: (body: Record<string, any>) => void = () => {}): Promise<string> {
+  async function receipt(
+    id: string,
+    changes: (body: Record<string, any>) => void = () => {},
+    deviceFamily: "iPhone" | "iPad" = "iPhone",
+  ): Promise<string> {
     const container = path.join(roots.originalsRoot, id);
     const result = path.join(container, "original.xcresult");
     const [containerStat, resultStat] = [await lstat(container), await lstat(result)];
@@ -146,7 +168,7 @@ async function durableOriginalControls(): Promise<number> {
       producer: {
         container, container_device: containerStat.dev, container_inode: containerStat.ino,
         owner: project, head: "4".repeat(40), tool_sha256: "1".repeat(64), config_sha256: "2".repeat(64),
-        command_sha256: "3".repeat(64), xctestrun_sha256: null, udid: simulatorID, device_family: "iPhone",
+        command_sha256: "3".repeat(64), xctestrun_sha256: null, udid: simulatorID, device_family: deviceFamily,
       },
     };
     changes(body);
@@ -155,13 +177,18 @@ async function durableOriginalControls(): Promise<number> {
     return file;
   }
 
-  async function original(options: { id?: string; receiptChanges?: (body: Record<string, any>) => void; withReceipt?: boolean } = {}) {
+  async function original(options: {
+    id?: string;
+    receiptChanges?: (body: Record<string, any>) => void;
+    withReceipt?: boolean;
+    deviceFamily?: "iPhone" | "iPad";
+  } = {}) {
     const id = options.id ?? token();
     const container = path.join(roots.originalsRoot, id);
     await mkdir(path.join(container, "original.xcresult"), { recursive: true, mode: 0o700 });
     await chmod(container, 0o700);
     await writeFile(path.join(container, "original.log"), "log\n");
-    const file = options.withReceipt === false ? null : await receipt(id, options.receiptChanges);
+    const file = options.withReceipt === false ? null : await receipt(id, options.receiptChanges, options.deviceFamily);
     return { id, container, result: path.join(container, "original.xcresult"), receipt: file };
   }
 
@@ -171,7 +198,7 @@ async function durableOriginalControls(): Promise<number> {
   }
 
   try {
-    for (const directory of [roots.temporaryRoot, roots.originalsRoot, roots.receiptsRoot, project]) {
+    for (const directory of [roots.temporaryRoot, roots.originalsRoot, roots.receiptsRoot, roots.durableStateRoot, project]) {
       await mkdir(directory, { recursive: true, mode: 0o700 });
     }
 
@@ -187,6 +214,82 @@ async function durableOriginalControls(): Promise<number> {
     assert.throws(() => assertDurableProducerDevice(validReceipt, "iPad", simulatorID), /producer does not match/);
     assert.throws(() => assertDurableProducerDevice(validReceipt, "iPhone", randomUUID().toUpperCase()), /producer does not match/);
     controls += 2;
+
+    const legacyUnmarked = await original({
+      receiptChanges: (body) => {
+        delete body.ctime_ns;
+        delete body.inventory_sha256;
+        delete body.producer.tool_sha256;
+        delete body.producer.config_sha256;
+        delete body.producer.command_sha256;
+        delete body.producer.xctestrun_sha256;
+      },
+    });
+    assert.equal((await resolveSimulatorPoolResult(legacyUnmarked.result, project, roots, undefined)).layout, "durable");
+
+    // The native keep is accepted only with its exact path, registry-row digest,
+    // original inventory, and producer identities. The unmarked original above
+    // remains a valid control.
+    const kept = await original({ deviceFamily: "iPad" });
+    const keptContainer = await lstat(kept.container);
+    const keptLog = await lstat(path.join(kept.container, "original.log"));
+    const keptResult = await lstat(kept.result);
+    const keptInventory = { bytes: 0, entries: 0, sha256: "0".repeat(64) };
+    const keptRow = {
+      completed_at: 1,
+      ctime_ns: 0,
+      device: keptContainer.dev,
+      eligible: true,
+      group: "iPad",
+      hold_overflow: false,
+      holds: ["test-native-retention-hold"],
+      inode: keptContainer.ino,
+      keep: false,
+      kind: "durable_test_original",
+      log: { bytes: keptLog.size, device: keptLog.dev, inode: keptLog.ino },
+      original: {
+        ctime_ns: 0,
+        device: keptResult.dev,
+        inode: keptResult.ino,
+        inventory: keptInventory,
+        inventory_error: null,
+      },
+      outcome: "passed",
+      owner: project,
+      producer: {
+        command_sha256: "3".repeat(64),
+        config_sha256: "2".repeat(64),
+        exit_code: 0,
+        head: "4".repeat(40),
+        resource_locks: [],
+        tool_sha256: "1".repeat(64),
+        xctestrun: null,
+        xctestrun_sha256: null,
+      },
+      schema_version: 1,
+      token: kept.id,
+      udid: simulatorID,
+    };
+    const serializedKeptRow = canonicalJson(keptRow);
+    const marker = {
+      schema_version: 1,
+      kind: "durable_original_keep",
+      path: kept.container,
+      owner: project,
+      record_sha256: createHash("sha256").update(serializedKeptRow).digest("hex"),
+      reason: "synthetic contract test keep",
+      current_original_inventory: keptInventory,
+      matches_producer_inventory: true,
+    };
+    await writeFile(path.join(roots.durableStateRoot, "durable-originals.json"), canonicalJson({ records: { [kept.container]: keptRow } }), { mode: 0o600 });
+    const markerPath = path.join(kept.container, ".storage-keep");
+    await writeFile(markerPath, canonicalJson(marker), { mode: 0o600 });
+    assert.equal((await resolveSimulatorPoolResult(kept.result, project, roots, undefined)).layout, "durable");
+    await writeFile(markerPath, canonicalJson({ ...marker, record_sha256: "f".repeat(64) }), { mode: 0o600 });
+    await rejects(kept.result, /record digest does not match its registry row/);
+    await writeFile(markerPath, canonicalJson({ ...marker, path: path.join(base, "unrelated-original") }), { mode: 0o600 });
+    await rejects(kept.result, /does not match the original path or schema/);
+    controls += 1;
 
     // The older temporary layout and its explicit root confirmation still work.
     const temporary = path.join(roots.temporaryRoot, `${token()}.xcresult`);
@@ -210,10 +313,10 @@ async function durableOriginalControls(): Promise<number> {
     }
     const extra = await original();
     await writeFile(path.join(extra.container, "marker.json"), "{}\n");
-    await rejects(extra.result, /exactly the original bundle and its log/);
+    await rejects(extra.result, /only the original bundle, log, and optional authenticated keep marker/);
     const missingLog = await original();
     await rm(path.join(missingLog.container, "original.log"));
-    await rejects(missingLog.result, /exactly the original bundle and its log/);
+    await rejects(missingLog.result, /only the original bundle, log, and optional authenticated keep marker/);
     const shared = await original();
     await chmod(shared.container, 0o755);
     await rejects(shared.result, /not private to its producer/);
@@ -287,7 +390,7 @@ async function durableOriginalControls(): Promise<number> {
 }
 
 durableOriginalControls().then((controls) => {
-  process.stdout.write(`Simulator bundle contract passed: four exact source-bound iPhone/iPad selected/day xcresults, negative provenance controls, and ${controls} durable-original controls.\n`);
+  process.stdout.write(`Simulator bundle contract passed: four exact source-bound iPhone/iPad selected/day xcresults, native keep-marker acceptance and rejection controls, and ${controls} durable-original controls.\n`);
 }).catch((error: unknown) => {
   process.stderr.write(`${error instanceof Error ? error.stack ?? error.message : String(error)}\n`);
   process.exitCode = 1;
