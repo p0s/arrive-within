@@ -8,8 +8,8 @@
   "theme": "forest-twilight",
   "width": 1320,
   "height": 2868,
-  "renderer": "Playwright Chromium element screenshots",
-  "pixelNormalization": "Deterministic RGB PNG encoding with each RGB least-significant bit cleared",
+  "renderer": "Playwright slide-locator screenshot at device scale with Sharp 0.35.3 Lanczos3 spatial resampling",
+  "pixelNormalization": "Exact 1x/2x opaque RGB surface; Lanczos3 resampling to the frozen canvas, then each RGB least-significant bit cleared",
   "copyState": "selected-garden-growth-tonal-wash-approved",
   "narrative": {
     "id": "current",
@@ -31,12 +31,12 @@
     "method": "Four guarded XCUITest simulator result bundles for iPhone 17 Pro and iPad Pro 13-inch (M5), with source-bound day/dusk app-clock fixtures; simulator system status is captured as rendered.",
     "test": "ArriveWithinMarketingCaptureUITests: each selected/dusk and Garden-day/day bundle contains exactly the English and German test; every original screenshot is paired with source/build/clock proof from that same xcresult.",
     "statusBarProfile": "Simulator system status captured as rendered; no status-bar override.",
-    "sourceRevision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+    "sourceRevision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
     "sourceRevisionKind": "sha256-capture-source-manifest",
     "sourceManifestPath": "capture-source-manifest-v1.0.2-build-19.json",
     "resultBundle": {
-      "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-      "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47",
+      "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+      "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556",
       "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
       "runtime_warnings": [
         "Invalid frame dimension (negative or non-finite)."
@@ -48,19 +48,19 @@
       "back": {
         "captureId": "garden-seed",
         "path": "public/runtime-ui/en-US/iphone-6.9/garden-seed.png",
-        "sha256": "5c0edd946f8ebae96f4abc1297602d328917b3d5a48d133c52f56667f6d8274d",
+        "sha256": "bebc9cd71d5a11cbd2092be4ae626465af09c93362880aa8b911b77bc75ad3c2",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "source_evidence": {
           "device": "iphone-6.9",
-          "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-          "build_proof_sha256": "a30a95a7033e033ccaa0e41e0720f6b7f5c0ea0f2371dd03140f73b7946a4f24",
-          "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+          "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+          "build_proof_sha256": "e8654dd4fa721982fc741cbef613bdaf73c4bc0801a16ccf8a00d422e922d578",
+          "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
           "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-          "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+          "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
           "result_bundle": {
             "role": "selected",
-            "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-            "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47"
+            "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+            "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
           },
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "clock_fixture_id": "dusk-v1",
@@ -69,7 +69,7 @@
           "garden_local_time": "17:41",
           "timezone": "Asia/Singapore",
           "garden_phase": "dusk",
-          "captured_at": "2026-09-30T06:24:50.701Z",
+          "captured_at": "2026-11-30T18:55:30.714Z",
           "system_timezone": "Asia/Singapore",
           "appearance": "dark"
         }
@@ -77,19 +77,19 @@
       "front": {
         "captureId": "garden-day",
         "path": "public/runtime-ui/en-US/iphone-6.9/garden-day.png",
-        "sha256": "a1075ee4d9825addf0fa7953b65e3f4bc91895481d6400a9d082389bbf6564ff",
+        "sha256": "95c21cec60623dc7551e458875ca195956fe8ee1c5d17d0197cf4faf47a666cb",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
         "source_evidence": {
           "device": "iphone-6.9",
-          "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-          "build_proof_sha256": "53cdcda721be37134ef06da8808dc5fa13a545bdd34a8de450335b91e2d70186",
-          "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+          "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+          "build_proof_sha256": "4024e3ad2e0ce0b2a1bba184160b6484f9f95b8598c9c4aeaa1288ef804b6231",
+          "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
           "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-          "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+          "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
           "result_bundle": {
             "role": "garden-day",
-            "name": "iphone-6.9-garden-day-3ea8115a3c85f60c.xcresult",
-            "xcresult_tree_sha256": "3ea8115a3c85f60cbfd9b728d0fed91a0050b0885013e43c453745603f8e5c7e"
+            "name": "iphone-6.9-garden-day-2f195703e2cb7148.xcresult",
+            "xcresult_tree_sha256": "2f195703e2cb7148df8b000b1c68854588ed2afde2580a19b7570ffd60846b60"
           },
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
           "clock_fixture_id": "day-v1",
@@ -98,7 +98,7 @@
           "garden_local_time": "09:41",
           "timezone": "Asia/Singapore",
           "garden_phase": "day",
-          "captured_at": "2026-09-30T06:37:16.780Z",
+          "captured_at": "2026-11-30T18:47:07.561Z",
           "system_timezone": "Asia/Singapore",
           "appearance": "light"
         }
@@ -112,8 +112,8 @@
       "width": 1206,
       "height": 2622,
       "result_bundle": {
-        "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-        "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47",
+        "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+        "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "runtime_warnings": [
           "Invalid frame dimension (negative or non-finite)."
@@ -121,9 +121,9 @@
       },
       "capture_source": {
         "state": "current",
-        "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+        "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
         "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-        "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+        "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
         "app_version": "1.0.2",
         "build_number": "19",
         "bound_capture_ids": [
@@ -139,19 +139,19 @@
       "captures": {
         "garden-hero": {
           "path": "public/runtime-ui/en-US/iphone-6.9/garden-hero.png",
-          "sha256": "89e81594ac895e889622da833814104b35fb7becc5b564755acfd534be4bb8b4",
+          "sha256": "72b2ee1e633fb8f5fcd8997f05281daf12e38556f7049e7cdc455615706f6eec",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-            "build_proof_sha256": "6511ed2f3ad30a826139b940d6d969af40fad8701407fcddbb3a1c92de2967b4",
-            "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+            "build_proof_sha256": "1ec2409e770fe064a25c97008fee129e1c8e51988673601739866c44d9cfdb36",
+            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
             "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-              "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47"
+              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -160,26 +160,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-09-30T06:24:59.159Z",
+            "captured_at": "2026-11-30T18:55:38.972Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "garden-seed": {
           "path": "public/runtime-ui/en-US/iphone-6.9/garden-seed.png",
-          "sha256": "5c0edd946f8ebae96f4abc1297602d328917b3d5a48d133c52f56667f6d8274d",
+          "sha256": "bebc9cd71d5a11cbd2092be4ae626465af09c93362880aa8b911b77bc75ad3c2",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-            "build_proof_sha256": "a30a95a7033e033ccaa0e41e0720f6b7f5c0ea0f2371dd03140f73b7946a4f24",
-            "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+            "build_proof_sha256": "e8654dd4fa721982fc741cbef613bdaf73c4bc0801a16ccf8a00d422e922d578",
+            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
             "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-              "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47"
+              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -188,26 +188,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-09-30T06:24:50.701Z",
+            "captured_at": "2026-11-30T18:55:30.714Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "journey-calendar": {
           "path": "public/runtime-ui/en-US/iphone-6.9/journey-calendar.png",
-          "sha256": "0b506d71d78e993a34b5a1155002f7b66482acc1d3f910a1ceec795b797543bb",
+          "sha256": "a57d67c9060a17c0757fa6be6fca07443eba1f49263069d9f3d460f486b2f2bc",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-            "build_proof_sha256": "2ce5cebab1b05cd289c58805e791187be8f98754ef330715b3fe88643eff8cbf",
-            "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+            "build_proof_sha256": "4d964298850e8c052e9d1c942ccc6dbedf03d709c964c82759f0bcabc8b49628",
+            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
             "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-              "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47"
+              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -216,26 +216,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-09-30T06:25:19.868Z",
+            "captured_at": "2026-11-30T18:56:00.247Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journey-milestones": {
           "path": "public/runtime-ui/en-US/iphone-6.9/journey-milestones.png",
-          "sha256": "80e651712db94e44dcecab66d9224d67523dbfc659afc38d8cde5ce5d6b10b8b",
+          "sha256": "1f279175c60c8d2d6e7a27adf98c9a8870d79c1462c0b6a07f81e473226c93cd",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-            "build_proof_sha256": "cff55edaf3671f203874786ea970e5e9acba3719f6ab918a4443b77c48870f63",
-            "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+            "build_proof_sha256": "c5f073a8eeec850af8214bd0398ddd432b4c08654c83f060f7d938dd809e9e67",
+            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
             "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-              "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47"
+              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -244,26 +244,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-09-30T06:25:45.249Z",
+            "captured_at": "2026-11-30T18:56:25.547Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journal": {
           "path": "public/runtime-ui/en-US/iphone-6.9/journal.png",
-          "sha256": "26ebebe6799a942d39a3dd9932ba096876909f3083e665e8e20d7376ae43d87b",
+          "sha256": "cc278f3f6a8607ae0d0dd3a7e88a3aed26f262146e937b4dd526f2063ba20e3f",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-            "build_proof_sha256": "a63f00bdaeabd19611b68cd6080a9af8975125e6aa6de05cfe2f92f35e51ad61",
-            "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+            "build_proof_sha256": "85a606826ab9935baa69af04708aa36b2dcdb89a635b3702fe67362f47381a4b",
+            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
             "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-2b1b1ef12ce34b50.xcresult",
-              "xcresult_tree_sha256": "2b1b1ef12ce34b501390c9f5a704775baa6baa32dc6a49bde770a0efdc863b47"
+              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
+              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -272,26 +272,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-09-30T06:26:02.779Z",
+            "captured_at": "2026-11-30T18:56:44.623Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "garden-day": {
           "path": "public/runtime-ui/en-US/iphone-6.9/garden-day.png",
-          "sha256": "a1075ee4d9825addf0fa7953b65e3f4bc91895481d6400a9d082389bbf6564ff",
+          "sha256": "95c21cec60623dc7551e458875ca195956fe8ee1c5d17d0197cf4faf47a666cb",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "277db0c0a956bd1ead8852bff66f0d26e561fdff",
-            "build_proof_sha256": "53cdcda721be37134ef06da8808dc5fa13a545bdd34a8de450335b91e2d70186",
-            "source_revision": "eb79660f24516da29d88e186cd2fa28967869aa7b00ccd460c1fb278e5404850",
+            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
+            "build_proof_sha256": "4024e3ad2e0ce0b2a1bba184160b6484f9f95b8598c9c4aeaa1288ef804b6231",
+            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
             "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "e4bfc19da7c5ca5c0dd95014ef44184e5aeefffbe0c58f386db9cae6aee19f63",
+            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
             "result_bundle": {
               "role": "garden-day",
-              "name": "iphone-6.9-garden-day-3ea8115a3c85f60c.xcresult",
-              "xcresult_tree_sha256": "3ea8115a3c85f60cbfd9b728d0fed91a0050b0885013e43c453745603f8e5c7e"
+              "name": "iphone-6.9-garden-day-2f195703e2cb7148.xcresult",
+              "xcresult_tree_sha256": "2f195703e2cb7148df8b000b1c68854588ed2afde2580a19b7570ffd60846b60"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
             "clock_fixture_id": "day-v1",
@@ -300,7 +300,7 @@
             "garden_local_time": "09:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "day",
-            "captured_at": "2026-09-30T06:37:16.780Z",
+            "captured_at": "2026-11-30T18:47:07.561Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
@@ -316,7 +316,7 @@
   },
   "contactSheet": {
     "filename": "_contact-sheet.jpg",
-    "sha256": "564620b3b8249b6211eb8c5c6a4b249204dfce326f1fdafb914f91d78af8d2c6",
+    "sha256": "53aaf44e6b4aba0b911364959ae30eba3d951440e28741e4fc2fbbdc7881c449",
     "width": 1440,
     "height": 1890,
     "encoding": "sharp 0.35.3 JPEG quality 92, 4:4:4 chroma subsampling, no metadata"
@@ -324,7 +324,7 @@
   "items": [
     {
       "filename": "01-growth-rhythm-en-us-iphone-6.9-1320x2868.png",
-      "sha256": "2de7c579125c7b26b210a351f90bb9ec6ec2d772847a765546b6abb7d0cdd561",
+      "sha256": "879cc6d803ffe0c4cfe0936b5ec2c61cd9fd3854dec700942ba1edc9e310ec64",
       "slide": 1,
       "slideId": "growth-rhythm",
       "idea": "Browse a private monthly practice rhythm without pressure",
@@ -335,36 +335,36 @@
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
       "filename": "02-growth-take-root-en-us-iphone-6.9-1320x2868.png",
-      "sha256": "a11f158bbfa8dd5d76f5479f377d6e07b09c5360ffa45bfa510e3551c46205ae",
+      "sha256": "e4a6663174bea790c59a5608062a30adec08b1603f22fa7b155eccb3dc79dda5",
       "slide": 2,
       "slideId": "growth-take-root",
       "idea": "A qualifying practice becomes lasting visible growth",
@@ -375,37 +375,37 @@
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 0,
-          "y": 553.515625,
+          "y": 553.5234375,
           "width": 1320,
-          "height": 2144
+          "height": 2144.0234375
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625,
-            553.515625
+            553.5234375,
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2144,
-        "proofHeightRatio": 0.7475592747559274,
-        "proofLowerEdge": 2697.515625,
-        "proofLowerEdgeRatio": 0.9405563546025104
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2144.0234375,
+        "proofHeightRatio": 0.7475674468270572,
+        "proofLowerEdge": 2697.546875,
+        "proofLowerEdgeRatio": 0.94056725069735
       }
     },
     {
       "filename": "03-growth-arrive-en-us-iphone-6.9-1320x2868.png",
-      "sha256": "c7a70f95579e2a1f791b22e06f95a3d9adf8f809a56cb399e33b164e7becd04e",
+      "sha256": "c7a20020e8c7505b0dbc3507e720bef3c7a9d6d11619f42e9095b3a59b88d6f1",
       "slide": 3,
       "slideId": "growth-arrive",
       "idea": "Arrive in the present through the living Garden",
@@ -416,36 +416,36 @@
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
       "filename": "04-growth-stays-en-us-iphone-6.9-1320x2868.png",
-      "sha256": "a982a05dc99938bb8ebc6be0d9b74bf270fe6cf08a820c1cf12007574a9caab5",
+      "sha256": "a6433f251af8c0bcd09e9e42b7e0966c196151a089c267ae07d427f00434e2c6",
       "slide": 4,
       "slideId": "growth-stays",
       "idea": "Milestones remain as a nonpunitive record of practice",
@@ -456,36 +456,36 @@
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
       "filename": "05-growth-reflect-en-us-iphone-6.9-1320x2868.png",
-      "sha256": "024c6d1746212e58db593b6a7d8951908f8823fceae8dedbb1816364c63933fa",
+      "sha256": "a51a6a9cafe99ddea2b8f63ef45fd31ee9625bff9915753658194b72540cb775",
       "slide": 5,
       "slideId": "growth-reflect",
       "idea": "Private reflection gives practice personal meaning",
@@ -496,36 +496,36 @@
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
       "filename": "06-growth-refuge-en-us-iphone-6.9-1320x2868.png",
-      "sha256": "5fdc530e08adee8fb48015ff059006929455d8ab50ec8037e14a9fda89acf9ac",
+      "sha256": "c206220003ba912a8fdc60702d466159e692ab895c487a26f732b850a2f215a1",
       "slide": 6,
       "slideId": "growth-refuge",
       "idea": "The mature Garden remembers consistent practice",
@@ -536,31 +536,31 @@
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     }
   ],
