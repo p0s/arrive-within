@@ -20,12 +20,12 @@
     {
       "milestone_id": 3,
       "changed_pixel_ratio": 0.030467664930555555,
-      "mean_absolute_channel_delta": 1.5248990885416667
+      "mean_absolute_channel_delta": 1.5436809172453703
     },
     {
       "milestone_id": 4,
       "changed_pixel_ratio": 0.004871961805555556,
-      "mean_absolute_channel_delta": 0.016755280671296297
+      "mean_absolute_channel_delta": 0.016795066550925927
     },
     {
       "milestone_id": 5,
@@ -44,8 +44,8 @@
     },
     {
       "milestone_id": 8,
-      "changed_pixel_ratio": 0.000042317708333333335,
-      "mean_absolute_channel_delta": 0.00004340277777777778
+      "changed_pixel_ratio": 0.00004340277777777778,
+      "mean_absolute_channel_delta": 0.00004087094907407407
     },
     {
       "milestone_id": 9,
@@ -54,38 +54,38 @@
     },
     {
       "milestone_id": 10,
-      "changed_pixel_ratio": 0.0007096354166666667,
-      "mean_absolute_channel_delta": 0.001032986111111111
+      "changed_pixel_ratio": 0.00060546875,
+      "mean_absolute_channel_delta": 0.0007052951388888889
     },
     {
       "milestone_id": 11,
       "changed_pixel_ratio": 0.000390625,
-      "mean_absolute_channel_delta": 0.022915943287037038
+      "mean_absolute_channel_delta": 0.028765552662037036
     },
     {
       "milestone_id": 12,
-      "changed_pixel_ratio": 0.008500434027777778,
-      "mean_absolute_channel_delta": 0.019980107060185184
+      "changed_pixel_ratio": 0.009154730902777778,
+      "mean_absolute_channel_delta": 0.049718967013888886
     },
     {
       "milestone_id": 13,
       "changed_pixel_ratio": 0.00026584201388888887,
-      "mean_absolute_channel_delta": 0.005536747685185185
+      "mean_absolute_channel_delta": 0.001304615162037037
     },
     {
       "milestone_id": 14,
-      "changed_pixel_ratio": 0.004354383680555555,
-      "mean_absolute_channel_delta": 0.003770978009259259
+      "changed_pixel_ratio": 0.0014268663194444444,
+      "mean_absolute_channel_delta": 0.0008355034722222222
     },
     {
       "milestone_id": 15,
-      "changed_pixel_ratio": 0.019253472222222224,
-      "mean_absolute_channel_delta": 0.4492719184027778
+      "changed_pixel_ratio": 0.019075520833333335,
+      "mean_absolute_channel_delta": 0.6888310185185185
     }
   ],
   "human_review": "pending",
   "release_ready": false,
-  "manifest_sha256": "a36d4119c4ad0683643123951843047eb551a850dca898ad67f2b091de86b561",
+  "manifest_sha256": "8af033da212c6a2b4209f34f73ad2d76aea1d99face762fead268dd16e330f34",
   "failures": [],
   "checks": [
     {

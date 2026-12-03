@@ -2674,6 +2674,7 @@ function buildSkyDome(
         color = mix(color, horizonColor, horizonHaze);
         color += glowColor * glow;
         gl_FragColor = vec4(color, 1.0);
+        #include <colorspace_fragment>
       }
     `,
   });

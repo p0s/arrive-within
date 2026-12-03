@@ -44,6 +44,8 @@ The authored sun, hemisphere ambience, warm fill, fog, tone-mapping exposure, an
 
 The sky uses a restrained multi-band atmospheric field, a soft off-axis celestial glow, low horizon haze, and authored cloud banks. Night is a true palette and lighting change, not a dark overlay. Stars remain a Space I unlock and the moon remains a Space II unlock, so an early garden can be nocturnal without pretending that later celestial milestones are already earned.
 
+The sky dome's custom shader ends with the output color-space conversion that every built-in material applies, so each phase shows its authored sky palette. It adds no tone mapping and leaves lights, exposure, and palette unchanged. Before this correction on 2026-11-18 the shader wrote linear color straight to the sRGB canvas; an iPad night render measured the horizon at `#070d15` against the authored `#334258`. The renderer visual matrix, Garden design lab, public media, website media, and App Store captures still show the earlier sky until they are regenerated and reviewed by the owner. Over the corrected sky, the overlay contrast test has one iPad 11-inch simulator pass in light appearance at dusk and dark appearance at day; the remaining appearance and phase pairs and the phone and 13-inch layouts must still be measured.
+
 ## Progression ecology
 
 The existing fifteen milestones remain the only progression authority.

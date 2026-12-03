@@ -24,7 +24,7 @@
       "Renderer/src/world-model.ts",
       "Shared/GardenState.schema.json"
     ],
-    "renderer_source_sha256": "c3f8327851c077074f60c7899cdad57f299c52c58fb496870a522f139489d8f4",
+    "renderer_source_sha256": "14b4e5a31adaf2789c47ac8ba67bffaf25c12d5cf5475f1632adff6df6741dcc",
     "garden_state_schema_sha256": "a73eb83fd1326b3c113663db54005a93024862fa630d8f92a4f3cf1fecc08fee"
   },
   "capture": {
@@ -35,7 +35,7 @@
       "device_scale_factor": 1
     },
     "browser": "chromium",
-    "browser_version": "156.0.8078.79",
+    "browser_version": "158.0.8127.37",
     "playwright_version": "1.61.1",
     "sharp_version": "0.35.3",
     "external_network": "blocked",
@@ -50,7 +50,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Root weave",
         "path": "output/variant-a/01-earth-i.png",
-        "sha256": "b92669761d0fa36a5a6ed1b2a55364f59991d8eb4e16b1288761fce85995ebb9",
+        "sha256": "d3b69a1b6491845d496bd2861e3585751fe0aae4f17f26177605ce9dae22a466",
         "state_sha256": "fb97b81b6a792d819d9c267898357b16e8c61fe8dfc2dc78e743749867d0ea0c",
         "state": {
           "schemaVersion": 1,
@@ -90,7 +90,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Root fan",
         "path": "output/variant-b/01-earth-i.png",
-        "sha256": "6b90298e893267894d435576663b25cad853750703fa271951f7551ed3c6c8f6",
+        "sha256": "b98d31e21dcce28124ecfac5ae7cc94c9b3b94f4214af5a5e134f9ef030a2ff8",
         "state_sha256": "0245c9b70390911259c664f0f23c0896544162954ee4dc557d23f16613381e0e",
         "state": {
           "schemaVersion": 1,
@@ -130,7 +130,7 @@
         "selected_variant": "a",
         "selected_variant_title": "River stones",
         "path": "output/variant-a/02-earth-ii.png",
-        "sha256": "f4dcada1b49e50c86fa85910d950160cc6a7696fa0fd5188675f61f8649b402b",
+        "sha256": "175b8f0096c89e235da085d11ffd6709d54ec75d5cadf276724c795a7205194e",
         "state_sha256": "721152cd6d5feaecf251d611c7178d6a49f88a0a10f13b46fbe4016221b205b6",
         "state": {
           "schemaVersion": 1,
@@ -173,7 +173,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Slate path",
         "path": "output/variant-b/02-earth-ii.png",
-        "sha256": "f0fef6c4624693ea126c1de701bcd5e63d36b6b91a69641fc77ef5d8d1633bea",
+        "sha256": "cdbb6e6c893183285afa9041e51699823747227a7557e2efd2262c76493d1ebf",
         "state_sha256": "c8fc42cf1e44ae53e3a687bca9ecc8be4dba48e85d41a3677676f537b450b852",
         "state": {
           "schemaVersion": 1,
@@ -216,7 +216,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Fern grove",
         "path": "output/variant-a/03-earth-iii.png",
-        "sha256": "376144be37238f5d22d063ece1d4fd0a550c637d49a489ac7faad9a5a082c556",
+        "sha256": "e9056ccae21b6905e1f09e142a5f90a0f672637140754e8b85a81383bb3f46da",
         "state_sha256": "2f6629b2dad8b0fdc9e9ebaeab2316c11f6b3ce3bb060275658ecfcbffaa903d",
         "state": {
           "schemaVersion": 1,
@@ -262,7 +262,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Moss grove",
         "path": "output/variant-b/03-earth-iii.png",
-        "sha256": "3d2fc34d3a559b595468f0c0afd726d7b2143780007ee8902e111244b467d258",
+        "sha256": "e69d25292a33dc1db9a9b91878888d0bdc4d212d7199a79b26dd682be4c33d5b",
         "state_sha256": "8141400370d8a6b99e5fec6f3198cddcaaf5a5e6f556fd4b73ba3c94cdcfd5ce",
         "state": {
           "schemaVersion": 1,
@@ -308,7 +308,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Silver dew",
         "path": "output/variant-a/04-water-i.png",
-        "sha256": "0c18d290b97e46a96bc6f613472cafb0314b7735e489519c76cd145efa3ec20b",
+        "sha256": "58d4c02d55b77f89f6504a257055d4f2723537e2b4de95f33fcab950cb721df0",
         "state_sha256": "1fec72997a39fddc188abcf7c03b99bbb27249a8db72e7631d3ab540eee2a255",
         "state": {
           "schemaVersion": 1,
@@ -357,7 +357,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Warm dew",
         "path": "output/variant-b/04-water-i.png",
-        "sha256": "e6a6a02fedf6c5b5bb311efbbb5c8fb39b2aabd757f027ed59be7b4eae686950",
+        "sha256": "8cb04efe9d90ef6320e2fee9bfc91f7b6181b8867fb9d0ebd350f85a6fa1d1da",
         "state_sha256": "472be40d8c9e6b778c8aef4a49dacfc6cc1911571556d4641487f450363e9830",
         "state": {
           "schemaVersion": 1,
@@ -406,7 +406,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Lily pond",
         "path": "output/variant-a/05-water-ii.png",
-        "sha256": "a06e5ca9f761cbf8a24e8c8eabaf291b04eacb3718eef75cce9b7848948d3003",
+        "sha256": "8176471faf31b9b603d712245bafcf32e08d831756a80f357c66db2b9ee70665",
         "state_sha256": "376cb2b1a3b1724f38445731e2658218349372b91362c6280f5a9fac24f4db35",
         "state": {
           "schemaVersion": 1,
@@ -458,7 +458,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Reed pond",
         "path": "output/variant-b/05-water-ii.png",
-        "sha256": "f040d6b53ccc0a3b1da4faf522e138211a29df7495ca0c1adbfadffdab2c6d42",
+        "sha256": "cec363e1d4654224a7b77835931aaacbfffbb68b1fcab3c9090cdcb75a2bd791",
         "state_sha256": "ddeda45a64e510b78e7e1b30724b64799f5fbd856b666050cbfdc3427f8b763d",
         "state": {
           "schemaVersion": 1,
@@ -510,7 +510,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Clear ripple",
         "path": "output/variant-a/06-water-iii.png",
-        "sha256": "0138cba5816679cdf101f1a4a93f2c028dca4d16bbec10cd9a470a2842c40118",
+        "sha256": "9f43bf0bee3bb62f053bf7d56421ff6bf170e7399a29044e19c8376051b8624a",
         "state_sha256": "2c9f472084eca809bda03fde1ef68e7d9703cc17c310a1368e1e9e1a40570fae",
         "state": {
           "schemaVersion": 1,
@@ -565,7 +565,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Shaded ripple",
         "path": "output/variant-b/06-water-iii.png",
-        "sha256": "496968a9abd80d4fd306298024bc62859b9a79ceec87f143dbfaffbd51028829",
+        "sha256": "60c7ad17c49b1e067bd3a659dbda11b95453a40c64f684fbb134e1392abafcb7",
         "state_sha256": "5fd4e268ea92d3c8184c454e08707e4d17d10bb28df0f8bfd5cc3fefe92b8974",
         "state": {
           "schemaVersion": 1,
@@ -620,7 +620,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Morning gold",
         "path": "output/variant-a/07-fire-i.png",
-        "sha256": "b20416d464fc9b39e28bc5668467703702d7e3a608fb38bb5d702f6eabb2f90b",
+        "sha256": "a6edc836f1676fdefedcb9c8cc75b1ba187158b0864bef8ad2ceae0f76fc9c44",
         "state_sha256": "1a0cac246bf363ddc0e4f3991220b2e3774e7ac8035dfcb47d931cc4cb450989",
         "state": {
           "schemaVersion": 1,
@@ -678,7 +678,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Amber canopy",
         "path": "output/variant-b/07-fire-i.png",
-        "sha256": "3249a24e1c96a491e2da1062f1cc88cb938f8556b8dc0f660436db63a09cb3f7",
+        "sha256": "e9ee5b1964959869c9aa1ed2c626bc620019604cf6752ef3322d01f931382f79",
         "state_sha256": "de4f7c6be7607908fa21b3dafc7ccc0573a4e5d9a82e1dc2095a8128da520396",
         "state": {
           "schemaVersion": 1,
@@ -736,7 +736,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Low lanterns",
         "path": "output/variant-a/08-fire-ii.png",
-        "sha256": "e75fba31a3f3d3b012edece6f7bc42f8b29fdc695b2fb3e77f9d9c702d09d39b",
+        "sha256": "8c754926648cb1bdef1110fec52e0031a7cee18eb5763a8048202f334182acec",
         "state_sha256": "a981f88e4f6bfcb9a0ecc008b07f0fc7e740523a93ea185e120089bdfe37eefc",
         "state": {
           "schemaVersion": 1,
@@ -797,7 +797,7 @@
         "selected_variant": "b",
         "selected_variant_title": "High fireflies",
         "path": "output/variant-b/08-fire-ii.png",
-        "sha256": "692330db3e5db74f9ed51c79f3d3a2b23eaee9658e74a301234a37426ea1f1c3",
+        "sha256": "16902f426fbc0921178c4ac5dfb3c3681e827dbd3ed481a678a3aa686ea3f3c6",
         "state_sha256": "98f86d9fdb0f6b3fdadd600c2d773c217d6ba2d2a80b371ece38da16af29376d",
         "state": {
           "schemaVersion": 1,
@@ -858,7 +858,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Apricot bloom",
         "path": "output/variant-a/09-fire-iii.png",
-        "sha256": "6bdfd850425dc1771e48177e500e8395aa1427c928b8fcbed7b71154294289e5",
+        "sha256": "7e50a6c95a46d26f0305be8fe9164b9f92976c2230e4271a56deb14820b5d362",
         "state_sha256": "4f401fd1c06c88e40ffe63c464c25c5977dbfc8ed0aa514b21a47ff061cbee30",
         "state": {
           "schemaVersion": 1,
@@ -922,7 +922,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Golden bloom",
         "path": "output/variant-b/09-fire-iii.png",
-        "sha256": "3e131010b614246949e2cd741871ef86d9b7ca0974243909b2c947596ac0275f",
+        "sha256": "d3be1377cbfb2a4872721c5476c0bc89d4cf83b42717dd3017b8e2e730b8237b",
         "state_sha256": "5542e6a00f63f964e9ccf002f1d47daae55501c1c81904e7a6fe5c3fc9aa667b",
         "state": {
           "schemaVersion": 1,
@@ -986,7 +986,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Meadow breeze",
         "path": "output/variant-a/10-air-i.png",
-        "sha256": "a256fa41d4452c92c4714e212ee0465639277ccce397e86f5887114323d05fc3",
+        "sha256": "7c0777757f99a56608b0a4124778130a6def2994497fb92863af67d8e44f6720",
         "state_sha256": "888e6413a62760acaab2192331d57c55ede9db98ca2a9c91ca0dcdb228c0edb7",
         "state": {
           "schemaVersion": 1,
@@ -1053,7 +1053,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Canopy breeze",
         "path": "output/variant-b/10-air-i.png",
-        "sha256": "91bbefb24f0a86b9a23f8467aa552e3a68b277ab7e40a23f0bf11526ceb09936",
+        "sha256": "0b13ade68d50dcad69ec806776c5b37b39ca0ad3ad4379a90f0ed2d939649776",
         "state_sha256": "e39af60ee05ce1a0fcc83ed80cf451ac67887a31e43faee7934ff97248e23587",
         "state": {
           "schemaVersion": 1,
@@ -1120,7 +1120,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Swift pair",
         "path": "output/variant-a/11-air-ii.png",
-        "sha256": "c0fa543d8ef3ea1f595ef67dd151c64c42917fe36c571a51f3878468233ab2fd",
+        "sha256": "47d41feb396b8e95951429aff802daecd188ccf537acd0655a25c38db7062e92",
         "state_sha256": "e912aea673b27c0d529a85eab07509a0af1fb86e330efc8e3884e1a2a765f80f",
         "state": {
           "schemaVersion": 1,
@@ -1190,7 +1190,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Drifting leaves",
         "path": "output/variant-b/11-air-ii.png",
-        "sha256": "7e86962fd4af7eb025f0bfc5cced4f6d483d9167406f09a123092431021bd2cb",
+        "sha256": "61723e398edf55017aa849e2752020a070323cc9e60f22d69f8da111849a9240",
         "state_sha256": "733c3b3419c961ae74bf109fe59d5d93405128dcb96e5082ef626bb483675fdb",
         "state": {
           "schemaVersion": 1,
@@ -1260,7 +1260,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Open sky",
         "path": "output/variant-a/12-air-iii.png",
-        "sha256": "0ab9c2f4a632d63bf32a11d6d52b7fb2986d8d590e6112bfc823ed4bed7cf22c",
+        "sha256": "a631ecf884beba8536094cd6f0f3bde50daa96609b3c69356488f17616c5bcd3",
         "state_sha256": "f49767f4251715530d3f84e55de4ebe09adce137c113f54cd7741526a22eb9af",
         "state": {
           "schemaVersion": 1,
@@ -1333,7 +1333,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Cloud veil",
         "path": "output/variant-b/12-air-iii.png",
-        "sha256": "911d916de21e84bfd40a47c28666a52055a9ade2f224260fa9e50c0dcfd6b07d",
+        "sha256": "ba19dac304c3da7eb3d6ab01e0f95e7a2164578e23279761990998cfe7063964",
         "state_sha256": "ae426a4a33e18f34ef92aa6440d78b48ec0b29e63d0114dee50314adfa0e57ad",
         "state": {
           "schemaVersion": 1,
@@ -1406,7 +1406,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Blue twilight",
         "path": "output/variant-a/13-space-i.png",
-        "sha256": "178615da70f7b250195ceb7954126b15dd913c524c3ce82656b641f3459573cf",
+        "sha256": "a006c46a7c45a169f0088c2a0d6be70efed428f65f39c68e5ae6d5dd77b1cafa",
         "state_sha256": "2666b4d4552466679ef8f53ef9dffc2845756bb57613ad0a06572519dcf31372",
         "state": {
           "schemaVersion": 1,
@@ -1482,7 +1482,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Violet twilight",
         "path": "output/variant-b/13-space-i.png",
-        "sha256": "c6c4b4b3683332676644da34822a2a94767c1099e456fec37a10329fd8c352ec",
+        "sha256": "35d2d546292a1afe01ccfc0e742289d269073cc8fa4ddd1c35405298198fdf75",
         "state_sha256": "f9776688677e3b9dea07e865f4e309671816fab692f2ca4f44144282bb28cd92",
         "state": {
           "schemaVersion": 1,
@@ -1558,7 +1558,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Pearl moon",
         "path": "output/variant-a/14-space-ii.png",
-        "sha256": "7ddd0abdef2d3660bffdbfec08d7acb6d7e1ceccf58309ee69ec01e20c80f45c",
+        "sha256": "4eb13deb75f7bfa9769e60c9f7cf7e444aff5d148301600c9ec5d26379cffa70",
         "state_sha256": "63048aef6f06dae9cc7867af2efb67b0736c8748036beab3344a26e14dd53db7",
         "state": {
           "schemaVersion": 1,
@@ -1637,7 +1637,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Crescent moon",
         "path": "output/variant-b/14-space-ii.png",
-        "sha256": "658147706e28ac6652ff9b41575d3f8267609ac95b42a8b0285215dd7e82be78",
+        "sha256": "d3c85902bae1e0986316783df8aa5a694148aa02ee6e74b4752c2126e05845c6",
         "state_sha256": "a3b2883ab83a24c0ec017ec8fe06ac0674dc1fb7037fdf60b3d5281d35a993c1",
         "state": {
           "schemaVersion": 1,
@@ -1716,7 +1716,7 @@
         "selected_variant": "a",
         "selected_variant_title": "Sanctuary bloom",
         "path": "output/variant-a/15-space-iii.png",
-        "sha256": "15936673eec73d55f43747632fd6560eb4fda9e62117dca506daebe6ef6d22d8",
+        "sha256": "b1fd12eb48eaec211db1f9751b2f93ff4420a4a6253ac08628ee79f4d8554097",
         "state_sha256": "366a554f99941a2eb3f19281a2ed5a3536a46c022579f69f15b253a12cd4e025",
         "state": {
           "schemaVersion": 1,
@@ -1798,7 +1798,7 @@
         "selected_variant": "b",
         "selected_variant_title": "Sanctuary fruit",
         "path": "output/variant-b/15-space-iii.png",
-        "sha256": "44625f336c6bd3771c67ad0f1223c4e7f52c85b5f092e4f4110538c45e28d388",
+        "sha256": "dcdc40363e9069b7abcded85486d570f0d29816e0eadb08dbea079cf70b18a2f",
         "state_sha256": "788b27d67be4774c1751557d9832853717d2a574cb26b1cd3f0ca1bbe6eba521",
         "state": {
           "schemaVersion": 1,
@@ -1878,13 +1878,13 @@
   "contact_sheets": {
     "a": {
       "path": "output/contact-sheet-a.jpg",
-      "bytes": 133800,
-      "sha256": "507167b8e4d392b11047062ec49c7efb82231fd74d0ca578dc54d02f2ddb838c"
+      "bytes": 131971,
+      "sha256": "d8f6e119c5e690a0cb85eb6344151fc2beef064e81712177285b6cb0848e3e7d"
     },
     "b": {
       "path": "output/contact-sheet-b.jpg",
-      "bytes": 134162,
-      "sha256": "07f3cf9b0cad9144c0f6c3c12439d3579faee1efcee8b26874424d2ae4121f7b"
+      "bytes": 132419,
+      "sha256": "0273861dbd3fa54d157f1c3cedd63cffb18638ba7bf03f6a6cbbc2dfbb4d3c1f"
     }
   },
   "coverage": {

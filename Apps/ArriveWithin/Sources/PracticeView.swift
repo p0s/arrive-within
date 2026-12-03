@@ -91,43 +91,96 @@ private struct PracticeChooserView: View {
   }
 
   var body: some View {
+    Group {
+      if selectedMode == .guided && !model.guidedPractices.isEmpty {
+        GuidedLibraryInlineView(model: model) {
+          chooserHeader
+          audioNotice
+        }
+        .frame(maxWidth: AppTheme.maximumReadableWidth)
+        .frame(maxWidth: .infinity)
+      } else {
+        settingsScrollView
+      }
+    }
+    .background(Color("LaunchBackground").ignoresSafeArea())
+    .safeAreaInset(edge: .bottom, spacing: 0) {
+      if selectedMode != .guided {
+        VStack(spacing: AppTheme.Spacing.compact) {
+          if let notice = model.practiceNotice {
+            Label(practiceNoticeTitle(notice), systemImage: "exclamationmark.triangle")
+              .font(.footnote)
+              .foregroundStyle(.secondary)
+              .frame(maxWidth: .infinity, alignment: .leading)
+              .accessibilityIdentifier("practice.start.notice")
+          }
+          Button {
+            Task { await startSelectedPractice() }
+          } label: {
+            Label("practice.start", systemImage: "play.fill")
+              .frame(maxWidth: .infinity)
+          }
+          .prominentActionButton()
+          .controlSize(.large)
+          .accessibilityIdentifier("practice.start")
+        }
+        .padding(.horizontal, AppTheme.Spacing.generous)
+        .padding(.top, AppTheme.Spacing.standard)
+        .padding(.bottom, AppTheme.Spacing.compact)
+        .frame(maxWidth: AppTheme.maximumReadableWidth)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+      }
+    }
+    .onAppear {
+      if !guidedNarrationIsAvailable { selectedMode = .timer }
+    }
+  }
+
+  @ViewBuilder
+  private var chooserHeader: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      Text("practice.title")
+        .font(.system(.largeTitle, design: .rounded, weight: .bold))
+        .fixedSize(horizontal: false, vertical: true)
+      Text("practice.subtitle")
+        .font(.title3)
+        .accessibleSecondaryText()
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    if dynamicTypeSize.isAccessibilitySize {
+      modePicker
+        .pickerStyle(.menu)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    } else {
+      modePicker
+        .pickerStyle(.segmented)
+    }
+  }
+
+  @ViewBuilder
+  private var audioNotice: some View {
+    if let audioNotice = model.audioNotice {
+      AudioNoticeView(notice: audioNotice)
+    }
+  }
+
+  private var settingsScrollView: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: AppTheme.Spacing.generous) {
-        VStack(alignment: .leading, spacing: 6) {
-          Text("practice.title")
-            .font(.system(.largeTitle, design: .rounded, weight: .bold))
-            .fixedSize(horizontal: false, vertical: true)
-          Text("practice.subtitle")
-            .font(.title3)
-            .accessibleSecondaryText()
-            .fixedSize(horizontal: false, vertical: true)
-        }
-
-        if dynamicTypeSize.isAccessibilitySize {
-          modePicker
-            .pickerStyle(.menu)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        } else {
-          modePicker
-            .pickerStyle(.segmented)
-        }
+        chooserHeader
 
         if selectedMode != .guided {
           ModePortrait(mode: selectedMode)
         }
 
-        if let audioNotice = model.audioNotice {
-          AudioNoticeView(notice: audioNotice)
-        }
+        audioNotice
 
         if selectedMode == .guided {
-          if model.guidedPractices.isEmpty {
-            Label("guided.catalog.unavailable", systemImage: "exclamationmark.triangle")
-              .accessibleSecondaryText()
-              .quietCard()
-          } else {
-            GuidedLibraryInlineView(model: model)
-          }
+          Label("guided.catalog.unavailable", systemImage: "exclamationmark.triangle")
+            .accessibleSecondaryText()
+            .quietCard()
         } else if selectedMode == .timer {
           VStack(alignment: .leading, spacing: AppTheme.Spacing.generous) {
             Text("practice.duration")
@@ -226,38 +279,6 @@ private struct PracticeChooserView: View {
       .padding(AppTheme.Spacing.generous)
       .frame(maxWidth: AppTheme.maximumReadableWidth)
       .frame(maxWidth: .infinity)
-    }
-    .background(Color("LaunchBackground").ignoresSafeArea())
-    .safeAreaInset(edge: .bottom, spacing: 0) {
-      if selectedMode != .guided {
-        VStack(spacing: AppTheme.Spacing.compact) {
-          if let notice = model.practiceNotice {
-            Label(practiceNoticeTitle(notice), systemImage: "exclamationmark.triangle")
-              .font(.footnote)
-              .foregroundStyle(.secondary)
-              .frame(maxWidth: .infinity, alignment: .leading)
-              .accessibilityIdentifier("practice.start.notice")
-          }
-          Button {
-            Task { await startSelectedPractice() }
-          } label: {
-            Label("practice.start", systemImage: "play.fill")
-              .frame(maxWidth: .infinity)
-          }
-          .prominentActionButton()
-          .controlSize(.large)
-          .accessibilityIdentifier("practice.start")
-        }
-        .padding(.horizontal, AppTheme.Spacing.generous)
-        .padding(.top, AppTheme.Spacing.standard)
-        .padding(.bottom, AppTheme.Spacing.compact)
-        .frame(maxWidth: AppTheme.maximumReadableWidth)
-        .frame(maxWidth: .infinity)
-        .background(.regularMaterial)
-      }
-    }
-    .onAppear {
-      if !guidedNarrationIsAvailable { selectedMode = .timer }
     }
   }
 

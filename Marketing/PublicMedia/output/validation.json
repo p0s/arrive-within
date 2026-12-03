@@ -5,7 +5,7 @@
   "checks_failed": 0,
   "human_review": "pending",
   "release_ready": false,
-  "manifest_sha256": "6054ba14ec3811b2e8542100213ff3202789be4afd8b509837c1528502811437",
+  "manifest_sha256": "104734d2f72320fb0665d1b5016bc411f28376be8430ba92b2e5b6fec204a54f",
   "failures": [],
   "checks": [
     {

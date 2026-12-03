@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -lt 2 || $# -gt 3 ]]; then
-  print -u2 "Usage: $0 unit|ui|all|marketing-captures DEVICE_IDENTIFIER [TEST_IDENTIFIER]"
+  print -u2 "Usage: $0 unit|ui|intents|all|marketing-captures DEVICE_IDENTIFIER [TEST_IDENTIFIER]"
   exit 64
 fi
 
@@ -10,7 +10,7 @@ test_scope="$1"
 device_identifier="$2"
 test_identifier="${3:-}"
 case "$test_scope" in
-  unit|ui|all|marketing-captures) ;;
+  unit|ui|intents|all|marketing-captures) ;;
   *)
     print -u2 "Unknown test scope: $test_scope"
     exit 64
@@ -22,9 +22,15 @@ if [[ ! "$device_identifier" =~ '^[0-9A-F]{8}-[0-9A-F]{16}$' ]]; then
   exit 64
 fi
 
+if [[ "$test_scope" == intents && -n "$test_identifier" && "$test_identifier" != ArriveWithinAppIntentsTests/* ]]; then
+  print -u2 "The intents scope accepts only App Intents system tests."
+  exit 64
+fi
+
 if [[ -n "$test_identifier" \
   && "$test_identifier" != ArriveWithinTests/* \
   && "$test_identifier" != ArriveWithinUITests/* \
+  && "$test_identifier" != ArriveWithinAppIntentsTests/* \
   && "$test_identifier" != ArriveWithinMarketingCaptureUITests/* ]]; then
   print -u2 "Test identifier must stay inside an Arrive Within test target."
   exit 64
@@ -64,6 +70,8 @@ scheme="ArriveWithin"
 case "$test_scope" in
   unit) only_testing=(-only-testing:ArriveWithinTests) ;;
   ui) only_testing=(-only-testing:ArriveWithinUITests) ;;
+  # The App Intents system tests deploy to iOS 27.0, so this scope needs a device on iOS 27 or later.
+  intents) only_testing=(-only-testing:ArriveWithinAppIntentsTests) ;;
   all) ;;
   marketing-captures)
     scheme="ArriveWithinMarketingCaptures"

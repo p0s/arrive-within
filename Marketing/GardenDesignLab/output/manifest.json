@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "state": "local-design-candidates-owner-selection-pending",
-  "generated_at": "2026-11-03T08:13:35.308Z",
+  "generated_at": "2026-11-30T19:24:44.726Z",
   "source": {
     "generator": "Marketing/GardenDesignLab/scripts/generate-garden-design-lab.mjs",
     "generator_sha256": "80c0034129f6a2c193ae08eb4663331e85c83e31e07babc06a502c97b7494908",
     "files": [
       {
         "path": "Renderer/src/scene.ts",
-        "sha256": "5f377ec702274834eebe234c962914764b589c2bce94492c1786cddfe13b011d"
+        "sha256": "33cc7d35236f2d57fc87cf4688dd42f3f1f51b84c704b08befc908aeba645cbe"
       },
       {
         "path": "Renderer/src/visual-design.ts",
@@ -41,7 +41,7 @@
     ]
   },
   "capture": {
-    "browser_version": "156.0.8078.79",
+    "browser_version": "158.0.8127.37",
     "renderer_authority": "shared-versioned-GardenState-v1",
     "external_network": "blocked",
     "external_requests_observed": 0,
@@ -73,8 +73,8 @@
         "device": "iphone",
         "preset": "empty",
         "path": "output/verdant-atelier/iphone/empty.png",
-        "sha256": "ed85fbd1637bcd98cbf9bb21d77bba4b73bfe82fbeda536700e1e21785636d4c",
-        "bytes": 44468,
+        "sha256": "c511c90181642ac8576317b870f815dc1ccad2329709fbd705aa63cd7b4fe0d5",
+        "bytes": 47217,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -121,8 +121,8 @@
         "device": "iphone",
         "preset": "first-growth",
         "path": "output/verdant-atelier/iphone/first-growth.png",
-        "sha256": "8f863231b1389fe96f03e61c863f2ae46e5c888bae26d044bfed81ffb82b0471",
-        "bytes": 55255,
+        "sha256": "59388e075ffcec945790a2eb5bed9b4c475148e47be2250372e8844089895883",
+        "bytes": 57906,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -169,8 +169,8 @@
         "device": "iphone",
         "preset": "milestone-reveal",
         "path": "output/verdant-atelier/iphone/milestone-reveal.png",
-        "sha256": "84bead7f35ee5da889dec9ce2f6963ea0b183ec0287b3de8a7c6ac047a85fe91",
-        "bytes": 97715,
+        "sha256": "e791e03baf742799edf876310718c4bb8b3e7511e1d5afb4ba27d5d6a725ac1b",
+        "bytes": 101754,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -217,8 +217,8 @@
         "device": "iphone",
         "preset": "micro-growth",
         "path": "output/verdant-atelier/iphone/micro-growth.png",
-        "sha256": "08079ba9732c352be360ef15ede3d2218f133b230f554d3777781d52bb83759e",
-        "bytes": 120000,
+        "sha256": "567f82f8f1ff96481c58915f3a6f2f8e97983ef6e35309a97f78582220439df4",
+        "bytes": 124195,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -265,8 +265,8 @@
         "device": "iphone",
         "preset": "mature",
         "path": "output/verdant-atelier/iphone/mature.png",
-        "sha256": "6d22224e66df91d0efbfdd0a610adbb9c63420b61b3177d02a5e62f1da9212f0",
-        "bytes": 120415,
+        "sha256": "1d49e25c3983baa182426a5479a4bcc3015e5885fd051f76c6cc5fdd9827aa8c",
+        "bytes": 125043,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -313,8 +313,8 @@
         "device": "iphone",
         "preset": "empty",
         "path": "output/paper-sanctuary/iphone/empty.png",
-        "sha256": "a11f963d38f3bb129968094bec6cf132d940b5ba57db563994a9ddfe0a487c14",
-        "bytes": 49824,
+        "sha256": "01d99374124603a2cc1d6ee6f4794c1b510144315a561fc9d55723b64778428f",
+        "bytes": 51247,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -361,8 +361,8 @@
         "device": "iphone",
         "preset": "first-growth",
         "path": "output/paper-sanctuary/iphone/first-growth.png",
-        "sha256": "d34c6a265d7e7eab65546f4d0c6ed1b80da62f61ebff6a13675189ba44be9e44",
-        "bytes": 61593,
+        "sha256": "9eda583406c856f749364ae99cc2f3266d133395807e456ee250d0e100f23702",
+        "bytes": 63778,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -409,8 +409,8 @@
         "device": "iphone",
         "preset": "milestone-reveal",
         "path": "output/paper-sanctuary/iphone/milestone-reveal.png",
-        "sha256": "96a58fd0f34c9aef936082c9733e6710ecdd72daf99b30f5691d701f3a9625ea",
-        "bytes": 108246,
+        "sha256": "0ea5de99f4cf56e8ed74f451aa6852f9588a0c4598adfb1bd36f27609e8276e8",
+        "bytes": 111102,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -457,8 +457,8 @@
         "device": "iphone",
         "preset": "micro-growth",
         "path": "output/paper-sanctuary/iphone/micro-growth.png",
-        "sha256": "ba2dc40854879b7fd20a360613db11dee0a39e99fb4c3021699df0c30d28566c",
-        "bytes": 130143,
+        "sha256": "ffcdcd950e3780681f7f25f6b868646bbf8a346c8e7f3e99b3a801a913259b49",
+        "bytes": 133631,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -505,8 +505,8 @@
         "device": "iphone",
         "preset": "mature",
         "path": "output/paper-sanctuary/iphone/mature.png",
-        "sha256": "7810d0318100e662376a9fae4866c229176c5f742ca25c468dc0e38be6f20adb",
-        "bytes": 137629,
+        "sha256": "fcfe70db80ee3457f68affc9455301c986e6c6a356f9c912d44d42c4a58f655c",
+        "bytes": 141037,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -553,8 +553,8 @@
         "device": "iphone",
         "preset": "empty",
         "path": "output/twilight-refuge/iphone/empty.png",
-        "sha256": "d7f0dd193967809c26419087ad24b56863f931e747baa3eafcd3bfff9805db87",
-        "bytes": 42964,
+        "sha256": "c88d7b5ed22b221e2185aba4920baef1d2c3a091d1e6ea6d773a2744bd1d3ea0",
+        "bytes": 46460,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -601,8 +601,8 @@
         "device": "iphone",
         "preset": "first-growth",
         "path": "output/twilight-refuge/iphone/first-growth.png",
-        "sha256": "d6cac67f171a801ba56e0246f92b9bd3805c99b7e541b1d84ee5f0bcac57d201",
-        "bytes": 51843,
+        "sha256": "021c830cebb2b5a7c4bbd19333c619a289ec917976d3c8aa27514b6dff388759",
+        "bytes": 56034,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -649,8 +649,8 @@
         "device": "iphone",
         "preset": "milestone-reveal",
         "path": "output/twilight-refuge/iphone/milestone-reveal.png",
-        "sha256": "ded8325ffa0b77f7391a872d98b5d414846dfbbdd5ed49dadd68a3986a3449ec",
-        "bytes": 90695,
+        "sha256": "e8ba1a78ff6de2e69208c9077c6227928282b8a43eeab9e58e9de3512143f05f",
+        "bytes": 96903,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -697,8 +697,8 @@
         "device": "iphone",
         "preset": "micro-growth",
         "path": "output/twilight-refuge/iphone/micro-growth.png",
-        "sha256": "6edb87e54068f4fc953edee2b0c2f94a51e269c9be908025f668f6cddcca4918",
-        "bytes": 108885,
+        "sha256": "a63a2180352711cd521725a6a86b719d51d7870c756192db31d4480d8aa06e6b",
+        "bytes": 113470,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -745,8 +745,8 @@
         "device": "iphone",
         "preset": "mature",
         "path": "output/twilight-refuge/iphone/mature.png",
-        "sha256": "9aa4c82a657fb05b81b012e9817e23fc8cce9d6e1c6e094313f443223257daab",
-        "bytes": 108544,
+        "sha256": "bfe28bbebdd08c7d7e852b22f8e0796f394e18d3a6c8746574b1223dc486c888",
+        "bytes": 113099,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -793,8 +793,8 @@
         "device": "ipad",
         "preset": "empty",
         "path": "output/verdant-atelier/ipad/empty.png",
-        "sha256": "ebcfa6a8ac590dac861f870cb61dd8a0a93429bf7443174e3c4a9bd4c66bc9da",
-        "bytes": 96133,
+        "sha256": "c3e55757c3ad36d540d6b8980796721a4a562c419a39b19e9b51c7b106027cd5",
+        "bytes": 100953,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -841,8 +841,8 @@
         "device": "ipad",
         "preset": "first-growth",
         "path": "output/verdant-atelier/ipad/first-growth.png",
-        "sha256": "065a70506a4a2c763e4caa43bcf8c0793b789a1bb705857f470bac80d52da04b",
-        "bytes": 115745,
+        "sha256": "89a3d7ab98e4230bce3602b912a08f946f80b20ecb65534a14a3bc53263b0ac3",
+        "bytes": 122029,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -889,8 +889,8 @@
         "device": "ipad",
         "preset": "milestone-reveal",
         "path": "output/verdant-atelier/ipad/milestone-reveal.png",
-        "sha256": "d2187038c0a7bba96168397bb7f39f37b768bfd9565ac139f386753c03b78d81",
-        "bytes": 213695,
+        "sha256": "8840b866668508aa04b8b41b792fed505b931bbeff1055b629bfba509bd89e73",
+        "bytes": 223130,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -937,8 +937,8 @@
         "device": "ipad",
         "preset": "micro-growth",
         "path": "output/verdant-atelier/ipad/micro-growth.png",
-        "sha256": "407ebf1f63fe14ff4130fa53b0323ecc436e6448280c61aa282e6398a898e930",
-        "bytes": 261126,
+        "sha256": "67f640888d43e975d8498d45004b9c31e6c13bcbd53eb451834846ca19839115",
+        "bytes": 274166,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -985,8 +985,8 @@
         "device": "ipad",
         "preset": "mature",
         "path": "output/verdant-atelier/ipad/mature.png",
-        "sha256": "340b0d52047f81437e981f788e1574ca625b9c60bcb75aa0ad83b774710110b6",
-        "bytes": 264049,
+        "sha256": "5bfcd8c331fc7c1b5d4c1286c4b572f550e720efa0578dc9465949b798d8190e",
+        "bytes": 275898,
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1033,8 +1033,8 @@
         "device": "ipad",
         "preset": "empty",
         "path": "output/paper-sanctuary/ipad/empty.png",
-        "sha256": "a907f2747e333fe706368b478235b28ab5facef1851e38719e59f68de42a82c4",
-        "bytes": 106230,
+        "sha256": "0342a4c667b1ca6018d459de52410a3a19c596d4736790a78d973a61743e4578",
+        "bytes": 108784,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -1081,8 +1081,8 @@
         "device": "ipad",
         "preset": "first-growth",
         "path": "output/paper-sanctuary/ipad/first-growth.png",
-        "sha256": "a3b3f73bb234ecbdd0c37889cf62f286a7dfc7403cc4e8b813f006bc143c34ee",
-        "bytes": 131702,
+        "sha256": "24a8bc482ecc110df5b5080fcea5a18260265461eb4dea26b9f1db1a420ae8fa",
+        "bytes": 135470,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -1129,8 +1129,8 @@
         "device": "ipad",
         "preset": "milestone-reveal",
         "path": "output/paper-sanctuary/ipad/milestone-reveal.png",
-        "sha256": "c67d4c2e2be1f073a49bd8ae89b8dccd0396d5d73720442df9474a80102324ca",
-        "bytes": 248974,
+        "sha256": "de43bfc91c8006f8e2c5262cd1a0380b627ebfdba3201ad2d82f6ee6e75b504f",
+        "bytes": 254837,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -1177,8 +1177,8 @@
         "device": "ipad",
         "preset": "micro-growth",
         "path": "output/paper-sanctuary/ipad/micro-growth.png",
-        "sha256": "c892349e8fd4d1b359d3d9187184cf8e16f0a6095d420522960db16aa10714cc",
-        "bytes": 293439,
+        "sha256": "890ef9a38f15239caac3ea89989fe2b89934a5643149ba3772237bc751b3d81b",
+        "bytes": 301321,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -1225,8 +1225,8 @@
         "device": "ipad",
         "preset": "mature",
         "path": "output/paper-sanctuary/ipad/mature.png",
-        "sha256": "f5072ccd781d29b0c1ec2999673602d4ae773e241d74b96f3eff076811b0e81f",
-        "bytes": 316081,
+        "sha256": "abd8d659770e8db5d43db405734f234de1f8a41c39e3f29cf5acd58ed8a2f670",
+        "bytes": 323781,
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -1273,8 +1273,8 @@
         "device": "ipad",
         "preset": "empty",
         "path": "output/twilight-refuge/ipad/empty.png",
-        "sha256": "b310000426ea634825265609f10cbcb6be55c3c52def95d80c6f39dbedc32650",
-        "bytes": 80287,
+        "sha256": "204bd36038d8f482494e29217258deb39e3dad1204d361af643a2d370bf1fcbf",
+        "bytes": 87146,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -1321,8 +1321,8 @@
         "device": "ipad",
         "preset": "first-growth",
         "path": "output/twilight-refuge/ipad/first-growth.png",
-        "sha256": "81a6b3f4949e01fd25ab486cf61f352feae38cdfd83eca361b33cead71e83188",
-        "bytes": 97703,
+        "sha256": "e9cb4ed7664baba3f2ff8819a8722b956b488d0910c2e40d23f85c0af2d6bafd",
+        "bytes": 105393,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -1369,8 +1369,8 @@
         "device": "ipad",
         "preset": "milestone-reveal",
         "path": "output/twilight-refuge/ipad/milestone-reveal.png",
-        "sha256": "65b997c7be698c69664f7aa4c0d9baad1fc3b2ed4b3e69fbd1029f5f78dfa784",
-        "bytes": 189742,
+        "sha256": "713356d60e20dab340604c46742cae7cf58a06727252d6840f4d7c04e833f271",
+        "bytes": 204045,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -1417,8 +1417,8 @@
         "device": "ipad",
         "preset": "micro-growth",
         "path": "output/twilight-refuge/ipad/micro-growth.png",
-        "sha256": "478d219e516d513072f573c73518b0dd92d36836e158c8ec7a574edc67373edd",
-        "bytes": 237131,
+        "sha256": "e43591089e9e9429ba478e22c21c1234b60c753da6e28f38d3473f679c4590f5",
+        "bytes": 252340,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -1465,8 +1465,8 @@
         "device": "ipad",
         "preset": "mature",
         "path": "output/twilight-refuge/ipad/mature.png",
-        "sha256": "e16c7b239e66948935adc39eb5472b5d693f5797ee97d74d2c7ce462639926b3",
-        "bytes": 237839,
+        "sha256": "09d87fd4647700d6664128fc7890ab02f0862cd964fc8c77c32dda6cb8b369c0",
+        "bytes": 253074,
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -1514,7 +1514,7 @@
         "direction": "verdant-atelier",
         "milestone": 1,
         "path": "output/verdant-atelier/milestones/01.png",
-        "sha256": "92f85fbc2c1207a8a2ca1852ccc030960dcdc639053432af01d64a464135ad9c",
+        "sha256": "e4057004d8ccd9aa70e7e314cb11cf08390e7f069e80e32248c0500656ac727f",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1560,7 +1560,7 @@
         "direction": "verdant-atelier",
         "milestone": 2,
         "path": "output/verdant-atelier/milestones/02.png",
-        "sha256": "d24f0a1588c1705f44781a08cee73809256027ebf1b9afb9c5ad7374ae3c8286",
+        "sha256": "ea00a4839dff81483624dc6e87ee25470b24f72184ce735f9611c829d031e9a0",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1606,7 +1606,7 @@
         "direction": "verdant-atelier",
         "milestone": 3,
         "path": "output/verdant-atelier/milestones/03.png",
-        "sha256": "174b8d181eb31f7f89e17ae86e6a1d6c486ba701f4aa4eb8e4fd8cbce360e9da",
+        "sha256": "f4f6664d70886ceea5b3dc5fc9050a8dd0331d1cd543c5b76b9fc4c5ba424a01",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1652,7 +1652,7 @@
         "direction": "verdant-atelier",
         "milestone": 4,
         "path": "output/verdant-atelier/milestones/04.png",
-        "sha256": "17578c902ba108de81e32d08e3b3388f275d4bc8ab5efc12e6eb7315eacf336c",
+        "sha256": "994583c0ee327b6b0b904a554b0d37208834a60f8ba7ba2703e3ae63d46d003e",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1698,7 +1698,7 @@
         "direction": "verdant-atelier",
         "milestone": 5,
         "path": "output/verdant-atelier/milestones/05.png",
-        "sha256": "fceeb0585c436c2289d63418c866424ad464aa1c4dd9ca8091eb9067b70dc882",
+        "sha256": "492165e74a3e951c1afc38a96cf90a104ac9a4848bb1ed5161a172790737acf3",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1744,7 +1744,7 @@
         "direction": "verdant-atelier",
         "milestone": 6,
         "path": "output/verdant-atelier/milestones/06.png",
-        "sha256": "e1bc87de8ce0c874d754a4c384fa9a28504d28583335275be9aa929fde536e15",
+        "sha256": "31b03562e04cd833aab5ab4f6eb5363618acf18edeff07e1f3ccf938df1dde9b",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1790,7 +1790,7 @@
         "direction": "verdant-atelier",
         "milestone": 7,
         "path": "output/verdant-atelier/milestones/07.png",
-        "sha256": "584fd50fc29f4d47679bc1b2e7d421a9a36d92e76c707657b886112717b9bfd1",
+        "sha256": "cb45c39f09860d2c4667da4bed8014a73e4e3a96dc9f7459ec3850119a6330b9",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1836,7 +1836,7 @@
         "direction": "verdant-atelier",
         "milestone": 8,
         "path": "output/verdant-atelier/milestones/08.png",
-        "sha256": "71acaae1072920a6350779a800d0d1fa28ecdc6b2a2a91d228cf4ba19029ac2b",
+        "sha256": "faac9484dd6c314141815445992c727fc758ba218cc8f83445865a64ebaeaa07",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1882,7 +1882,7 @@
         "direction": "verdant-atelier",
         "milestone": 9,
         "path": "output/verdant-atelier/milestones/09.png",
-        "sha256": "84ab7b721f6f4d10c7f3bacbdd68f5e1937d20a38baf960a8aa750f5beb59256",
+        "sha256": "c38a6454ea316c41cd50027046fc68dad0f1310068315c4044b1c0b0bf6aaf8e",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1928,7 +1928,7 @@
         "direction": "verdant-atelier",
         "milestone": 10,
         "path": "output/verdant-atelier/milestones/10.png",
-        "sha256": "2978783087ab2d55a77a22ec5f907e0d752bff5b50cef95bd02416863c8caedc",
+        "sha256": "d6083cf648c67bee5865315c8a6c71f57b9a8cbc68bf25d2d159256c553d282b",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -1974,7 +1974,7 @@
         "direction": "verdant-atelier",
         "milestone": 11,
         "path": "output/verdant-atelier/milestones/11.png",
-        "sha256": "c65b5b8fa17f8da5e692eeace789432774e1818f6968193c7ce16cdd54730755",
+        "sha256": "d9b6b0d34025d9980a86b82c98932ae3ccfe7c1b8582962c3abf14b1255df22f",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -2020,7 +2020,7 @@
         "direction": "verdant-atelier",
         "milestone": 12,
         "path": "output/verdant-atelier/milestones/12.png",
-        "sha256": "29a6c23dc86a0a5ecafab49ce978253203c4158e9998eb791b0ca7f06171a264",
+        "sha256": "87b1d6e648dff7179c1ce67e9f9127115b898cf8b8d5a111649e9e63d3ce1a2e",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -2066,7 +2066,7 @@
         "direction": "verdant-atelier",
         "milestone": 13,
         "path": "output/verdant-atelier/milestones/13.png",
-        "sha256": "59635897e945aba8253ddaab326edd49e23ae02217ea8d362960c879c94c5402",
+        "sha256": "95579112bcb104ec37ffc28fc45f50c4aa6bc5606edd3314215717272c9ee150",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -2112,7 +2112,7 @@
         "direction": "verdant-atelier",
         "milestone": 14,
         "path": "output/verdant-atelier/milestones/14.png",
-        "sha256": "4a538f3363305d0fff275a36e9e04efe2f5f960535dacc5885473077cc03ad1e",
+        "sha256": "a94581ac0367804a365043b6aa40a858ec5005f22c02a6d7d25d57a2036837ca",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -2158,7 +2158,7 @@
         "direction": "verdant-atelier",
         "milestone": 15,
         "path": "output/verdant-atelier/milestones/15.png",
-        "sha256": "83e7e10884c300e8e0bb242278ae18e88b444e1c4801a597aa035ab58d49dd7b",
+        "sha256": "7d264fd7abe913cb0403d18fb13f2854617627f54a73747bbbee1a68b7dd0b8f",
         "diagnostics": {
           "direction": "verdant-atelier",
           "dayPhase": "night",
@@ -2204,7 +2204,7 @@
         "direction": "paper-sanctuary",
         "milestone": 1,
         "path": "output/paper-sanctuary/milestones/01.png",
-        "sha256": "4cad30a3718a387e78dc1db1b8fb136bb07ba5fec9530874de786959b9e2c821",
+        "sha256": "4b5231f5940d93eda97bfbf58e3d09577bdbde504feea9a4260275c1db112677",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2250,7 +2250,7 @@
         "direction": "paper-sanctuary",
         "milestone": 2,
         "path": "output/paper-sanctuary/milestones/02.png",
-        "sha256": "bb12ffce02373ec8db09e28e1cbc6ceca9164e67bc2c2cc89ff99a2f2055aa48",
+        "sha256": "10cf0ec411754ce1b80fd731792cb8f770d5e7a478133d828a48aeaf1ceefbfc",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2296,7 +2296,7 @@
         "direction": "paper-sanctuary",
         "milestone": 3,
         "path": "output/paper-sanctuary/milestones/03.png",
-        "sha256": "b7b0c6af35b5a0f9e38a40f576aae6bd4b082244a18d6974f9101a27b4bdedfa",
+        "sha256": "d84e7b6cb92cd50023bc1724afdc52b8a16dde4096b4fff8640510d2e456f02e",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2342,7 +2342,7 @@
         "direction": "paper-sanctuary",
         "milestone": 4,
         "path": "output/paper-sanctuary/milestones/04.png",
-        "sha256": "9cabee40ff6f61b27bf72f4bfa4a97c9278a9cebb3058bb85543b33329ef9947",
+        "sha256": "fc73406ac3494ea3281d6a22b2bde164663b01580aa793f34bd660da13a71323",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2388,7 +2388,7 @@
         "direction": "paper-sanctuary",
         "milestone": 5,
         "path": "output/paper-sanctuary/milestones/05.png",
-        "sha256": "95ef99909eb844c252d31f373ea023b97dce126139557212e18768f15c05dce4",
+        "sha256": "29987f8cf28b653b32c0b5e513bf3611c86742368a0f23ef7d243ccbd45a23d8",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2434,7 +2434,7 @@
         "direction": "paper-sanctuary",
         "milestone": 6,
         "path": "output/paper-sanctuary/milestones/06.png",
-        "sha256": "0cd76994b7bf32ae510c2b3e2b506a9e974717de8ae95d7a422e7bfd54f15486",
+        "sha256": "457a8d012ef654de2fbe155844234b0268ce6c2fcfeb092f5d73654f3539c930",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2480,7 +2480,7 @@
         "direction": "paper-sanctuary",
         "milestone": 7,
         "path": "output/paper-sanctuary/milestones/07.png",
-        "sha256": "da5b96bc717450bf66dfc34729b4c8d16bbdcd17b95fbb7b351de6b3441d74b9",
+        "sha256": "02aa481eb6813609a2876fca6286bb98612bb28c895547cc9258aaecde7e4039",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2526,7 +2526,7 @@
         "direction": "paper-sanctuary",
         "milestone": 8,
         "path": "output/paper-sanctuary/milestones/08.png",
-        "sha256": "9a1aa5c692915d84c2f2f78a922c8e712b650b737fa41aabbf5d8f4598c8be3c",
+        "sha256": "f5f9bc30ef1874fc2b365e9e5340b128f2ab5f27a85bea5c9d5888b8ac994ece",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2572,7 +2572,7 @@
         "direction": "paper-sanctuary",
         "milestone": 9,
         "path": "output/paper-sanctuary/milestones/09.png",
-        "sha256": "755de9477abc9c976080b8931fd64b7e9eec409693d408581dc62a7e004f9513",
+        "sha256": "10429b94f8c0410f4cb28e631c3a2181a22ac5d054e0d0609442b965ff339ca1",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2618,7 +2618,7 @@
         "direction": "paper-sanctuary",
         "milestone": 10,
         "path": "output/paper-sanctuary/milestones/10.png",
-        "sha256": "83bb344e624443d8497b36bc1b08b75d951d110fb1a47802952479b1200957e9",
+        "sha256": "1cd3eb2ecba403a0713aed7456cd90dca8da3869337a6b067f4e44afa6dfe9e5",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2664,7 +2664,7 @@
         "direction": "paper-sanctuary",
         "milestone": 11,
         "path": "output/paper-sanctuary/milestones/11.png",
-        "sha256": "93a95ed01a6eb91470bba1c018f9c26ecd53f17da7c90ec7b2d9f769569eb8ce",
+        "sha256": "b48e555cbb12397048f8a61eeb78c6ab240118f21a08c660b9110190685322da",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2710,7 +2710,7 @@
         "direction": "paper-sanctuary",
         "milestone": 12,
         "path": "output/paper-sanctuary/milestones/12.png",
-        "sha256": "b1e9055bafd21bb2019b795a1bc931d0d4374eef63c15d014bae4aa02f7c1aa3",
+        "sha256": "60403de62f0fc4f0cac669d19dd5e7f40b20433e28da8ebccf651ef3e4a77d46",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2756,7 +2756,7 @@
         "direction": "paper-sanctuary",
         "milestone": 13,
         "path": "output/paper-sanctuary/milestones/13.png",
-        "sha256": "1a0e88f90142b6e03bc38c091f7ad8b258e5d3bf4af189edd25add1023e7d07d",
+        "sha256": "0cdee161edc7584a40df9ee66f0baedf89afb825468dc9e4d708d4158328f433",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2802,7 +2802,7 @@
         "direction": "paper-sanctuary",
         "milestone": 14,
         "path": "output/paper-sanctuary/milestones/14.png",
-        "sha256": "190b4f713e1510a5727daa672628efd29b3cec316baf76cd27ef7d15ded9ee1a",
+        "sha256": "5b60e4adaa8455eba82776ed1f3d7dd714b66fb2ddb2b7445ffae3ced362150d",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2848,7 +2848,7 @@
         "direction": "paper-sanctuary",
         "milestone": 15,
         "path": "output/paper-sanctuary/milestones/15.png",
-        "sha256": "13fe0deee4608460b5f00960e2e14ceedc8a2fea81a7e168579bc8e805704338",
+        "sha256": "1debbd006c4ba68211e438223f79f25b1342a339b940311f715762aa6ba0e158",
         "diagnostics": {
           "direction": "paper-sanctuary",
           "dayPhase": "night",
@@ -2894,7 +2894,7 @@
         "direction": "twilight-refuge",
         "milestone": 1,
         "path": "output/twilight-refuge/milestones/01.png",
-        "sha256": "bd374027b4c41bde588d2e2a2e2c478762ab753a5ffaedec0565de9628b37e7d",
+        "sha256": "cf1b0d7056388807052694a4f95cf60294f8c73439767db0b7d8d6e3eae8cd0c",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -2940,7 +2940,7 @@
         "direction": "twilight-refuge",
         "milestone": 2,
         "path": "output/twilight-refuge/milestones/02.png",
-        "sha256": "19f861f31f4902635fc53231a16ef84d4c7200fbffd9778bfd0c864bdad9141b",
+        "sha256": "f809dc2d5c643f8bb98381ac43f1c439662d42380252728530a8f9f2296c0b6b",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -2986,7 +2986,7 @@
         "direction": "twilight-refuge",
         "milestone": 3,
         "path": "output/twilight-refuge/milestones/03.png",
-        "sha256": "c8207412a88ea33d03dd0dae44419c3ccc21910fdfdb9172a7e629eb35206c89",
+        "sha256": "7e77fb5ec198920bc0330e61abafa1dc50219a183f6bb6a978673ab3f838fc32",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3032,7 +3032,7 @@
         "direction": "twilight-refuge",
         "milestone": 4,
         "path": "output/twilight-refuge/milestones/04.png",
-        "sha256": "758ebc6918345ff028d64baf78ee5a5e43baec98a40b88d36f39d9a0a6056051",
+        "sha256": "da62fce18f488601c2e10cdc0a166fc3620269030b95f785dc4c84dccf4569cd",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3078,7 +3078,7 @@
         "direction": "twilight-refuge",
         "milestone": 5,
         "path": "output/twilight-refuge/milestones/05.png",
-        "sha256": "a158ba11e0b8827de708251f0b2d3c02b005236df40060a5d095b36eb02ce0d9",
+        "sha256": "fe8133b1a5cd864f716833442de2813aaefb19327f07a050483ef08d1860dbfa",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3124,7 +3124,7 @@
         "direction": "twilight-refuge",
         "milestone": 6,
         "path": "output/twilight-refuge/milestones/06.png",
-        "sha256": "2dd036a9c625453dd3b1b3004c97a3eff08b456bb7f43694cd703f6fa5b9489d",
+        "sha256": "a561d819b64dbc4da340fa048a25ad0c243a4195bb6bf07fd4f8f6bdc08de6fe",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3170,7 +3170,7 @@
         "direction": "twilight-refuge",
         "milestone": 7,
         "path": "output/twilight-refuge/milestones/07.png",
-        "sha256": "788e4e8ff0c1ce3d6e2892187cadbd5b44e3b73d3658ef83a9a5d0915938465c",
+        "sha256": "d5b8e6bb721938782e941010fed2908c8866b4d8e4ffa38f25b3814f4fc83341",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3216,7 +3216,7 @@
         "direction": "twilight-refuge",
         "milestone": 8,
         "path": "output/twilight-refuge/milestones/08.png",
-        "sha256": "6821285fafa32dc44a7002d63b40c06d16a23aa61e9ec2b679f68aff371a7786",
+        "sha256": "ccc05e861b7af5c9506f17ad0312146820d26763759d7a6b562f56edb01ccffb",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3262,7 +3262,7 @@
         "direction": "twilight-refuge",
         "milestone": 9,
         "path": "output/twilight-refuge/milestones/09.png",
-        "sha256": "c8e41cd830bdd273cb62923b11dbadb406fb7eefef26d923ba4179356e6786d4",
+        "sha256": "e28348f18c5b454518851e2e1b413ef6c4c7233250cd165e99352e62ae1b8d0a",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3308,7 +3308,7 @@
         "direction": "twilight-refuge",
         "milestone": 10,
         "path": "output/twilight-refuge/milestones/10.png",
-        "sha256": "31f746a1b38b07ecebc48409095e4c9ab4e7b9536664b1057c9500f0efbdec51",
+        "sha256": "be8a0f7b04b95779c475586a731d9dd9183ccd2f32b1f7e4e5baccc1d973e64a",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3354,7 +3354,7 @@
         "direction": "twilight-refuge",
         "milestone": 11,
         "path": "output/twilight-refuge/milestones/11.png",
-        "sha256": "2c21c3bc10f0fc851bf6f8ba32f18a6aa7620127c10eaa884e87b497f2b0260f",
+        "sha256": "8313613542dc6fdd95ec6b1f9c3502d20df870d9f3f447ddeb19747b3776ed89",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3400,7 +3400,7 @@
         "direction": "twilight-refuge",
         "milestone": 12,
         "path": "output/twilight-refuge/milestones/12.png",
-        "sha256": "055f3d9705a87f1808669a0bef9349c1a874d493b2145c237f6cd2e9a502028c",
+        "sha256": "8700edea866b8ee64e312954faa5473d4d287df3f1e22875c8b992543aad6b58",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3446,7 +3446,7 @@
         "direction": "twilight-refuge",
         "milestone": 13,
         "path": "output/twilight-refuge/milestones/13.png",
-        "sha256": "7ab724b672990f83ff6379600b1fa4aa989fa56be8976372323de277e1b6726f",
+        "sha256": "920bbe2460ece003bb0bd247866c82f9d3d018e3e5e28eb992fce8653cb78283",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3492,7 +3492,7 @@
         "direction": "twilight-refuge",
         "milestone": 14,
         "path": "output/twilight-refuge/milestones/14.png",
-        "sha256": "5d79c08035fe89a16d21cc2dc0df4e4a95c6659d325e54e7e7648ece53ba1402",
+        "sha256": "8f1df304942f94eb54ca9795d8b5452f93878bbad045847677e9e0185ff780c1",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3538,7 +3538,7 @@
         "direction": "twilight-refuge",
         "milestone": 15,
         "path": "output/twilight-refuge/milestones/15.png",
-        "sha256": "8965888a6c6134ab1457a078414bb2d6bd63f0f8ea4162252aebf68231f254a1",
+        "sha256": "2945da51d4589b69807e1ad72aefb2e19db610a122fc53250b81be71e6f2aea0",
         "diagnostics": {
           "direction": "twilight-refuge",
           "dayPhase": "night",
@@ -3585,41 +3585,41 @@
       {
         "direction": "verdant-atelier",
         "path": "output/verdant-atelier-contact-sheet.jpg",
-        "sha256": "ea1db1e4db477e982ae640461e014f70dd2f224872bee73f971dc9b535980fde",
-        "bytes": 157084
+        "sha256": "4bd737ae389c2d2d180a5de1a983b8594ff6175a6fbaf22c56a0a795ffeedb63",
+        "bytes": 170787
       },
       {
         "direction": "verdant-atelier",
         "kind": "milestones",
         "path": "output/verdant-atelier-milestones.jpg",
-        "sha256": "51357a7c8cd20bbe0d42b189cf37fa30d1671bb141ae1eca5267f3123c10a754",
-        "bytes": 250391
+        "sha256": "6b971946be054e222b9bc1199fffbdc949564145365141d63974974ce7e88434",
+        "bytes": 271522
       },
       {
         "direction": "paper-sanctuary",
         "path": "output/paper-sanctuary-contact-sheet.jpg",
-        "sha256": "7ae0efd9b6279b792ee97e070b86320742fe191c034afee0b995a94e3c10f6e1",
-        "bytes": 176941
+        "sha256": "fcc0455927c5afca18a675beef099a9bad7ddd6cceb97ec4a641cfa8c3335a3e",
+        "bytes": 186131
       },
       {
         "direction": "paper-sanctuary",
         "kind": "milestones",
         "path": "output/paper-sanctuary-milestones.jpg",
-        "sha256": "f3ab189961522ebe09cde1d0bf6d392ca94ad07adcf9ac61fcb944e39ac05b26",
-        "bytes": 249307
+        "sha256": "afc128b80ceb809f44488c7e926d2be3e77c65c48a213ffb9e32f97004183785",
+        "bytes": 267139
       },
       {
         "direction": "twilight-refuge",
         "path": "output/twilight-refuge-contact-sheet.jpg",
-        "sha256": "d4f2cf9a93ed3ddd1c71ee11b4ec8263e8e58fb17a68487efb9e6210ca315c85",
-        "bytes": 124110
+        "sha256": "2c8d934f2ddb14b96f6641ef18e28acd3a78eccd09c4bf1a43a3a737516fa63b",
+        "bytes": 142388
       },
       {
         "direction": "twilight-refuge",
         "kind": "milestones",
         "path": "output/twilight-refuge-milestones.jpg",
-        "sha256": "b2bc558e45888380ee2590bafad4fe0db6bac804b7de37a1c04c2873f3b99c34",
-        "bytes": 217032
+        "sha256": "d48e209719a6d4ee715fc8c147bd0ad534c1dcf335a4503c79f9fdb0573ae492",
+        "bytes": 246440
       }
     ],
     "motion_clips": [
@@ -3634,8 +3634,8 @@
         ],
         "frame_count": 58,
         "path": "output/verdant-atelier/motion-standard.mp4",
-        "sha256": "065c84f0e5893a462b36474f1403cabe38917c4b35204f091c8f5607fe2116b1",
-        "bytes": 135561
+        "sha256": "0f062f40e477837af6f998b3dc2b0f93243465003725f9de13ebef3a21df326a",
+        "bytes": 142410
       },
       {
         "direction": "verdant-atelier",
@@ -3646,8 +3646,8 @@
         ],
         "frame_count": 26,
         "path": "output/verdant-atelier/motion-reduced.mp4",
-        "sha256": "87dd918e1512048f47d80535b112cdf2f4720d803c25b942d46df7e1e41561eb",
-        "bytes": 55171
+        "sha256": "658a46e12e6654e0b7d5dfe06763c8b87dc82c0252ddba4bd4692e1f0a45467e",
+        "bytes": 65244
       },
       {
         "direction": "paper-sanctuary",
@@ -3660,8 +3660,8 @@
         ],
         "frame_count": 58,
         "path": "output/paper-sanctuary/motion-standard.mp4",
-        "sha256": "e339ca1c325723f8299408c8708e2a4fe24d8ffb299b8a659c2fb226beb13bc5",
-        "bytes": 148941
+        "sha256": "41780872dde369b5b9f9ef8bba05f30172abab095e9e10b8120ac0464d1f2e76",
+        "bytes": 152128
       },
       {
         "direction": "paper-sanctuary",
@@ -3672,8 +3672,8 @@
         ],
         "frame_count": 26,
         "path": "output/paper-sanctuary/motion-reduced.mp4",
-        "sha256": "019ca6031d0e9236c2fade33247b8e55aa7183a1f4cbf5aa35a318462368f345",
-        "bytes": 60823
+        "sha256": "945cc957ca28a6489455b03cf334066248845b698050d01f7dce2032b12e9607",
+        "bytes": 69945
       },
       {
         "direction": "twilight-refuge",
@@ -3686,8 +3686,8 @@
         ],
         "frame_count": 58,
         "path": "output/twilight-refuge/motion-standard.mp4",
-        "sha256": "8763692ef3fb5f1b2c7e9804909b2030789da8c70529ff16e3c3f0e2388a7333",
-        "bytes": 107377
+        "sha256": "0841cfe0a68cbcc480ac25e0610b8f50bb66c7fb846cea59274faf4e0d5861d1",
+        "bytes": 118119
       },
       {
         "direction": "twilight-refuge",
@@ -3698,8 +3698,8 @@
         ],
         "frame_count": 26,
         "path": "output/twilight-refuge/motion-reduced.mp4",
-        "sha256": "1b084be7c573512916c97329e84b72379860fe83f6a34ef969137312c38225b9",
-        "bytes": 49549
+        "sha256": "22c917fc6345534c9bcd30234b0396c51650e42266954f27e1dc91eae453d466",
+        "bytes": 56370
       }
     ]
   },

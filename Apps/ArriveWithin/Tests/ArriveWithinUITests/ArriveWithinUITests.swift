@@ -315,15 +315,94 @@ final class ArriveWithinUITests: XCTestCase {
     app.launch()
 
     XCTAssertTrue(app.buttons["onboarding.explore"].waitForExistence(timeout: 8))
+    // Each audit records every issue it finds, not only the first; any issue still fails the test.
+    continueAfterFailure = true
     try app.performAccessibilityAudit()
+    continueAfterFailure = false
 
     app.buttons["onboarding.explore"].tap()
     XCTAssertTrue(app.staticTexts["garden.nativeFallback.message"].waitForExistence(timeout: 8))
+    continueAfterFailure = true
     try app.performAccessibilityAudit()
+    continueAfterFailure = false
 
     app.buttons["garden.meditate"].tap()
     XCTAssertTrue(app.descendants(matching: .any)["practice.mode"].waitForExistence(timeout: 5))
-    try app.performAccessibilityAudit()
+    continueAfterFailure = true
+    try app.performAccessibilityAudit { issue in
+      var description = issue.detailedDescription
+      if let element = issue.element, element.exists {
+        description += "\n\(element.identifier) \(element.label) \(element.frame)"
+      }
+      let attachment = XCTAttachment(string: description)
+      attachment.name = "Practice accessibility audit issue"
+      self.add(attachment)
+      return false
+    }
+  }
+
+  func testGuidedLibraryContrastWithResultsAndEmptyFavorites() throws {
+    for largeText in [false, true] {
+      let app = XCUIApplication()
+      app.launchArguments = ["-ui-test-reset", "-ui-test-seed", "424242", "-ui-test-native-garden"]
+      if largeText {
+        app.launchArguments += [
+          "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityExtraExtraExtraLarge",
+          "-ui-test-dynamic-type-ax5",
+        ]
+      }
+      app.launch()
+      app.buttons["onboarding.explore"].tap()
+      app.buttons["garden.meditate"].tap()
+      let favorites = app.switches["Favorites only"].firstMatch
+      XCTAssertTrue(favorites.waitForExistence(timeout: 8))
+      let size = largeText ? "AX5" : "Default"
+      continueAfterFailure = true
+      try XCTContext.runActivity(named: "\(size) guided library with results") { _ in
+        try app.performAccessibilityAudit(for: .contrast)
+      }
+      reveal({ favorites.switches.firstMatch }, in: app).tap()
+      let count = app.staticTexts["guided.results.count"]
+      XCTAssertTrue(count.waitForExistence(timeout: 5))
+      XCTAssertEqual(count.label, "0 practices")
+      try XCTContext.runActivity(named: "\(size) guided library with empty favorites") { _ in
+        try app.performAccessibilityAudit(for: .contrast)
+      }
+      continueAfterFailure = false
+      app.terminate()
+    }
+  }
+
+  func testLiveGardenOverlayKeepsContrastWhenAppearanceAndPhaseDiffer() throws {
+    for (appearance, clockFixture) in [("light", "dusk-v1"), ("dark", "day-v1")] {
+      let app = XCUIApplication()
+      app.launchArguments = [
+        "-ui-test-reset",
+        "-ui-test-seed", "424242",
+        "-ui-test-capture-provenance",
+        "-ui-test-marketing-clock", clockFixture,
+        "-ui-test-\(appearance)-appearance",
+      ]
+      app.launch()
+
+      XCTAssertTrue(app.buttons["onboarding.explore"].waitForExistence(timeout: 8))
+      app.buttons["onboarding.explore"].tap()
+      XCTAssertTrue(app.staticTexts["garden.stage"].waitForExistence(timeout: 8))
+      XCTAssertTrue(app.webViews["garden.renderer.ready"].waitForExistence(timeout: 8))
+      // Day and stage stay readable status; no separator glyph is drawn as its own text element.
+      XCTAssertTrue(app.staticTexts["Day 0 of 30"].exists)
+      XCTAssertFalse(app.staticTexts["·"].exists)
+      // The clock fixture requires the hidden provenance element, which is not product text.
+      try app.performAccessibilityAudit(for: .contrast) { issue in
+        issue.element?.identifier == "marketing.capture.provenance"
+      }
+
+      let screenshot = XCTAttachment(screenshot: app.screenshot())
+      screenshot.name = "Live garden overlay — \(appearance) appearance at \(clockFixture)"
+      screenshot.lifetime = .keepAlways
+      add(screenshot)
+      app.terminate()
+    }
   }
 
   func testIPadAccessibilityTypeKeepsSidebarAndPracticeReachable() throws {

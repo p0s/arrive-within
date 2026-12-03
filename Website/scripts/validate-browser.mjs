@@ -124,10 +124,23 @@ async function inspectRoute(browser, route, viewport) {
   await page.route("**/*", (requestRoute) => fulfillFromDist(requestRoute, externalRequests));
 
   const response = await page.goto(`${ORIGIN}${route}`, { waitUntil: "load" });
+  if (response?.status() !== 200) throw new Error(`${route}/${viewport.id}: page returned ${response?.status()}`);
+  await page.locator("a.skip-link[href='#main']").waitFor({ state: "attached" });
+  await page.waitForFunction(() => document.hasFocus(), undefined, { timeout: 5_000 });
   await page.keyboard.press("Tab");
-  const skipLinkWorks = await page.evaluate(() => document.activeElement.matches(".skip-link") && getComputedStyle(document.activeElement).clipPath === "none");
+  await page.waitForFunction(() => document.activeElement?.matches(".skip-link") && getComputedStyle(document.activeElement).clipPath === "none", undefined, { timeout: 5_000 })
+    .catch(async (error) => {
+      const state = await page.evaluate(() => ({
+        focused: document.hasFocus(),
+        active: document.activeElement?.tagName,
+        className: document.activeElement?.className,
+        clipPath: getComputedStyle(document.querySelector(".skip-link")).clipPath,
+      }));
+      throw new Error(`${route}/${viewport.id}: Tab did not reveal and focus the skip link (${JSON.stringify(state)})`, { cause: error });
+    });
   await page.keyboard.press("Enter");
-  if (!skipLinkWorks || new URL(page.url()).hash !== "#main") throw new Error(`${route}/${viewport.id}: keyboard skip link failed`);
+  await page.waitForFunction(() => location.hash === "#main" && document.querySelector("main:target"), undefined, { timeout: 5_000 })
+    .catch((error) => { throw new Error(`${route}/${viewport.id}: Enter did not navigate to the main content`, { cause: error }); });
   await page.locator(".brand-mark").first().evaluate(async (element) => {
     await /** @type {HTMLImageElement} */ (element).decode();
   });

@@ -18,7 +18,12 @@ import {
   type NarrativeSlide,
 } from "./contracts";
 import { normalizeOpaqueRgbPng } from "./deterministic-png";
-import { validateOpaqueRgbPng } from "./image-validation";
+import {
+  assertUniqueSlideImages,
+  validateOpaqueRgbPng,
+  validateRenderedScreenshotContent,
+  type RenderedScreenshotContent,
+} from "./image-validation";
 import { validateCaptures } from "./validate-captures";
 
 type ManifestItem = {
@@ -59,6 +64,7 @@ type SetManifest = {
   device: DeviceId;
   width: number;
   height: number;
+  renderer: string;
   humanVisualReview: { state: string; reviewer: string | null; reviewedAt: string | null; notes: string | null };
   network: { externalRequests: number };
   pixelNormalization: string;
@@ -146,6 +152,21 @@ function sha256(data: Buffer): string {
   return createHash("sha256").update(data).digest("hex");
 }
 
+function renderContentMatches(
+  recorded: RenderedScreenshotContent,
+  measured: RenderedScreenshotContent,
+): boolean {
+  const tolerance = 1e-9;
+  return recorded.status === "pass"
+    && recorded.errors.length === 0
+    && recorded.channelStandardDeviations.length === measured.channelStandardDeviations.length
+    && recorded.channelStandardDeviations.every(
+      (deviation, index) => Math.abs(deviation - measured.channelStandardDeviations[index]) <= tolerance,
+    )
+    && Math.abs(recorded.entropy - measured.entropy) <= tolerance
+    && Math.abs(recorded.sharpness - measured.sharpness) <= tolerance;
+}
+
 async function artifact(root: string, filename: string): Promise<{ filename: string; bytes: number; sha256: string }> {
   const data = await readFile(path.join(root, filename));
   return { filename, bytes: data.byteLength, sha256: sha256(data) };
@@ -198,7 +219,8 @@ async function validateSet(
     manifest.device !== device ||
     manifest.width !== width ||
     manifest.height !== height ||
-    manifest.pixelNormalization !== "Deterministic RGB PNG encoding with each RGB least-significant bit cleared" ||
+    manifest.renderer !== "Playwright slide-locator screenshot at device scale with Sharp 0.35.3 Lanczos3 spatial resampling" ||
+    manifest.pixelNormalization !== "Exact 1x/2x opaque RGB surface; Lanczos3 resampling to the frozen canvas, then each RGB least-significant bit cleared" ||
     manifest.network.externalRequests !== 0 ||
     manifest.sourceCaptures.sourceRevision !== captures.source_revision ||
     manifest.uploadAuthorization !== expectedUploadAuthorization
@@ -223,6 +245,8 @@ async function validateSet(
     throw new Error(`${locale}/${device}: wrong manifest image count`);
   }
 
+  assertUniqueSlideImages(manifest.items, `${locale}/${device}`);
+  const measuredContent: RenderedScreenshotContent[] = [];
   for (let index = 0; index < manifest.items.length; index += 1) {
     const item = manifest.items[index];
     const slide = slides[index];
@@ -243,6 +267,11 @@ async function validateSet(
     const absolute = path.join(root, item.filename);
     const validation = await validateOpaqueRgbPng(absolute, width, height);
     if (validation.status !== "pass") throw new Error(`${locale}/${device}/${item.filename}: ${validation.errors.join("; ")}`);
+    const renderContent = await validateRenderedScreenshotContent(absolute);
+    if (renderContent.status !== "pass") {
+      throw new Error(`${locale}/${device}/${item.filename}: rendered screenshot content failed: ${renderContent.errors.join("; ")}`);
+    }
+    measuredContent.push(renderContent);
     const imageData = await readFile(absolute);
     if (sha256(imageData) !== item.sha256) {
       throw new Error(`${locale}/${device}/${item.filename}: manifest SHA-256 mismatch`);
@@ -273,7 +302,12 @@ async function validateSet(
     expectedImages: number;
     actualImages: number;
     externalRequests: number;
-    results: Array<{ file: string; status: string; geometry: Geometry }>;
+    results: Array<{
+      file: string;
+      status: string;
+      geometry: Geometry;
+      renderContent: RenderedScreenshotContent;
+    }>;
   };
   if (
     validation.status !== "pass" ||
@@ -282,7 +316,11 @@ async function validateSet(
     validation.externalRequests !== 0 ||
     validation.results.length !== slides.length ||
     validation.results.some((item, index) => {
-      if (item.status !== "pass" || item.file !== expectedPngNames[index]) return true;
+      if (
+        item.status !== "pass"
+        || item.file !== expectedPngNames[index]
+        || !renderContentMatches(item.renderContent, measuredContent[index])
+      ) return true;
       try {
         assertGeometry(item.geometry, `${locale}/${device}/${item.file}`, {
           canvasHeight: height,

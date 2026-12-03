@@ -1,4 +1,13 @@
 import { readFile } from "node:fs/promises";
+import sharp from "sharp";
+
+export type RenderedScreenshotContent = {
+  status: "pass" | "fail";
+  channelStandardDeviations: [number, number, number];
+  entropy: number;
+  sharpness: number;
+  errors: string[];
+};
 
 export type ImageValidation = {
   file: string;
@@ -8,8 +17,56 @@ export type ImageValidation = {
   format?: "png";
   colorType?: number;
   opaqueRgb?: boolean;
+  renderContent?: RenderedScreenshotContent;
   errors: string[];
 };
+
+export async function validateRenderedScreenshotContent(file: string): Promise<RenderedScreenshotContent> {
+  try {
+    const { channels, entropy, sharpness } = await sharp(file).stats();
+    const measuredChannelStandardDeviations = channels.slice(0, 3).map((channel) => channel.stdev) as [number, number, number];
+    const errors: string[] = [];
+    if (channels.length !== 3 || !measuredChannelStandardDeviations.every(Number.isFinite)) {
+      errors.push("rendered screenshot must contain exactly three readable RGB channels");
+    }
+    if (measuredChannelStandardDeviations.some((deviation) => deviation <= 2)) {
+      errors.push("rendered screenshot is visually empty or lacks RGB detail");
+    }
+    if (!Number.isFinite(entropy) || entropy <= 0.5) {
+      errors.push("rendered screenshot has insufficient pixel entropy");
+    }
+    if (!Number.isFinite(sharpness) || sharpness <= 0.25) {
+      errors.push("rendered screenshot has insufficient edge detail");
+    }
+    return {
+      status: errors.length === 0 ? "pass" : "fail",
+      channelStandardDeviations: measuredChannelStandardDeviations.map((value) => Number(value.toFixed(6))) as [number, number, number],
+      entropy: Number(entropy.toFixed(6)),
+      sharpness: Number(sharpness.toFixed(6)),
+      errors,
+    };
+  } catch (error) {
+    return {
+      status: "fail",
+      channelStandardDeviations: [0, 0, 0],
+      entropy: 0,
+      sharpness: 0,
+      errors: [error instanceof Error ? error.message : String(error)],
+    };
+  }
+}
+
+export function assertUniqueSlideImages(
+  items: readonly { filename: string; sha256: string }[],
+  context: string,
+): void {
+  const seen = new Map<string, string>();
+  for (const item of items) {
+    const prior = seen.get(item.sha256);
+    if (prior) throw new Error(`${context}/${item.filename}: duplicate slide pixels match ${prior}`);
+    seen.set(item.sha256, item.filename);
+  }
+}
 
 export async function validateOpaqueRgbPng(
   file: string,
