@@ -27,7 +27,7 @@ import {
   validationText,
   type ImageValidation,
 } from "./image-validation";
-import { captureStableScreenshot } from "./stable-screenshot";
+import { captureStableScreenshot, type StableScreenshot, UnstableSurfaceError } from "./stable-screenshot";
 import { validateCaptures } from "./validate-captures";
 
 type Options = {
@@ -229,6 +229,23 @@ async function main() {
     (slide) => `${String(slide.index).padStart(2, "0")}-${slug(slide.id)}-${slug(options.locale)}-${slug(options.device)}-${options.width}x${options.height}.png`,
   );
   const unexpectedPngs = (await readdir(root)).filter((file) => file.endsWith(".png") && !expectedPngNames.includes(file));
+  const reference = new Map<string, string>();
+  if (process.argv.includes("--match-candidate")) {
+    const manifest = JSON.parse(await readFile(path.join(ROOT, "exports", "_candidate-manifest.json"), "utf8"));
+    if (narrative || manifest.sourceRevision !== captures.source_revision ||
+        !Array.isArray(manifest.slideGeometryResults) || manifest.slideGeometryResults.length !== plan.expected_final_images) {
+      throw new Error("reproduction requires a complete candidate for this exact source");
+    }
+    for (const row of manifest.slideGeometryResults) {
+      if (row.locale !== options.locale || row.device !== options.device) continue;
+      if (!expectedPngNames.includes(row.filename) || reference.has(row.filename) ||
+          typeof row.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(row.sha256)) {
+        throw new Error("invalid or duplicate candidate image identity");
+      }
+      reference.set(row.filename, row.sha256);
+    }
+    if (reference.size !== slides.length) throw new Error("incomplete candidate image identities");
+  }
   if (unexpectedPngs.length) throw new Error(`refusing output set with stale/unexpected PNGs: ${unexpectedPngs.join(", ")}`);
 
   // Use the host-verified current renderer; keep the existing reproducibility gate.
@@ -394,7 +411,10 @@ async function main() {
       const absolute = path.join(root, filename);
       const slideDocumentTop = await slide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
       await page.evaluate((top) => window.scrollTo(0, top - 40), slideDocumentTop);
-      await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      const waitForNextPaint = () => page.evaluate(() => new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }));
+      await waitForNextPaint();
       const captureBounds = await slide.boundingBox();
       if (
         !captureBounds
@@ -405,19 +425,33 @@ async function main() {
       ) {
         throw new Error(`${planned.id}: screenshot viewport does not preserve the fixed 40px canvas inset`);
       }
-      const stableScreenshot = await captureStableScreenshot(
-        async () => {
-          const capture = await slide.screenshot({
-            animations: "disabled",
-            caret: "hide",
-            scale: "device",
-          });
-          return normalizeCapturedSurfacePng(capture, options.width, options.height);
-        },
-        async () => {
-          await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
-        },
-      );
+      const captureClip = {
+        x: captureBounds.x,
+        y: captureBounds.y,
+        width: captureBounds.width,
+        height: captureBounds.height,
+      };
+      let stableScreenshot: StableScreenshot;
+      try {
+        stableScreenshot = await captureStableScreenshot(
+          async () => {
+            const capture = await page.screenshot({
+              clip: captureClip,
+              animations: "allow",
+              caret: "initial",
+              scale: "device",
+            });
+            return normalizeCapturedSurfacePng(capture, options.width, options.height);
+          },
+          waitForNextPaint,
+          reference.size ? (frame) => sha256(frame) === reference.get(filename) : undefined,
+        );
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        const message = `${planned.id} (${options.locale}/${options.device}): ${reason}`;
+        if (error instanceof UnstableSurfaceError) throw new UnstableSurfaceError(message);
+        throw new Error(message, { cause: error });
+      }
       await writeFile(absolute, stableScreenshot.image);
       const validation = await validateOpaqueRgbPng(absolute, options.width, options.height);
       const data = await readFile(absolute);
@@ -449,9 +483,9 @@ async function main() {
     contactSheet = await makeContactSheet(items, root);
   } finally {
     await browser.close();
+    if (blockedExternalRequests !== 0) throw new Error(`blocked ${blockedExternalRequests} attempted external request(s)`);
   }
 
-  if (blockedExternalRequests !== 0) throw new Error(`blocked ${blockedExternalRequests} attempted external request(s)`);
   if (items.some((item) => item.validation.status !== "pass")) throw new Error("one or more output PNGs failed validation");
 
   const validation = {
@@ -554,7 +588,14 @@ async function main() {
   );
 }
 
-main().catch((error) => {
+// Only for a source-bound comparison, discard an unstable browser context
+// once and render the entire six-slide set again in a fresh one. Both passes
+// still require every freshly captured image to match the locked candidate.
+main().catch(async (error) => {
+  if (!(error instanceof UnstableSurfaceError) || !process.argv.includes("--match-candidate")) throw error;
+  console.warn(error.message + ". Rebuilding this set in a fresh browser context.");
+  await main();
+}).catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 });

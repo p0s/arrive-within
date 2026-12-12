@@ -4,8 +4,9 @@
   "generated_at": null,
   "generation_time_policy": "omitted-for-byte-reproducibility",
   "product": "Arrive Within",
-  "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
+  "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
   "passes": 2,
+  "verified_first_export_sha256": "4f8c9448dd9d5c6bae7cdb9fe1532533e9f26a802eea7a3563c0cd03d33b2d9a",
   "sets_per_pass": 4,
   "images_per_pass": 24,
   "external_network_policy": "Each exporter blocks non-local requests and fails if any are attempted.",
@@ -17,12 +18,12 @@
   "upload_authorization": "candidate-only-human-review-pending-not-upload-authorized",
   "pass_1": {
     "files": 47,
-    "sha256": "9e66e458837c13b0f0ddb14b789b097fb859dd93129b02a7769270ba4720ce49",
+    "sha256": "4f8c9448dd9d5c6bae7cdb9fe1532533e9f26a802eea7a3563c0cd03d33b2d9a",
     "artifacts": [
       {
         "file": "_matrix-manifest.json",
         "bytes": 15434,
-        "sha256": "18c0a23ce512c3624a27bd3c82cd586c90c095a23ebb11f7560dd48be597f82c"
+        "sha256": "67bf8c5f0b6477cc3977bd5c89ceda5fcb7ab6538f6d8ae4ced367bb73f25c6f"
       },
       {
         "file": "_matrix-validation.json",
@@ -36,18 +37,18 @@
       },
       {
         "file": "de-DE/ipad-13/_contact-sheet.jpg",
-        "bytes": 273736,
-        "sha256": "a22a0f12a20d00ecdfa0dcf0c56a118a5bd53e0a0feeb2b2438b0d066d378dd9"
+        "bytes": 273904,
+        "sha256": "12cd06c991802f7fb0b1f61fbb8fc42425bef1435838be7feb7cb7198c660c8b"
       },
       {
         "file": "de-DE/ipad-13/_manifest.json",
         "bytes": 24711,
-        "sha256": "02f2620dda3a5c1856bf7492859458439ebde96520b1d011b53020d03cb76bb4"
+        "sha256": "d01d7e6c88a698da73a025f50c00b130996186c3adb082f69ba9aab4f8e77512"
       },
       {
         "file": "de-DE/ipad-13/_validation.json",
-        "bytes": 8462,
-        "sha256": "5a921849276a71af60078eb3aee118be9dbba1d764523df080012d9b43ed9b25"
+        "bytes": 8461,
+        "sha256": "0d007d2ceefb15f3854f1859bb8bafa86a179650cf4f2b4405b3a0587ae53c34"
       },
       {
         "file": "de-DE/ipad-13/_validation.txt",
@@ -56,53 +57,53 @@
       },
       {
         "file": "de-DE/ipad-13/01-growth-rhythm-de-de-ipad-13-2064x2752.png",
-        "bytes": 450250,
-        "sha256": "55fb65c1c1c1fef8d72a57a9fcaeb14b21abccfd55e1b1320a8ac43a660c7f67"
+        "bytes": 451083,
+        "sha256": "f57ce567032ba3a043fda70c63266021142f6bf10c2118a06610333be546afa0"
       },
       {
         "file": "de-DE/ipad-13/02-growth-take-root-de-de-ipad-13-2064x2752.png",
-        "bytes": 637663,
-        "sha256": "b46f32ee4e43f18cb4ab4395bab168dbf8cc658cdaa612048a4023d3cb6b55ab"
+        "bytes": 638755,
+        "sha256": "0fff758beb00d776bda5bf9b8f2146052f1da2518300591770d7032e4328ab77"
       },
       {
         "file": "de-DE/ipad-13/03-growth-arrive-de-de-ipad-13-2064x2752.png",
-        "bytes": 465872,
-        "sha256": "d9d9eee5b9be60103a3ae22c21eaa8a66adca65f2d10600515240f4c53ff255a"
+        "bytes": 466785,
+        "sha256": "d4e502c430c162348cedcaed9b9bcd2af2c1346e4c0e6e88660ee23129a30097"
       },
       {
         "file": "de-DE/ipad-13/04-growth-stays-de-de-ipad-13-2064x2752.png",
-        "bytes": 494445,
-        "sha256": "7852857cf796665b3eda647913742948afc8666503ee5d260434e455c5f32578"
+        "bytes": 495953,
+        "sha256": "8857cbf82e011da07a46e1bf28b8251f3f0c3d10e4c6ea2ece9160667d3cecf3"
       },
       {
         "file": "de-DE/ipad-13/05-growth-reflect-de-de-ipad-13-2064x2752.png",
-        "bytes": 424458,
-        "sha256": "ffefeaccfae1645a7f0e5fb2a95e8f08f274a940487bc55870d40aba74cebd42"
+        "bytes": 425679,
+        "sha256": "d3cfa8b47a7dd65675460434c5b5547f21c73d795de46c054c5f5f2b8451f070"
       },
       {
         "file": "de-DE/ipad-13/06-growth-refuge-de-de-ipad-13-2064x2752.png",
-        "bytes": 475070,
-        "sha256": "45139db1037eac443e086690dcb012b74df5e87320268753581a986ecbe0efd2"
+        "bytes": 475929,
+        "sha256": "b4e6f9c6ac7bf3d997a0e6305b922b62be4c3acf5db0b519fdfe24e6297b083c"
       },
       {
         "file": "de-DE/ipad-13/arrive-within-app-store-de-de-ipad-13.zip",
-        "bytes": 3101455,
-        "sha256": "29b95daea21ef2ddc531265dad44409108450c23808d70de0588e4017601ad45"
+        "bytes": 3108252,
+        "sha256": "0cb57aea929adfc19cc28b540b26b9ab05362ce00bb12a7d27a6e714a4c8713d"
       },
       {
         "file": "de-DE/iphone-6.9/_contact-sheet.jpg",
-        "bytes": 410797,
-        "sha256": "8c5f2b8eb3513f31d876c7ffb99b60de204ddc5baad0358dd41148348770d1af"
+        "bytes": 410574,
+        "sha256": "ceea9725682a6967a8b2ff529b30ba1d057514225d3da1787c112a8906584621"
       },
       {
         "file": "de-DE/iphone-6.9/_manifest.json",
         "bytes": 24799,
-        "sha256": "026eaa891205c0ed9daa4f8e3593f7df404bee7c2e12a1996fb6a46122b5ff2f"
+        "sha256": "f58c5eb4b947ffc41815b46a99080b8cf680077ea9a6895ed68d78101d68a281"
       },
       {
         "file": "de-DE/iphone-6.9/_validation.json",
-        "bytes": 8473,
-        "sha256": "35996d1b6b384cb2f2bcefcbf1724f7489017b761a1967a804d9d46442f87bcf"
+        "bytes": 8470,
+        "sha256": "0883a7313b89c806cccb3637905f47284211eadad1904302b7dbf17003cf24a0"
       },
       {
         "file": "de-DE/iphone-6.9/_validation.txt",
@@ -111,53 +112,53 @@
       },
       {
         "file": "de-DE/iphone-6.9/01-growth-rhythm-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 473498,
-        "sha256": "2b708bf6514fd28c5f107381c2f2561fad30de23d2177da5d077cba1883f7975"
+        "bytes": 472627,
+        "sha256": "78b1140a764c81548c6f638f5f6c18a315186cd52c52993e77775d5070960837"
       },
       {
         "file": "de-DE/iphone-6.9/02-growth-take-root-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 521647,
-        "sha256": "0cdc441ae3aaa401853a30f43d2cb50a5d2769fb1c97f211d4c81dc2b7c930f9"
+        "bytes": 522606,
+        "sha256": "5a6f6b1cba8d7f7b27addb81457bda3c2283ab92a6229fe1c3edbb1a17b8ef18"
       },
       {
         "file": "de-DE/iphone-6.9/03-growth-arrive-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 376889,
-        "sha256": "0848d6e97d9bd48e8e5f5c8eeabc439de5a6740846492e223104679d1f0eb5e2"
+        "bytes": 377264,
+        "sha256": "1e4dc8d3c081634897f31b3d3493fd0590032dc72a4d05a09e1afcc1675c173e"
       },
       {
         "file": "de-DE/iphone-6.9/04-growth-stays-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 442882,
-        "sha256": "33744d2b87049746f970b92c6508448f133845d1c8df6aab9ad6cf45e9e68605"
+        "bytes": 442777,
+        "sha256": "bd9088d1f6afc73e24c6277e8bdc96ac4ce5549f4e728feead69e03567209a46"
       },
       {
         "file": "de-DE/iphone-6.9/05-growth-reflect-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 358214,
-        "sha256": "59ab5f391c9e8ca7dd3703401bd97466cba3f7843e872c6f80bbd4d1ea5be6ec"
+        "bytes": 356649,
+        "sha256": "49e2d8e2dd1535ae1caac852f8caad72d8b8027f20f1724add7f5defcd78f285"
       },
       {
         "file": "de-DE/iphone-6.9/06-growth-refuge-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 386518,
-        "sha256": "5939d935b50aba81e9e7bc59aaa3fdee51c94ac331f84522a9fddb2319ba828c"
+        "bytes": 386969,
+        "sha256": "588b1670a9df54bfd995b3636e7350ea28a016f47b10e8e0c14f7b52b20a6f8d"
       },
       {
         "file": "de-DE/iphone-6.9/arrive-within-app-store-de-de-iphone-6.9.zip",
-        "bytes": 2875553,
-        "sha256": "20ec4c449610076623368d9080131315c90bce226b92f9e595e8492294153cce"
+        "bytes": 2874630,
+        "sha256": "ccbcddcbcee60ac40ea86bfffe066b992b40d13d5af27fdd57eae4534df9183b"
       },
       {
         "file": "en-US/ipad-13/_contact-sheet.jpg",
-        "bytes": 263861,
-        "sha256": "f94f4f94faff836199d86a2679b25f53a6f3f3a3769f364f6d18fe9286c6657a"
+        "bytes": 263960,
+        "sha256": "ccbef087dd3df3f43f23809a20608315938467311c7c6ace324f764a9d2a2e6b"
       },
       {
         "file": "en-US/ipad-13/_manifest.json",
         "bytes": 24729,
-        "sha256": "b61171ffcec7e8ca73b5640ee5b9baf5fc91271dbb12e2d5a619709ac9b33d31"
+        "sha256": "264b99835268fb51a9bd0dc1d5ae7ebbc69ec2e692f6bbbbc1dff4d326c24a88"
       },
       {
         "file": "en-US/ipad-13/_validation.json",
-        "bytes": 8464,
-        "sha256": "52bfe1b4e97a904212f76c49fbc598eda01959499fe23623bf08821e1ace81e8"
+        "bytes": 8463,
+        "sha256": "a1dce5ec4ce7472a7ddd9469cc92d7b3e7aeca7efb0a481cb99c59d913321c0d"
       },
       {
         "file": "en-US/ipad-13/_validation.txt",
@@ -166,53 +167,53 @@
       },
       {
         "file": "en-US/ipad-13/01-growth-rhythm-en-us-ipad-13-2064x2752.png",
-        "bytes": 453528,
-        "sha256": "cbba8d0ab239c02a92889eccd11a0dcabc989aad6562230d349685d62dc09847"
+        "bytes": 454836,
+        "sha256": "06367da363b5823652b39a93e302f64acdc303e51c65af14dcc900ae3bdb7e53"
       },
       {
         "file": "en-US/ipad-13/02-growth-take-root-en-us-ipad-13-2064x2752.png",
-        "bytes": 599098,
-        "sha256": "3da06221870c7a6f88953afe1324562c8f2983cb1d93db6b1fcee9e4b01f84ae"
+        "bytes": 599669,
+        "sha256": "c2170fac48a8fffe921468ce3dbe6893387a15cf5fb60718b76f2c3354d5ca1f"
       },
       {
         "file": "en-US/ipad-13/03-growth-arrive-en-us-ipad-13-2064x2752.png",
-        "bytes": 465539,
-        "sha256": "d54077c4b2065ce0f3c3586c1c1dcc37b1fe725d18b1e7b404b60e84870d5675"
+        "bytes": 466572,
+        "sha256": "92748d9f441634dddb702c1e0cbe51312874eb21b1189044653faac6072c3a39"
       },
       {
         "file": "en-US/ipad-13/04-growth-stays-en-us-ipad-13-2064x2752.png",
-        "bytes": 458717,
-        "sha256": "30cbc230b81bd7b242db904e519db59da073cd0c27c486a5c965670ba2eb6bbf"
+        "bytes": 460061,
+        "sha256": "3c3289fc6a34b0f788825ae506a828f9dd1f89d46e77283db5d3f3c98ae908b4"
       },
       {
         "file": "en-US/ipad-13/05-growth-reflect-en-us-ipad-13-2064x2752.png",
-        "bytes": 378191,
-        "sha256": "55996f266cac52976b85f6e7a73aae8296e528d2fc5064e0f9a2e3f25d5da064"
+        "bytes": 378935,
+        "sha256": "18b3dc86cf6e05e8e61dc7b44a51bed82855eeaf249d5bd12d97def3bff0667c"
       },
       {
         "file": "en-US/ipad-13/06-growth-refuge-en-us-ipad-13-2064x2752.png",
-        "bytes": 482844,
-        "sha256": "acb5520c8ef60f195b39e46d5d827965f235d87b3345cb231aa390bc3ae87d31"
+        "bytes": 483845,
+        "sha256": "aa922a51078720827235d4b0dc1d568931d91ac993e2230cc039572f3004fdb6"
       },
       {
         "file": "en-US/ipad-13/arrive-within-app-store-en-us-ipad-13.zip",
-        "bytes": 2984198,
-        "sha256": "4f28738235ad9e1831dec7fffe0b1a32a3fe2a3d3f53f2354de5fb20ab93fc92"
+        "bytes": 2988960,
+        "sha256": "5e025c3a648da06a44d09fc5547910cf60d514fffd8b9ed09256bfdac06a6c96"
       },
       {
         "file": "en-US/iphone-6.9/_contact-sheet.jpg",
-        "bytes": 393993,
-        "sha256": "53aaf44e6b4aba0b911364959ae30eba3d951440e28741e4fc2fbbdc7881c449"
+        "bytes": 393951,
+        "sha256": "1da37b5c6a1ee6c03ce784d9ab75fca7e9c080893bbf75c5e1fe405859863614"
       },
       {
         "file": "en-US/iphone-6.9/_manifest.json",
         "bytes": 24817,
-        "sha256": "2a2838855b176f89410687fd63b76f4a023826ce9155865c8eca088c18528f84"
+        "sha256": "dff618aa518200d94c1b1b7706d33c891ce0ac6229a50f6e5424354d1b8bc75b"
       },
       {
         "file": "en-US/iphone-6.9/_validation.json",
-        "bytes": 8470,
-        "sha256": "b5bbe848a61c8b97bf4df01ae5b2ef4024c87a8b641fa7b8fe3bc7e3b34a5bc9"
+        "bytes": 8472,
+        "sha256": "70f69e326a14b617cd2565d91131c4141f65e227aa57ec8674de3d0d0bb0872e"
       },
       {
         "file": "en-US/iphone-6.9/_validation.txt",
@@ -221,49 +222,49 @@
       },
       {
         "file": "en-US/iphone-6.9/01-growth-rhythm-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 490547,
-        "sha256": "879cc6d803ffe0c4cfe0936b5ec2c61cd9fd3854dec700942ba1edc9e310ec64"
+        "bytes": 488209,
+        "sha256": "d7c9fe95334872b7a7911964505bd095f9cd88e5e2eba5822736b39735bd9f9f"
       },
       {
         "file": "en-US/iphone-6.9/02-growth-take-root-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 483277,
-        "sha256": "e4a6663174bea790c59a5608062a30adec08b1603f22fa7b155eccb3dc79dda5"
+        "bytes": 484272,
+        "sha256": "0063fea42712124a83f3e641020804bf0c0607fb18ce5f00538a0655122ef281"
       },
       {
         "file": "en-US/iphone-6.9/03-growth-arrive-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 375431,
-        "sha256": "c7a20020e8c7505b0dbc3507e720bef3c7a9d6d11619f42e9095b3a59b88d6f1"
+        "bytes": 375087,
+        "sha256": "ddcd8ed0f5828331cb3fdc308801705c1b2aa7948757089f0b81004884f3ee2b"
       },
       {
         "file": "en-US/iphone-6.9/04-growth-stays-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 425505,
-        "sha256": "a6433f251af8c0bcd09e9e42b7e0966c196151a089c267ae07d427f00434e2c6"
+        "bytes": 425143,
+        "sha256": "c5960a4b35ee74f7d4a92b4f8c6e321b4703bc68130eef8fee8e8579d4f623f7"
       },
       {
         "file": "en-US/iphone-6.9/05-growth-reflect-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 309365,
-        "sha256": "a51a6a9cafe99ddea2b8f63ef45fd31ee9625bff9915753658194b72540cb775"
+        "bytes": 309060,
+        "sha256": "9a637e58e072cd746fb6c109b8e5904af083e3fbfa958db95567c9ad1cc6b725"
       },
       {
         "file": "en-US/iphone-6.9/06-growth-refuge-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 390191,
-        "sha256": "c206220003ba912a8fdc60702d466159e692ab895c487a26f732b850a2f215a1"
+        "bytes": 389798,
+        "sha256": "3c3716f722701a2e1d44bccbd51ce61f30a30204a59b2222243653c621412771"
       },
       {
         "file": "en-US/iphone-6.9/arrive-within-app-store-en-us-iphone-6.9.zip",
-        "bytes": 2771783,
-        "sha256": "04872845687b421cc51a9b4159893758ae4ed5465a30501797b7d9bc283b126c"
+        "bytes": 2769134,
+        "sha256": "aa82197ba17aa62d6579e593adca51946ea4b721443e1d5084848f2bcfac41d7"
       }
     ]
   },
   "pass_2": {
     "files": 47,
-    "sha256": "9e66e458837c13b0f0ddb14b789b097fb859dd93129b02a7769270ba4720ce49",
+    "sha256": "4f8c9448dd9d5c6bae7cdb9fe1532533e9f26a802eea7a3563c0cd03d33b2d9a",
     "artifacts": [
       {
         "file": "_matrix-manifest.json",
         "bytes": 15434,
-        "sha256": "18c0a23ce512c3624a27bd3c82cd586c90c095a23ebb11f7560dd48be597f82c"
+        "sha256": "67bf8c5f0b6477cc3977bd5c89ceda5fcb7ab6538f6d8ae4ced367bb73f25c6f"
       },
       {
         "file": "_matrix-validation.json",
@@ -277,18 +278,18 @@
       },
       {
         "file": "de-DE/ipad-13/_contact-sheet.jpg",
-        "bytes": 273736,
-        "sha256": "a22a0f12a20d00ecdfa0dcf0c56a118a5bd53e0a0feeb2b2438b0d066d378dd9"
+        "bytes": 273904,
+        "sha256": "12cd06c991802f7fb0b1f61fbb8fc42425bef1435838be7feb7cb7198c660c8b"
       },
       {
         "file": "de-DE/ipad-13/_manifest.json",
         "bytes": 24711,
-        "sha256": "02f2620dda3a5c1856bf7492859458439ebde96520b1d011b53020d03cb76bb4"
+        "sha256": "d01d7e6c88a698da73a025f50c00b130996186c3adb082f69ba9aab4f8e77512"
       },
       {
         "file": "de-DE/ipad-13/_validation.json",
-        "bytes": 8462,
-        "sha256": "5a921849276a71af60078eb3aee118be9dbba1d764523df080012d9b43ed9b25"
+        "bytes": 8461,
+        "sha256": "0d007d2ceefb15f3854f1859bb8bafa86a179650cf4f2b4405b3a0587ae53c34"
       },
       {
         "file": "de-DE/ipad-13/_validation.txt",
@@ -297,53 +298,53 @@
       },
       {
         "file": "de-DE/ipad-13/01-growth-rhythm-de-de-ipad-13-2064x2752.png",
-        "bytes": 450250,
-        "sha256": "55fb65c1c1c1fef8d72a57a9fcaeb14b21abccfd55e1b1320a8ac43a660c7f67"
+        "bytes": 451083,
+        "sha256": "f57ce567032ba3a043fda70c63266021142f6bf10c2118a06610333be546afa0"
       },
       {
         "file": "de-DE/ipad-13/02-growth-take-root-de-de-ipad-13-2064x2752.png",
-        "bytes": 637663,
-        "sha256": "b46f32ee4e43f18cb4ab4395bab168dbf8cc658cdaa612048a4023d3cb6b55ab"
+        "bytes": 638755,
+        "sha256": "0fff758beb00d776bda5bf9b8f2146052f1da2518300591770d7032e4328ab77"
       },
       {
         "file": "de-DE/ipad-13/03-growth-arrive-de-de-ipad-13-2064x2752.png",
-        "bytes": 465872,
-        "sha256": "d9d9eee5b9be60103a3ae22c21eaa8a66adca65f2d10600515240f4c53ff255a"
+        "bytes": 466785,
+        "sha256": "d4e502c430c162348cedcaed9b9bcd2af2c1346e4c0e6e88660ee23129a30097"
       },
       {
         "file": "de-DE/ipad-13/04-growth-stays-de-de-ipad-13-2064x2752.png",
-        "bytes": 494445,
-        "sha256": "7852857cf796665b3eda647913742948afc8666503ee5d260434e455c5f32578"
+        "bytes": 495953,
+        "sha256": "8857cbf82e011da07a46e1bf28b8251f3f0c3d10e4c6ea2ece9160667d3cecf3"
       },
       {
         "file": "de-DE/ipad-13/05-growth-reflect-de-de-ipad-13-2064x2752.png",
-        "bytes": 424458,
-        "sha256": "ffefeaccfae1645a7f0e5fb2a95e8f08f274a940487bc55870d40aba74cebd42"
+        "bytes": 425679,
+        "sha256": "d3cfa8b47a7dd65675460434c5b5547f21c73d795de46c054c5f5f2b8451f070"
       },
       {
         "file": "de-DE/ipad-13/06-growth-refuge-de-de-ipad-13-2064x2752.png",
-        "bytes": 475070,
-        "sha256": "45139db1037eac443e086690dcb012b74df5e87320268753581a986ecbe0efd2"
+        "bytes": 475929,
+        "sha256": "b4e6f9c6ac7bf3d997a0e6305b922b62be4c3acf5db0b519fdfe24e6297b083c"
       },
       {
         "file": "de-DE/ipad-13/arrive-within-app-store-de-de-ipad-13.zip",
-        "bytes": 3101455,
-        "sha256": "29b95daea21ef2ddc531265dad44409108450c23808d70de0588e4017601ad45"
+        "bytes": 3108252,
+        "sha256": "0cb57aea929adfc19cc28b540b26b9ab05362ce00bb12a7d27a6e714a4c8713d"
       },
       {
         "file": "de-DE/iphone-6.9/_contact-sheet.jpg",
-        "bytes": 410797,
-        "sha256": "8c5f2b8eb3513f31d876c7ffb99b60de204ddc5baad0358dd41148348770d1af"
+        "bytes": 410574,
+        "sha256": "ceea9725682a6967a8b2ff529b30ba1d057514225d3da1787c112a8906584621"
       },
       {
         "file": "de-DE/iphone-6.9/_manifest.json",
         "bytes": 24799,
-        "sha256": "026eaa891205c0ed9daa4f8e3593f7df404bee7c2e12a1996fb6a46122b5ff2f"
+        "sha256": "f58c5eb4b947ffc41815b46a99080b8cf680077ea9a6895ed68d78101d68a281"
       },
       {
         "file": "de-DE/iphone-6.9/_validation.json",
-        "bytes": 8473,
-        "sha256": "35996d1b6b384cb2f2bcefcbf1724f7489017b761a1967a804d9d46442f87bcf"
+        "bytes": 8470,
+        "sha256": "0883a7313b89c806cccb3637905f47284211eadad1904302b7dbf17003cf24a0"
       },
       {
         "file": "de-DE/iphone-6.9/_validation.txt",
@@ -352,53 +353,53 @@
       },
       {
         "file": "de-DE/iphone-6.9/01-growth-rhythm-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 473498,
-        "sha256": "2b708bf6514fd28c5f107381c2f2561fad30de23d2177da5d077cba1883f7975"
+        "bytes": 472627,
+        "sha256": "78b1140a764c81548c6f638f5f6c18a315186cd52c52993e77775d5070960837"
       },
       {
         "file": "de-DE/iphone-6.9/02-growth-take-root-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 521647,
-        "sha256": "0cdc441ae3aaa401853a30f43d2cb50a5d2769fb1c97f211d4c81dc2b7c930f9"
+        "bytes": 522606,
+        "sha256": "5a6f6b1cba8d7f7b27addb81457bda3c2283ab92a6229fe1c3edbb1a17b8ef18"
       },
       {
         "file": "de-DE/iphone-6.9/03-growth-arrive-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 376889,
-        "sha256": "0848d6e97d9bd48e8e5f5c8eeabc439de5a6740846492e223104679d1f0eb5e2"
+        "bytes": 377264,
+        "sha256": "1e4dc8d3c081634897f31b3d3493fd0590032dc72a4d05a09e1afcc1675c173e"
       },
       {
         "file": "de-DE/iphone-6.9/04-growth-stays-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 442882,
-        "sha256": "33744d2b87049746f970b92c6508448f133845d1c8df6aab9ad6cf45e9e68605"
+        "bytes": 442777,
+        "sha256": "bd9088d1f6afc73e24c6277e8bdc96ac4ce5549f4e728feead69e03567209a46"
       },
       {
         "file": "de-DE/iphone-6.9/05-growth-reflect-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 358214,
-        "sha256": "59ab5f391c9e8ca7dd3703401bd97466cba3f7843e872c6f80bbd4d1ea5be6ec"
+        "bytes": 356649,
+        "sha256": "49e2d8e2dd1535ae1caac852f8caad72d8b8027f20f1724add7f5defcd78f285"
       },
       {
         "file": "de-DE/iphone-6.9/06-growth-refuge-de-de-iphone-6.9-1320x2868.png",
-        "bytes": 386518,
-        "sha256": "5939d935b50aba81e9e7bc59aaa3fdee51c94ac331f84522a9fddb2319ba828c"
+        "bytes": 386969,
+        "sha256": "588b1670a9df54bfd995b3636e7350ea28a016f47b10e8e0c14f7b52b20a6f8d"
       },
       {
         "file": "de-DE/iphone-6.9/arrive-within-app-store-de-de-iphone-6.9.zip",
-        "bytes": 2875553,
-        "sha256": "20ec4c449610076623368d9080131315c90bce226b92f9e595e8492294153cce"
+        "bytes": 2874630,
+        "sha256": "ccbcddcbcee60ac40ea86bfffe066b992b40d13d5af27fdd57eae4534df9183b"
       },
       {
         "file": "en-US/ipad-13/_contact-sheet.jpg",
-        "bytes": 263861,
-        "sha256": "f94f4f94faff836199d86a2679b25f53a6f3f3a3769f364f6d18fe9286c6657a"
+        "bytes": 263960,
+        "sha256": "ccbef087dd3df3f43f23809a20608315938467311c7c6ace324f764a9d2a2e6b"
       },
       {
         "file": "en-US/ipad-13/_manifest.json",
         "bytes": 24729,
-        "sha256": "b61171ffcec7e8ca73b5640ee5b9baf5fc91271dbb12e2d5a619709ac9b33d31"
+        "sha256": "264b99835268fb51a9bd0dc1d5ae7ebbc69ec2e692f6bbbbc1dff4d326c24a88"
       },
       {
         "file": "en-US/ipad-13/_validation.json",
-        "bytes": 8464,
-        "sha256": "52bfe1b4e97a904212f76c49fbc598eda01959499fe23623bf08821e1ace81e8"
+        "bytes": 8463,
+        "sha256": "a1dce5ec4ce7472a7ddd9469cc92d7b3e7aeca7efb0a481cb99c59d913321c0d"
       },
       {
         "file": "en-US/ipad-13/_validation.txt",
@@ -407,53 +408,53 @@
       },
       {
         "file": "en-US/ipad-13/01-growth-rhythm-en-us-ipad-13-2064x2752.png",
-        "bytes": 453528,
-        "sha256": "cbba8d0ab239c02a92889eccd11a0dcabc989aad6562230d349685d62dc09847"
+        "bytes": 454836,
+        "sha256": "06367da363b5823652b39a93e302f64acdc303e51c65af14dcc900ae3bdb7e53"
       },
       {
         "file": "en-US/ipad-13/02-growth-take-root-en-us-ipad-13-2064x2752.png",
-        "bytes": 599098,
-        "sha256": "3da06221870c7a6f88953afe1324562c8f2983cb1d93db6b1fcee9e4b01f84ae"
+        "bytes": 599669,
+        "sha256": "c2170fac48a8fffe921468ce3dbe6893387a15cf5fb60718b76f2c3354d5ca1f"
       },
       {
         "file": "en-US/ipad-13/03-growth-arrive-en-us-ipad-13-2064x2752.png",
-        "bytes": 465539,
-        "sha256": "d54077c4b2065ce0f3c3586c1c1dcc37b1fe725d18b1e7b404b60e84870d5675"
+        "bytes": 466572,
+        "sha256": "92748d9f441634dddb702c1e0cbe51312874eb21b1189044653faac6072c3a39"
       },
       {
         "file": "en-US/ipad-13/04-growth-stays-en-us-ipad-13-2064x2752.png",
-        "bytes": 458717,
-        "sha256": "30cbc230b81bd7b242db904e519db59da073cd0c27c486a5c965670ba2eb6bbf"
+        "bytes": 460061,
+        "sha256": "3c3289fc6a34b0f788825ae506a828f9dd1f89d46e77283db5d3f3c98ae908b4"
       },
       {
         "file": "en-US/ipad-13/05-growth-reflect-en-us-ipad-13-2064x2752.png",
-        "bytes": 378191,
-        "sha256": "55996f266cac52976b85f6e7a73aae8296e528d2fc5064e0f9a2e3f25d5da064"
+        "bytes": 378935,
+        "sha256": "18b3dc86cf6e05e8e61dc7b44a51bed82855eeaf249d5bd12d97def3bff0667c"
       },
       {
         "file": "en-US/ipad-13/06-growth-refuge-en-us-ipad-13-2064x2752.png",
-        "bytes": 482844,
-        "sha256": "acb5520c8ef60f195b39e46d5d827965f235d87b3345cb231aa390bc3ae87d31"
+        "bytes": 483845,
+        "sha256": "aa922a51078720827235d4b0dc1d568931d91ac993e2230cc039572f3004fdb6"
       },
       {
         "file": "en-US/ipad-13/arrive-within-app-store-en-us-ipad-13.zip",
-        "bytes": 2984198,
-        "sha256": "4f28738235ad9e1831dec7fffe0b1a32a3fe2a3d3f53f2354de5fb20ab93fc92"
+        "bytes": 2988960,
+        "sha256": "5e025c3a648da06a44d09fc5547910cf60d514fffd8b9ed09256bfdac06a6c96"
       },
       {
         "file": "en-US/iphone-6.9/_contact-sheet.jpg",
-        "bytes": 393993,
-        "sha256": "53aaf44e6b4aba0b911364959ae30eba3d951440e28741e4fc2fbbdc7881c449"
+        "bytes": 393951,
+        "sha256": "1da37b5c6a1ee6c03ce784d9ab75fca7e9c080893bbf75c5e1fe405859863614"
       },
       {
         "file": "en-US/iphone-6.9/_manifest.json",
         "bytes": 24817,
-        "sha256": "2a2838855b176f89410687fd63b76f4a023826ce9155865c8eca088c18528f84"
+        "sha256": "dff618aa518200d94c1b1b7706d33c891ce0ac6229a50f6e5424354d1b8bc75b"
       },
       {
         "file": "en-US/iphone-6.9/_validation.json",
-        "bytes": 8470,
-        "sha256": "b5bbe848a61c8b97bf4df01ae5b2ef4024c87a8b641fa7b8fe3bc7e3b34a5bc9"
+        "bytes": 8472,
+        "sha256": "70f69e326a14b617cd2565d91131c4141f65e227aa57ec8674de3d0d0bb0872e"
       },
       {
         "file": "en-US/iphone-6.9/_validation.txt",
@@ -462,38 +463,38 @@
       },
       {
         "file": "en-US/iphone-6.9/01-growth-rhythm-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 490547,
-        "sha256": "879cc6d803ffe0c4cfe0936b5ec2c61cd9fd3854dec700942ba1edc9e310ec64"
+        "bytes": 488209,
+        "sha256": "d7c9fe95334872b7a7911964505bd095f9cd88e5e2eba5822736b39735bd9f9f"
       },
       {
         "file": "en-US/iphone-6.9/02-growth-take-root-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 483277,
-        "sha256": "e4a6663174bea790c59a5608062a30adec08b1603f22fa7b155eccb3dc79dda5"
+        "bytes": 484272,
+        "sha256": "0063fea42712124a83f3e641020804bf0c0607fb18ce5f00538a0655122ef281"
       },
       {
         "file": "en-US/iphone-6.9/03-growth-arrive-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 375431,
-        "sha256": "c7a20020e8c7505b0dbc3507e720bef3c7a9d6d11619f42e9095b3a59b88d6f1"
+        "bytes": 375087,
+        "sha256": "ddcd8ed0f5828331cb3fdc308801705c1b2aa7948757089f0b81004884f3ee2b"
       },
       {
         "file": "en-US/iphone-6.9/04-growth-stays-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 425505,
-        "sha256": "a6433f251af8c0bcd09e9e42b7e0966c196151a089c267ae07d427f00434e2c6"
+        "bytes": 425143,
+        "sha256": "c5960a4b35ee74f7d4a92b4f8c6e321b4703bc68130eef8fee8e8579d4f623f7"
       },
       {
         "file": "en-US/iphone-6.9/05-growth-reflect-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 309365,
-        "sha256": "a51a6a9cafe99ddea2b8f63ef45fd31ee9625bff9915753658194b72540cb775"
+        "bytes": 309060,
+        "sha256": "9a637e58e072cd746fb6c109b8e5904af083e3fbfa958db95567c9ad1cc6b725"
       },
       {
         "file": "en-US/iphone-6.9/06-growth-refuge-en-us-iphone-6.9-1320x2868.png",
-        "bytes": 390191,
-        "sha256": "c206220003ba912a8fdc60702d466159e692ab895c487a26f732b850a2f215a1"
+        "bytes": 389798,
+        "sha256": "3c3716f722701a2e1d44bccbd51ce61f30a30204a59b2222243653c621412771"
       },
       {
         "file": "en-US/iphone-6.9/arrive-within-app-store-en-us-iphone-6.9.zip",
-        "bytes": 2771783,
-        "sha256": "04872845687b421cc51a9b4159893758ae4ed5465a30501797b7d9bc283b126c"
+        "bytes": 2769134,
+        "sha256": "aa82197ba17aa62d6579e593adca51946ea4b721443e1d5084848f2bcfac41d7"
       }
     ]
   }

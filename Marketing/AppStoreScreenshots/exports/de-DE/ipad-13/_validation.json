@@ -17,12 +17,12 @@
       "renderContent": {
         "status": "pass",
         "channelStandardDeviations": [
-          53.40184,
-          50.34195,
-          51.977462
+          53.408744,
+          50.349344,
+          51.984577
         ],
-        "entropy": 2.866629,
-        "sharpness": 2.475857,
+        "entropy": 2.866878,
+        "sharpness": 2.4783,
         "errors": []
       },
       "geometry": {
@@ -68,12 +68,12 @@
       "renderContent": {
         "status": "pass",
         "channelStandardDeviations": [
-          85.636846,
-          84.839881,
-          80.955961
+          85.637633,
+          84.840512,
+          80.956887
         ],
-        "entropy": 6.345625,
-        "sharpness": 1.873615,
+        "entropy": 6.345678,
+        "sharpness": 1.875958,
         "errors": []
       },
       "geometry": {
@@ -120,12 +120,12 @@
       "renderContent": {
         "status": "pass",
         "channelStandardDeviations": [
-          93.129121,
-          91.58791,
-          87.458031
+          93.130079,
+          91.588857,
+          87.459147
         ],
-        "entropy": 5.373126,
-        "sharpness": 1.502653,
+        "entropy": 5.373356,
+        "sharpness": 1.50401,
         "errors": []
       },
       "geometry": {
@@ -171,12 +171,12 @@
       "renderContent": {
         "status": "pass",
         "channelStandardDeviations": [
-          51.4596,
-          48.401727,
-          50.048971
+          51.469444,
+          48.412308,
+          50.059137
         ],
-        "entropy": 2.999812,
-        "sharpness": 2.293919,
+        "entropy": 3.000066,
+        "sharpness": 2.29725,
         "errors": []
       },
       "geometry": {
@@ -222,12 +222,12 @@
       "renderContent": {
         "status": "pass",
         "channelStandardDeviations": [
-          56.026874,
-          52.342224,
-          51.911549
+          56.034832,
+          52.35068,
+          51.91993
         ],
-        "entropy": 4.173625,
-        "sharpness": 2.231546,
+        "entropy": 4.174034,
+        "sharpness": 2.233833,
         "errors": []
       },
       "geometry": {
@@ -273,12 +273,12 @@
       "renderContent": {
         "status": "pass",
         "channelStandardDeviations": [
-          92.192656,
-          91.275702,
-          87.290856
+          92.193652,
+          91.276667,
+          87.291985
         ],
-        "entropy": 5.559588,
-        "sharpness": 1.549691,
+        "entropy": 5.559831,
+        "sharpness": 1.551007,
         "errors": []
       },
       "geometry": {

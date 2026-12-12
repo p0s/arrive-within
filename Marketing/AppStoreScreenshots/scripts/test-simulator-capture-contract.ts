@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { assertSimulatorBundleContract } from "./validate-captures";
+import { resultInventories } from "./simulator-result-inventory";
 import type { CaptureResultBundle, DeviceId } from "./contracts";
 import { expectedClockFixtureID, marketingClockFixture } from "./marketing-clock-fixtures";
 import { expectedCaptureTestIdentifier } from "./capture-evidence";
@@ -230,11 +231,13 @@ async function durableOriginalControls(): Promise<number> {
     // The native keep is accepted only with its exact path, registry-row digest,
     // original inventory, and producer identities. The unmarked original above
     // remains a valid control.
-    const kept = await original({ deviceFamily: "iPad" });
+    const keptInventory = { bytes: 0, entries: 0, sha256: createHash("sha256").digest("hex") };
+    const kept = await original({
+      deviceFamily: "iPad", receiptChanges: (body) => { body.inventory_sha256 = keptInventory.sha256; },
+    });
     const keptContainer = await lstat(kept.container);
     const keptLog = await lstat(path.join(kept.container, "original.log"));
     const keptResult = await lstat(kept.result);
-    const keptInventory = { bytes: 0, entries: 0, sha256: "0".repeat(64) };
     const keptRow = {
       completed_at: 1,
       ctime_ns: 0,
@@ -285,6 +288,32 @@ async function durableOriginalControls(): Promise<number> {
     const markerPath = path.join(kept.container, ".storage-keep");
     await writeFile(markerPath, canonicalJson(marker), { mode: 0o600 });
     assert.equal((await resolveSimulatorPoolResult(kept.result, project, roots, undefined)).layout, "durable");
+    const index = path.join(kept.result, "database.sqlite3");
+    const bytes = Buffer.from("SQLite format 3\0synthetic read cache");
+    await writeFile(index, bytes);
+    await rejects(kept.result, /retained inventory changed/);
+    const dataHash = createHash("sha256").update(bytes).digest("hex");
+    const row = '["database.sqlite3", "file", ' + bytes.length + ', "' + dataHash + '"]\n';
+    const withIndex = {
+      ...marker, matches_producer_inventory: false,
+      current_original_inventory: { bytes: bytes.length, entries: 1, sha256: createHash("sha256").update(row).digest("hex") },
+    };
+    await writeFile(markerPath, canonicalJson(withIndex));
+    assert.equal((await resolveSimulatorPoolResult(kept.result, project, roots, undefined)).layout, "durable");
+    const reviewCopy = path.join(base, "review.xcresult");
+    await resultInventories(kept.result, reviewCopy);
+    assert.deepEqual((await resultInventories(reviewCopy)).current, keptInventory);
+    await writeFile(index, Buffer.concat([bytes, Buffer.from("changed")]));
+    await rejects(kept.result, /retained inventory changed/);
+    await writeFile(index, "not an index");
+    await rejects(kept.result, /invalid xcresulttool index/);
+    await writeFile(index, bytes);
+    const extraFile = path.join(kept.result, "unregistered");
+    await writeFile(extraFile, "more data");
+    await writeFile(markerPath, canonicalJson({ ...withIndex, current_original_inventory: (await resultInventories(kept.result)).current }));
+    await rejects(kept.result, /producer or retained inventory changed/);
+    await rm(extraFile);
+    await rm(index);
     await writeFile(markerPath, canonicalJson({ ...marker, record_sha256: "f".repeat(64) }), { mode: 0o600 });
     await rejects(kept.result, /record digest does not match its registry row/);
     await writeFile(markerPath, canonicalJson({ ...marker, path: path.join(base, "unrelated-original") }), { mode: 0o600 });

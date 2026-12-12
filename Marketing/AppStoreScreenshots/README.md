@@ -92,6 +92,10 @@ Build 19 has its own historical screenshot receipt. The release validator reads 
 
 6. Inspect every `_contact-sheet.jpg` and each slide-2 render. The final matrix validator checks the 24-image locale/device matrix, opaque RGB dimensions, pixel normalization, hashes, contact sheets, ZIP contents, and geometry. It records measured primary mockup anchors and rejects per-slide, per-locale, or comparison-frame drift. Human review must approve the exact refreshed matrix before any separately authorized upload.
 
+The ingester verifies each retained inventory and the producer's original bytes separately. If a prior read added the top-level `database.sqlite3` index, the verified producer files are read in a temporary workspace without that index. A different addition or changed producer file fails verification.
+
+For an existing complete candidate, add `--match-candidate` to the reproducibility command to require four consecutive live frames matching the recorded image hash within twelve captures. A failed set can restart once in a fresh browser context. To compare against a previously completed first export, also pass `--compare-to` and its 47-file tree SHA-256. Both the hash and source revision must match before validation. Every set is rendered again and the two full inventories must agree.
+
 Physical-device, TestFlight, App Review, and other final release checks remain separate. They do not supply or gate the four marketing simulator bundles.
 
 ## Narrative alternatives

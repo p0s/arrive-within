@@ -43,6 +43,7 @@ import { validateOpaqueRgbPng } from "./image-validation";
 import { computeCaptureSourceManifest } from "./source-provenance";
 import { assertCaptureProducerHead, assertCaptureSourceCommit } from "./capture-source-commit";
 import { assertDurableProducerDevice, resolveSimulatorPoolResult } from "./simulator-result-paths";
+import { resultInventories } from "./simulator-result-inventory";
 import {
   expectedClockFixtureID,
   MARKETING_STATUS_BAR_DECLARATION,
@@ -196,13 +197,24 @@ async function exportAttachments(result: string): Promise<{ root: string; groups
 
 async function readBundle(
   input: string,
+  workspace: string,
   device: DeviceId,
   role: CaptureRole,
   currentSource: { source_commit: string; source_revision: string },
   sourcePaths: ReadonlySet<string>,
 ): Promise<CaptureBundleResult> {
   const pool = await resolveSimulatorPoolResult(input, PROJECT_ROOT);
-  const result = pool.result;
+  // Only the authenticated pool original is accepted as input. Reconstruct the
+  // exact producer files privately so xcresulttool cannot use an added index
+  // or modify retained evidence. Keep the public tree hash on the original.
+  let result = pool.result;
+  if (pool.layout === "durable") {
+    result = path.join(workspace, device + "-" + role + ".xcresult");
+    const { original } = await resultInventories(pool.result, result);
+    if (!pool.receipt.inventory_sha256 || original.sha256 !== pool.receipt.inventory_sha256) {
+      throw new Error("capture data differs from the simulator producer receipt");
+    }
+  }
   const testResults = JSON.parse(execFileSync("xcrun", [
     "xcresulttool", "get", "test-results", "tests", "--path", result, "--compact",
   ], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 })) as TestResults;
@@ -229,7 +241,7 @@ async function readBundle(
     throw new Error(`${device}/${role}: both capture tests must pass with no skips or failures`);
   }
 
-  const treeSha256 = await hashTree(result);
+  const treeSha256 = await hashTree(pool.result);
   const exported = await exportAttachments(result);
   const expectedAttachmentCounts = role === "selected" ? SELECTED_IDS.length : 1;
   const expectedCaptureIDs: CaptureId[] = role === "selected" ? SELECTED_IDS : ["garden-day"];
@@ -408,12 +420,13 @@ async function copyCapture(
 
 async function ingestDevice(
   inputs: BundleInput,
+  workspace: string,
   device: DeviceId,
   currentSource: { source_commit: string; source_revision: string; source_manifest_path: string; source_manifest_sha256: string },
   sourcePaths: ReadonlySet<string>,
 ): Promise<DeviceResult> {
-  const selected = await readBundle(inputs[device].selected, device, "selected", currentSource, sourcePaths);
-  const gardenDay = await readBundle(inputs[device]["garden-day"], device, "garden-day", currentSource, sourcePaths);
+  const selected = await readBundle(inputs[device].selected, workspace, device, "selected", currentSource, sourcePaths);
+  const gardenDay = await readBundle(inputs[device]["garden-day"], workspace, device, "garden-day", currentSource, sourcePaths);
   if (selected.name === gardenDay.name || selected.treeSha256 === gardenDay.treeSha256) {
     throw new Error(`${device}: selected and Garden-day evidence must be separate exact result bundles`);
   }
@@ -501,8 +514,14 @@ async function main(): Promise<void> {
     source_manifest_path: SOURCE_MANIFEST_PATH,
     source_manifest_sha256: sha256(Buffer.from(`${JSON.stringify(currentManifest, null, 2)}\n`)),
   };
-  const phone = await ingestDevice(inputs, "iphone-6.9", currentSource, sourcePaths);
-  const ipad = await ingestDevice(inputs, "ipad-13", currentSource, sourcePaths);
+  const workspace = await mkdtemp(path.join(os.tmpdir(), "arrive-within-capture-review-"));
+  let phone: DeviceResult, ipad: DeviceResult;
+  try {
+    phone = await ingestDevice(inputs, workspace, "iphone-6.9", currentSource, sourcePaths);
+    ipad = await ingestDevice(inputs, workspace, "ipad-13", currentSource, sourcePaths);
+  } finally {
+    await rm(workspace, { recursive: true });
+  }
   const finalManifest = await computeCaptureSourceManifest();
   if (JSON.stringify(finalManifest) !== JSON.stringify(currentManifest)) {
     throw new Error("App source changed during four-bundle ingestion; refusing to bind captures across revisions");

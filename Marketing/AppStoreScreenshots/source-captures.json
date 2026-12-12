@@ -4,24 +4,24 @@
   "capture_method": "Four guarded XCUITest simulator result bundles for iPhone 17 Pro and iPad Pro 13-inch (M5), with source-bound day/dusk app-clock fixtures; simulator system status is captured as rendered.",
   "capture_test": "ArriveWithinMarketingCaptureUITests: each selected/dusk and Garden-day/day bundle contains exactly the English and German test; every original screenshot is paired with source/build/clock proof from that same xcresult.",
   "status_bar_profile": "Simulator system status captured as rendered; no status-bar override.",
-  "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-  "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
+  "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+  "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
   "source_revision_kind": "sha256-capture-source-manifest",
-  "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-  "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+  "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+  "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
   "result_bundles": [
     {
       "device": "iphone-6.9",
       "capture_role": "selected",
-      "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-      "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556",
+      "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+      "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5",
       "passed_tests": 2,
       "failed_tests": 0,
       "skipped_tests": 0,
-      "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-      "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-      "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-      "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+      "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+      "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+      "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+      "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
       "test_identifiers": [
         "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()"
@@ -47,15 +47,15 @@
     {
       "device": "iphone-6.9",
       "capture_role": "garden-day",
-      "name": "iphone-6.9-garden-day-2f195703e2cb7148.xcresult",
-      "xcresult_tree_sha256": "2f195703e2cb7148df8b000b1c68854588ed2afde2580a19b7570ffd60846b60",
+      "name": "iphone-6.9-garden-day-2fe8c2f17afa0ab8.xcresult",
+      "xcresult_tree_sha256": "2fe8c2f17afa0ab85c686d71a82e479a9c124b7c6e71dbc65f639338d84e6f1d",
       "passed_tests": 2,
       "failed_tests": 0,
       "skipped_tests": 0,
-      "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-      "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-      "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-      "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+      "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+      "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+      "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+      "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
       "test_identifiers": [
         "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
         "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayGerman()"
@@ -77,15 +77,15 @@
     {
       "device": "ipad-13",
       "capture_role": "selected",
-      "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-      "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278",
+      "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+      "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a",
       "passed_tests": 2,
       "failed_tests": 0,
       "skipped_tests": 0,
-      "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-      "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-      "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-      "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+      "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+      "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+      "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+      "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
       "test_identifiers": [
         "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()"
@@ -111,15 +111,15 @@
     {
       "device": "ipad-13",
       "capture_role": "garden-day",
-      "name": "ipad-13-garden-day-edc14fcde0f417c8.xcresult",
-      "xcresult_tree_sha256": "edc14fcde0f417c8c97d83c1c86ee357b9a0b6ab0b48836b3ab7b988d2486fa4",
+      "name": "ipad-13-garden-day-9e117e9641178aa3.xcresult",
+      "xcresult_tree_sha256": "9e117e9641178aa3f713191ef8cc43afac19afcd0fbad6dd9c41d5000729c679",
       "passed_tests": 2,
       "failed_tests": 0,
       "skipped_tests": 0,
-      "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-      "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-      "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-      "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+      "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+      "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+      "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+      "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
       "test_identifiers": [
         "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
         "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayGerman()"
@@ -149,8 +149,8 @@
       "width": 1206,
       "height": 2622,
       "result_bundle": {
-        "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-        "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556",
+        "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+        "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "runtime_warnings": [
           "Invalid frame dimension (negative or non-finite)."
@@ -158,11 +158,11 @@
       },
       "capture_source": {
         "state": "current",
-        "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-        "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-        "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
-        "app_version": "1.0.2",
-        "build_number": "19",
+        "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+        "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+        "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+        "app_version": "1.0.4",
+        "build_number": "21",
         "bound_capture_ids": [
           "garden-hero",
           "garden-day",
@@ -176,19 +176,19 @@
       "captures": {
         "garden-hero": {
           "path": "public/runtime-ui/en-US/iphone-6.9/garden-hero.png",
-          "sha256": "72b2ee1e633fb8f5fcd8997f05281daf12e38556f7049e7cdc455615706f6eec",
+          "sha256": "3b4fe519da9921158071821e9442a5e38a5d5cb47b320ddcbcda42c1d0426b51",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "1ec2409e770fe064a25c97008fee129e1c8e51988673601739866c44d9cfdb36",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "db5a764af06b3c7e9f9843d5330aa3a04e7c52ec7047ea017d7b08e16af98826",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -197,26 +197,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:55:38.972Z",
+            "captured_at": "2026-12-12T10:32:14.939Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "garden-seed": {
           "path": "public/runtime-ui/en-US/iphone-6.9/garden-seed.png",
-          "sha256": "bebc9cd71d5a11cbd2092be4ae626465af09c93362880aa8b911b77bc75ad3c2",
+          "sha256": "dc95f01b66b667ce496cd3d64a00ef8d10ca005ee6f5d5b0ee2a9deba4ff62cc",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "e8654dd4fa721982fc741cbef613bdaf73c4bc0801a16ccf8a00d422e922d578",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "793428615a584491bd82e948901d44cf368003ce66f7140ec5ffb1d928235bba",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -225,26 +225,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:55:30.714Z",
+            "captured_at": "2026-12-12T10:32:05.847Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "journey-calendar": {
           "path": "public/runtime-ui/en-US/iphone-6.9/journey-calendar.png",
-          "sha256": "a57d67c9060a17c0757fa6be6fca07443eba1f49263069d9f3d460f486b2f2bc",
+          "sha256": "1adb2b5dfa9b27743da80ce23d4691c44f4b298d61232191cf6414910bbb9bb4",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "4d964298850e8c052e9d1c942ccc6dbedf03d709c964c82759f0bcabc8b49628",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "c6ad3846b1668eabcc5e7f83152177224d61201ebd11dd97713f6724194b21c8",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -253,26 +253,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:56:00.247Z",
+            "captured_at": "2026-12-12T10:32:35.467Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journey-milestones": {
           "path": "public/runtime-ui/en-US/iphone-6.9/journey-milestones.png",
-          "sha256": "1f279175c60c8d2d6e7a27adf98c9a8870d79c1462c0b6a07f81e473226c93cd",
+          "sha256": "f05064a4cca89265b62fd8adfa8cebc2b12fcb9bc440c6bb0faad16b9dd261d6",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "c5f073a8eeec850af8214bd0398ddd432b4c08654c83f060f7d938dd809e9e67",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "5c8a96747b67f9186d05fd7018d415b3dc7b917532a820a6acfcd6617cf910f5",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -281,26 +281,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:56:25.547Z",
+            "captured_at": "2026-12-12T10:33:03.823Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journal": {
           "path": "public/runtime-ui/en-US/iphone-6.9/journal.png",
-          "sha256": "cc278f3f6a8607ae0d0dd3a7e88a3aed26f262146e937b4dd526f2063ba20e3f",
+          "sha256": "f92adcbe768849469f830c49279fb32e4d93e25c9d8ae82cfb0ada8dab1c6538",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "85a606826ab9935baa69af04708aa36b2dcdb89a635b3702fe67362f47381a4b",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "f3597495151872989a9b0769addabe607dc7a18cc5a03f50c10ae0bf03bdbf4a",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -309,26 +309,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:56:44.623Z",
+            "captured_at": "2026-12-12T10:33:22.767Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "garden-day": {
           "path": "public/runtime-ui/en-US/iphone-6.9/garden-day.png",
-          "sha256": "95c21cec60623dc7551e458875ca195956fe8ee1c5d17d0197cf4faf47a666cb",
+          "sha256": "dd2cf1e10c20f5e936906fa2e1cf5536d6d803e4d36bb6ef593a54d06f88678a",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "4024e3ad2e0ce0b2a1bba184160b6484f9f95b8598c9c4aeaa1288ef804b6231",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "c4518476cea0ec1815579c66458008e610bded30a2572625a0f43b72dce0767e",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "garden-day",
-              "name": "iphone-6.9-garden-day-2f195703e2cb7148.xcresult",
-              "xcresult_tree_sha256": "2f195703e2cb7148df8b000b1c68854588ed2afde2580a19b7570ffd60846b60"
+              "name": "iphone-6.9-garden-day-2fe8c2f17afa0ab8.xcresult",
+              "xcresult_tree_sha256": "2fe8c2f17afa0ab85c686d71a82e479a9c124b7c6e71dbc65f639338d84e6f1d"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
             "clock_fixture_id": "day-v1",
@@ -337,7 +337,7 @@
             "garden_local_time": "09:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "day",
-            "captured_at": "2026-11-30T18:47:07.561Z",
+            "captured_at": "2026-12-12T12:08:55.539Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
@@ -352,8 +352,8 @@
       "width": 1206,
       "height": 2622,
       "result_bundle": {
-        "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-        "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556",
+        "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+        "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
         "runtime_warnings": [
           "Invalid frame dimension (negative or non-finite)."
@@ -361,11 +361,11 @@
       },
       "capture_source": {
         "state": "current",
-        "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-        "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-        "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
-        "app_version": "1.0.2",
-        "build_number": "19",
+        "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+        "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+        "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+        "app_version": "1.0.4",
+        "build_number": "21",
         "bound_capture_ids": [
           "garden-hero",
           "garden-day",
@@ -379,19 +379,19 @@
       "captures": {
         "garden-hero": {
           "path": "public/runtime-ui/de-DE/iphone-6.9/garden-hero.png",
-          "sha256": "da8d2af517077e3b3a11c181d3b139803d89759315beb01e12d90758abcb207a",
+          "sha256": "0d446f2aadcf751045ff9da751fabb97d991c02d297407cba193f6ddd54fb595",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "6f8915e6bfe79a1d5ad5fb6a855d55856821cc14c127cd9f9c1c86d4cef1d63f",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "d78917a24c7f8ccdd38675fa3f0da4a82591b5cf5fd31e0db5e582263b843ae8",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -400,26 +400,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:57:00.924Z",
+            "captured_at": "2026-12-12T10:33:39.929Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "garden-seed": {
           "path": "public/runtime-ui/de-DE/iphone-6.9/garden-seed.png",
-          "sha256": "cd38a4261b81203094c1c6d5dbae3bdeffe63c7db9360b6253a2f3f7e95b5c88",
+          "sha256": "4cd9e572ef1bd093dc5b40c89ad768b2d2679c252ba3073f67086a2084429810",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "c08d6461606b8b7af61b25557292258be1873c9db4fa2e21a3433cca794e8b35",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "19bfff0429c9ae2405d536b5590411bb921c78d27881ebb9271f70fe3ec093f5",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -428,26 +428,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:56:52.909Z",
+            "captured_at": "2026-12-12T10:33:31.476Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "journey-calendar": {
           "path": "public/runtime-ui/de-DE/iphone-6.9/journey-calendar.png",
-          "sha256": "91c813b41018cc2e84f0ac54e9f22146b08547cbf9503a3fc1a8e0f338ad46bf",
+          "sha256": "5decec1d8625441cc4f3859ac8c60a42ceaecd50b1790fc65ca505003be1603c",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "c962bd7507276e33bcf6301de4b17dae4f2ffba066be1c58d32dea85d2cede6d",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "c040878520cfe946d0ee2353feaad562f5775842326536e84dce8b9ebcf6a70a",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -456,26 +456,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:57:21.884Z",
+            "captured_at": "2026-12-12T10:34:00.121Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journey-milestones": {
           "path": "public/runtime-ui/de-DE/iphone-6.9/journey-milestones.png",
-          "sha256": "977bf07f1dd14f34081d7e4a594abc639f1b0bcb537ff9ef2be7bddc620c5c0e",
+          "sha256": "a5d3297f40c476bf35ee49159712559ce88f8dbf820298a994d301c4d6a81eb7",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "4800bb207cfae4b9d8abc6cae854bb52e67219c5a6feeb82b3175d3f7db0684f",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "67dc41b26f723685ec1992cea7864fbece26bfc22adcd41f112fef7c75dbf25d",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -484,26 +484,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:57:48.006Z",
+            "captured_at": "2026-12-12T10:34:31.746Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journal": {
           "path": "public/runtime-ui/de-DE/iphone-6.9/journal.png",
-          "sha256": "f256c6e131d8821633aac8fa4b6e3bd48593734d0b31fdfcb2ee7b3c45d0d89d",
+          "sha256": "fecfe783824d0580908bb792f5fa58e053d733c40e33539b87b33a6d21b310aa",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "869a9fa573fdbd1e44ea854d6d1cff706c4d2108fd198cca673a5350de9580f9",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "12526431a9c4ae1b2ddf6587dc1cabd4a1d3aeb0f95e6b2e6e08b873c1f453c6",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "iphone-6.9-selected-be7d19e6a9e4f3a9.xcresult",
-              "xcresult_tree_sha256": "be7d19e6a9e4f3a9ccf9e02577da380eb28e521adc5af1d2a520d70906899556"
+              "name": "iphone-6.9-selected-44ad55f2ab40398a.xcresult",
+              "xcresult_tree_sha256": "44ad55f2ab40398a556b52c18642c7c1942c7b0422b198d393be535dba089dd5"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -512,26 +512,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-11-30T18:58:07.378Z",
+            "captured_at": "2026-12-12T10:34:50.876Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "garden-day": {
           "path": "public/runtime-ui/de-DE/iphone-6.9/garden-day.png",
-          "sha256": "396603e65f9b06b285bd641464e68ab2907c4725e963d3a75a53552f5e86e102",
+          "sha256": "ec7ea8e42c2aabd0cacf13fd1ffb8ef87b9ba7eb0c788c7ce0a601c376b7d931",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayGerman()",
           "source_evidence": {
             "device": "iphone-6.9",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "0ab9b2167bc37510bb049e1c6a421ff078004eb74cba905d7a6dc14246200523",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "37a4a668f076f425ba6a3ef5bc7dc7e9846fd1f226cb79607202ce423e287c1f",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "garden-day",
-              "name": "iphone-6.9-garden-day-2f195703e2cb7148.xcresult",
-              "xcresult_tree_sha256": "2f195703e2cb7148df8b000b1c68854588ed2afde2580a19b7570ffd60846b60"
+              "name": "iphone-6.9-garden-day-2fe8c2f17afa0ab8.xcresult",
+              "xcresult_tree_sha256": "2fe8c2f17afa0ab85c686d71a82e479a9c124b7c6e71dbc65f639338d84e6f1d"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayGerman()",
             "clock_fixture_id": "day-v1",
@@ -540,7 +540,7 @@
             "garden_local_time": "09:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "day",
-            "captured_at": "2026-11-30T18:47:15.874Z",
+            "captured_at": "2026-12-12T12:09:04.090Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
@@ -555,8 +555,8 @@
       "width": 2064,
       "height": 2752,
       "result_bundle": {
-        "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-        "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278",
+        "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+        "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "runtime_warnings": [
           "Invalid frame dimension (negative or non-finite)."
@@ -564,11 +564,11 @@
       },
       "capture_source": {
         "state": "current",
-        "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-        "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-        "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
-        "app_version": "1.0.2",
-        "build_number": "19",
+        "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+        "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+        "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+        "app_version": "1.0.4",
+        "build_number": "21",
         "bound_capture_ids": [
           "garden-hero",
           "garden-day",
@@ -582,19 +582,19 @@
       "captures": {
         "garden-hero": {
           "path": "public/runtime-ui/en-US/ipad-13/garden-hero.png",
-          "sha256": "ba0513e165259fd5cc746d38ca086c7c58e58d782024cf852b3574983bf20917",
+          "sha256": "75fb6d5b37ca1613883d5282048538daabf73cc8f784fcc1f3b2435c31f32543",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "79c64172c66036300e981480f978ff9b05c4f41508fa5967c48a5b4e36abf978",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "b8325dda9d6258144d01ae4a5be0de2662ec45a31d891659d7a613d3aec55e3a",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -603,26 +603,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:34:53.156Z",
+            "captured_at": "2026-12-12T12:34:18.788Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "garden-seed": {
           "path": "public/runtime-ui/en-US/ipad-13/garden-seed.png",
-          "sha256": "8343518aa0a0a50c027cd439ea2b85f50003af796420e19db890c616415ad000",
+          "sha256": "2b181490cdbb84855eae0fb81fbdd5c4e0ce094378a580a3dd89edbda7e807f4",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "af5b40e10198bee637fc50a5945e84c4fe7b08b4c4598a2942be34830b6aa7db",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "434bde4611c38247e6a5b3d70444381af4a8a81c8a4d0c4fdfc6d29aeb963559",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -631,26 +631,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:34:43.247Z",
+            "captured_at": "2026-12-12T12:33:54.860Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "journey-calendar": {
           "path": "public/runtime-ui/en-US/ipad-13/journey-calendar.png",
-          "sha256": "ee077c7166bf5f01842d33d10d35c3cf39c5d4a012cfb8b97cba48a6bd410621",
+          "sha256": "5985b1821a5b9af777f49c00ff2ec3c66c01551ff9c43f56dbbe5fafb5014d72",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "d32e72a15cb820f9ab83062f1676b2caba7ec84788e83e3be30a8e9bc0e9e727",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "84f8f095087841d582de517c1ef406b70c02465ed441c1937ec6d52a375b74d8",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -659,26 +659,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:35:10.934Z",
+            "captured_at": "2026-12-12T12:36:00.054Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journey-milestones": {
           "path": "public/runtime-ui/en-US/ipad-13/journey-milestones.png",
-          "sha256": "45c5ee6100d5cd4751dcecd6b0acd8785fac66375966d96dcbf8e4f12e52af92",
+          "sha256": "202ec5b5ee6b94ed818c1cf6a982de8cd6a46724b09431dcd98081971af78ce9",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "c9ab16faa5416a87e717b6700f1ec352c357c113259714c40b970c321ca7ce3c",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "f10268dc13e16332f78f75e08a12db1aa72b2232fed670c3372735e357b89f5b",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -687,26 +687,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:35:33.615Z",
+            "captured_at": "2026-12-12T12:36:48.885Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journal": {
           "path": "public/runtime-ui/en-US/ipad-13/journal.png",
-          "sha256": "1a038d0b3c2ddbe42459e7101ceb9a5d2d5ef61f821dd0032e43e36f36d3730a",
+          "sha256": "426fb094c9c3cf8becc42e5e657ed72ec634114156365867091c871061ee3b90",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "c8c238e2d12aaf31c7cd45878ce6ce6d36a34d3e214157079b5b37a205ab6bbe",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "b3249d17183bd33873defe6edbcd868f914f00d7c3215d1b557a0415a34a8e5d",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -715,26 +715,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:35:52.341Z",
+            "captured_at": "2026-12-12T12:37:14.621Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "garden-day": {
           "path": "public/runtime-ui/en-US/ipad-13/garden-day.png",
-          "sha256": "d7b0e1982a3de31bed65a24546455bd159626f59495c00728c769c9daee71f2c",
+          "sha256": "ace09217e7ea4c87ec77b05c68393fcd58fe7dddc52d6814a5335e59a2087fbb",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "d0f663eb7c1a2af951f00673ede8e121162d20052b6f5d5a64cd47044533f3e6",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "62b31e2935cb5c9c0d7f6530b9b7adfa446ffb12ed46e00fde3373b12ffd642c",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "garden-day",
-              "name": "ipad-13-garden-day-edc14fcde0f417c8.xcresult",
-              "xcresult_tree_sha256": "edc14fcde0f417c8c97d83c1c86ee357b9a0b6ab0b48836b3ab7b988d2486fa4"
+              "name": "ipad-13-garden-day-9e117e9641178aa3.xcresult",
+              "xcresult_tree_sha256": "9e117e9641178aa3f713191ef8cc43afac19afcd0fbad6dd9c41d5000729c679"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
             "clock_fixture_id": "day-v1",
@@ -743,7 +743,7 @@
             "garden_local_time": "09:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "day",
-            "captured_at": "2026-11-30T18:53:26.974Z",
+            "captured_at": "2026-12-12T13:01:46.246Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
@@ -758,8 +758,8 @@
       "width": 2064,
       "height": 2752,
       "result_bundle": {
-        "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-        "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278",
+        "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+        "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
         "runtime_warnings": [
           "Invalid frame dimension (negative or non-finite)."
@@ -767,11 +767,11 @@
       },
       "capture_source": {
         "state": "current",
-        "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-        "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-        "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
-        "app_version": "1.0.2",
-        "build_number": "19",
+        "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+        "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+        "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+        "app_version": "1.0.4",
+        "build_number": "21",
         "bound_capture_ids": [
           "garden-hero",
           "garden-day",
@@ -785,19 +785,19 @@
       "captures": {
         "garden-hero": {
           "path": "public/runtime-ui/de-DE/ipad-13/garden-hero.png",
-          "sha256": "0732dd3ad43c7fd851520dfdf6ed305629f0e3cdb7a2cc5a1c207e1e9edad559",
+          "sha256": "7f6d266055456d6ab836405a03d7676f74d7497556edc7fe1978821c46e52e81",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "1d3a62ab7803c44863cb48ac8b4d8989530733b2658740c21d4e81d62951fbe5",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "c548e2a02e7db01900c2a7516ee7f20d72e6e636f409c503f9fc21521a6e8c39",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -806,26 +806,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:36:19.430Z",
+            "captured_at": "2026-12-12T12:37:44.263Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "garden-seed": {
           "path": "public/runtime-ui/de-DE/ipad-13/garden-seed.png",
-          "sha256": "3dd9291cd5966035b8a7091e25777afc9a459af5933ab97f81e3c463a779bd4b",
+          "sha256": "da6cd49a557105b45a3c3d2031ed59d4bd3c42dc758ea93e4a9b79d8f0cacddb",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "a6e1b3357bad83c0dcf062ef823ba68f0eeeb531e090b99375f51186d547426a",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "7270f134b7f0ce096e05fb1cfaccbc93117851222d476d089bdd10b78ed4da6b",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -834,26 +834,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:36:07.151Z",
+            "captured_at": "2026-12-12T12:37:26.886Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "journey-calendar": {
           "path": "public/runtime-ui/de-DE/ipad-13/journey-calendar.png",
-          "sha256": "7384904316ed847d9055fcfb9a3ab93f8cc34fbf44658f2e0a5fd17a5dc3a100",
+          "sha256": "7cf8b1fc6a67c6c8e7f5c836145183a9e928900e8fb1fdf368436b3d589d541d",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "d978bab7115d652992b5e6fef841fc9b66c0448d94bf743a9967731f0d66c02c",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "61ac2258ee6c6004e754e8a22f1eba13aaac5d676e262ebf2ca11a20229cad8e",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -862,26 +862,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:36:41.404Z",
+            "captured_at": "2026-12-12T12:38:10.158Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journey-milestones": {
           "path": "public/runtime-ui/de-DE/ipad-13/journey-milestones.png",
-          "sha256": "8fea8732c2757716507586c4ace808faf9f35e45f5622ef1017b648e0454e684",
+          "sha256": "dbb6eeca6f27da8f3a2c40cfef200b28c87c92e4be71233f692639cb15ba3ebf",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "4a8c68f4e56ad470ed35ae17ba2c7627905a42712917b94b6b12de504dc36538",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "3f917d8dd62d845e8af2ea078f46de11d1159187b978ab619cf5c0a0d183c389",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -890,26 +890,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:37:07.418Z",
+            "captured_at": "2026-12-12T12:38:35.386Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journal": {
           "path": "public/runtime-ui/de-DE/ipad-13/journal.png",
-          "sha256": "854d95180f80f1c7fd3c527cada4e09c3d2e207c1171f74c5b91af9b2bb58dba",
+          "sha256": "fd10e24273e23782e5e8b83e0cf21bfc5b0128e6c3f4744ac75dcf9592d6311c",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "c60b72c9ea4c977f659a175aa177dee89be9ed047dd92e4236fb9e5aceacff2a",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "0cd62d437533afb585b2824df9ae946ca332af0015b53b4b641c231cb2804838",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-b4817d71a25ea359.xcresult",
-              "xcresult_tree_sha256": "b4817d71a25ea359ea1f87814fd4e7def39ec19fba7103d0ae1b2ae063c91278"
+              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
+              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesGerman()",
             "clock_fixture_id": "dusk-v1",
@@ -918,26 +918,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-01T08:37:28.783Z",
+            "captured_at": "2026-12-12T12:38:55.405Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "garden-day": {
           "path": "public/runtime-ui/de-DE/ipad-13/garden-day.png",
-          "sha256": "0297ffa143ec8a383cdb2c6c1d73af32655508e35bb9c29a28bdbf067dba827f",
+          "sha256": "83e81ae46454e63655519d360d649d612cd1eb716087c1642c6fd4e66d9c1991",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayGerman()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "53adf84dfe0a969c144bb5e904162a6def35e45b",
-            "build_proof_sha256": "8979f1ab104486035eb5ce5d69ecba12de1bf99277b2847ef2acb968890323a4",
-            "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
-            "source_manifest_path": "capture-source-manifest-v1.0.2-build-19.json",
-            "source_manifest_sha256": "2d82130992eb7de8a05cb47c8d980c07bf35abda2028ee9a847550b7525c3f14",
+            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
+            "build_proof_sha256": "ca5a62a87cf9ecadf1a07caf2fedaa65e17a2b99e178e28c4eb670ff0081b6cd",
+            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
+            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
             "result_bundle": {
               "role": "garden-day",
-              "name": "ipad-13-garden-day-edc14fcde0f417c8.xcresult",
-              "xcresult_tree_sha256": "edc14fcde0f417c8c97d83c1c86ee357b9a0b6ab0b48836b3ab7b988d2486fa4"
+              "name": "ipad-13-garden-day-9e117e9641178aa3.xcresult",
+              "xcresult_tree_sha256": "9e117e9641178aa3f713191ef8cc43afac19afcd0fbad6dd9c41d5000729c679"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayGerman()",
             "clock_fixture_id": "day-v1",
@@ -946,7 +946,7 @@
             "garden_local_time": "09:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "day",
-            "captured_at": "2026-11-30T18:53:35.535Z",
+            "captured_at": "2026-12-12T13:02:07.276Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }

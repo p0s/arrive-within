@@ -3,6 +3,7 @@ import { constants } from "node:fs";
 import { lstat, open, readdir, realpath } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { resultInventories, sameInventory } from "./simulator-result-inventory";
 
 // The installed pool uses the standard temporary volume, independent of the user's home.
 export const APPROVED_SIMULATOR_RESULTS_ROOT = path.join(
@@ -262,7 +263,7 @@ async function verifyDurableKeepMarker(
     || marker.path !== container || marker.owner !== owner
     || typeof marker.record_sha256 !== "string" || !/^[a-f0-9]{64}$/.test(marker.record_sha256)
     || typeof marker.reason !== "string" || marker.reason.length === 0
-    || marker.matches_producer_inventory !== true
+    || typeof marker.matches_producer_inventory !== "boolean"
     || !isRecord(marker.current_original_inventory)
     || !hasExactKeys(marker.current_original_inventory, ["bytes", "entries", "sha256"])
     || !isIdentity(marker.current_original_inventory.bytes) || !isIdentity(marker.current_original_inventory.entries)
@@ -311,11 +312,14 @@ async function verifyDurableKeepMarker(
     || row.producer.exit_code !== 0
     || row.producer.xctestrun_sha256 !== producerXctestrun
     || !Array.isArray(row.producer.resource_locks)
-    || row.original.inventory.bytes !== marker.current_original_inventory.bytes
-    || row.original.inventory.entries !== marker.current_original_inventory.entries
-    || row.original.inventory.sha256 !== marker.current_original_inventory.sha256
-    || marker.current_original_inventory.sha256 !== receiptInventory
+    || row.original.inventory.sha256 !== receiptInventory
   ) throw new Error("durable simulator keep marker registry record does not match producer receipt or original identities");
+  const inventory = await resultInventories(receipt.result);
+  if (
+    !sameInventory(inventory.original, row.original.inventory)
+    || !sameInventory(inventory.current, marker.current_original_inventory)
+    || marker.matches_producer_inventory !== !inventory.hasIndex
+  ) throw new Error("durable simulator producer or retained inventory changed");
 }
 
 async function durableOriginal(
