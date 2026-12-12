@@ -28,7 +28,7 @@
     "Marketing/AppStoreScreenshots/scripts/physical-capture-provenance.ts",
     "Marketing/AppStoreScreenshots/scripts/physical-report-validators"
   ],
-  "source_revision": "e11fc51a1e95027daf4f9222207b0b414b19083f5e2b184c04eea1146ac7456d",
+  "source_revision": "af0297c8fdc5e8e759d63b41b70375a9b149e69a2d837225dac864b90fb93738",
   "files": [
     {
       "path": "Apps/ArriveWithin/Resources/AppIcon.icon/Assets/living-shoot.png",
@@ -137,8 +137,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Resources/de.lproj/Localizable.strings",
-      "bytes": 37462,
-      "sha256": "69b7727581f2476f6161267e1ca45fb67e673409e1fa610c45962f19535cc215"
+      "bytes": 37416,
+      "sha256": "c9ac4a622f96ac9c7a8ff9d5693bfa81033406c0e158e0f6398e8099dc84042d"
     },
     {
       "path": "Apps/ArriveWithin/Resources/en.lproj/AppShortcuts.strings",
@@ -152,8 +152,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Resources/en.lproj/Localizable.strings",
-      "bytes": 34312,
-      "sha256": "3054a24b4960f57a363adaaf5caab6b4b824e8157bc4b22cbe502537feba0ce8"
+      "bytes": 34262,
+      "sha256": "b1858b17923709f01c1922109d54084f4e3e30fbca62cc5ed9f6297b4fa0e841"
     },
     {
       "path": "Apps/ArriveWithin/Sources/AppDependencies.swift",
@@ -167,8 +167,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/AppModel.swift",
-      "bytes": 79366,
-      "sha256": "61cb0fb5349a8537c481ff2e446715b7a85be988f766238daa45747eda2083f6"
+      "bytes": 79924,
+      "sha256": "a29e37a8de1f66797f26407677a595486958472d0288f66ced86f8fde2c951ec"
     },
     {
       "path": "Apps/ArriveWithin/Sources/AppOwnedShareSheet.swift",
@@ -177,8 +177,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Sources/AppRootView.swift",
-      "bytes": 7168,
-      "sha256": "662a53a7991ddfe757569e0b27b9b532595e1fcdeb707070fb85fcdc3b4fa202"
+      "bytes": 8156,
+      "sha256": "9b31d73a1d0824348c01cf82d4381964836e09f927613fc9f250cf00a0b6913b"
     },
     {
       "path": "Apps/ArriveWithin/Sources/AppSection.swift",
@@ -342,8 +342,8 @@
     },
     {
       "path": "Apps/ArriveWithin/Tests/ArriveWithinUITests/ArriveWithinUITests.swift",
-      "bytes": 74623,
-      "sha256": "13fddee22873919809b5017b04a04c252462d6d89939f8085c8a418f2fa0b2a6"
+      "bytes": 76215,
+      "sha256": "b3f9319867fccfd61c7785e5872cbc1809cb2b65ed21a273d79b36fdb58859fc"
     },
     {
       "path": "Apps/ArriveWithin/Tests/ArriveWithinUITests/ArriveWithinVerificationUITests.swift",
@@ -353,7 +353,7 @@
     {
       "path": "Config/Base.xcconfig",
       "bytes": 1008,
-      "sha256": "46c8e82c904542d50e97615c5a14b53b540ac7770c088c0f2bc9e407f5725977"
+      "sha256": "0f68a4aa20824bad828fa7ebb081453ffbb512d46aa434f012209307b14ade71"
     },
     {
       "path": "Config/Local.example.xcconfig",
@@ -2222,8 +2222,8 @@
     },
     {
       "path": "Packages/ArriveWithinCore/Sources/ArriveWithinMeditation/MeditationSession.swift",
-      "bytes": 15157,
-      "sha256": "e8784eedf3b11fe9d6221e57a8ef75e5fd257d6dc2015902080c18c2c1a3bb71"
+      "bytes": 15442,
+      "sha256": "ca54b5f55de027595215ca8981b6b454756c38106cbd974c2f21012f039cc6c0"
     },
     {
       "path": "Packages/ArriveWithinCore/Sources/ArriveWithinMeditation/MeditationSessionRepository.swift",
@@ -2348,7 +2348,7 @@
     {
       "path": "project.yml",
       "bytes": 10251,
-      "sha256": "c76fc6655894ebb13efc5c7a1575961012f6ef715c9bd06ab8f9bcec32508522"
+      "sha256": "438b703de425b9ec03dece597d4ab8b378ffb4fb6e62ae3709b12e44cc2f609e"
     },
     {
       "path": "scripts/app_store_physical_build_adapter.py",

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "passed-manual-source-review",
   "review_date": "2026-08-12",
-  "source_sha256": "b14a48df261c8c46e1eec98496b91d78945f1f70a6562faaead3b4e0e0cdb1dd",
+  "source_sha256": "acab3a37d864677fa1389535a178ed37a294c62e55f3d52e4e5161017054f81b",
   "checks_total": 16,
   "checks_passed": 16,
   "checks_failed": 0,
