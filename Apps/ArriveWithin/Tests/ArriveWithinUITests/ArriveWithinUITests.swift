@@ -52,8 +52,21 @@ final class ArriveWithinUITests: XCTestCase {
 
   func testInterruptedPracticeOffersDurationsAndStaysPausedAfterConfirmation() throws {
     let app = XCUIApplication()
-    app.launchArguments = ["-ui-test-reset", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    let arguments = [
+      "-ui-test-namespace", UUID().uuidString,
+      "-ui-test-language", "en",
+      "-AppleLanguages", "(en)",
+      "-AppleLocale", "en_US",
+    ]
+    app.launchArguments = arguments
     app.launch()
+    defer {
+      // Clear the paused fixture and end its Live Activity before the next test.
+      app.terminate()
+      app.launchArguments = arguments + ["-ui-test-reset"]
+      app.launch()
+      XCTAssertTrue(app.buttons["onboarding.begin"].waitForExistence(timeout: 8))
+    }
     let begin = app.buttons["onboarding.begin"]
     XCTAssertTrue(begin.waitForExistence(timeout: 8))
     XCTAssertTrue(begin.label.contains("guided"))
@@ -61,7 +74,7 @@ final class ArriveWithinUITests: XCTestCase {
     XCTAssertTrue(app.buttons["session.pause"].waitForExistence(timeout: 10))
     app.terminate()
 
-    app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    app.launchArguments = arguments
     app.launch()
     let confirmed = app.buttons["recovery.confirm.minimum"]
     let estimated = app.buttons["recovery.confirm.maximum"]
