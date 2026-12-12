@@ -13,7 +13,7 @@
 "onboarding.title" = "Arrive within.";
 "onboarding.subtitle" = "Meditate, and your living garden grows with you.";
 "onboarding.privacy" = "No account. No ads. Your practice stays private.";
-"onboarding.begin" = "Begin a 3-minute practice";
+"onboarding.begin" = "Start a guided practice · 3 min";
 "onboarding.explore" = "Explore the garden";
 
 "garden.title" = "Your garden";
@@ -289,9 +289,9 @@
 "data.action.sessionActive" = "Finish the active practice or voice reflection before exporting, resetting, or deleting data.";
 
 "recovery.title" = "Continue your practice?";
-"recovery.body" = "Arrive Within did not guess how long you were active while it was closed. Choose the confirmed time that feels accurate.";
+"recovery.body" = "Choose how much practice time to keep. Your practice will stay paused.";
 "recovery.confirm.minimum" = "Keep confirmed time";
-"recovery.confirm.maximum" = "Count time until the app closed";
+"recovery.confirm.maximum" = "Include the interruption";
 "recovery.discard" = "End without saving";
 
 "audio.notice.guided.pending" = "Guided narration is unavailable for this practice in this build. Choose another practice or use Timer or Stopwatch.";

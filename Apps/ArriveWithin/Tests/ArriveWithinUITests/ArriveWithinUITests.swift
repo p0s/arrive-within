@@ -50,6 +50,31 @@ final class ArriveWithinUITests: XCTestCase {
     XCTAssertFalse(app.buttons["onboarding.begin"].exists)
   }
 
+  func testInterruptedPracticeOffersDurationsAndStaysPausedAfterConfirmation() throws {
+    let app = XCUIApplication()
+    app.launchArguments = ["-ui-test-reset", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    app.launch()
+    let begin = app.buttons["onboarding.begin"]
+    XCTAssertTrue(begin.waitForExistence(timeout: 8))
+    XCTAssertTrue(begin.label.contains("guided"))
+    begin.tap()
+    XCTAssertTrue(app.buttons["session.pause"].waitForExistence(timeout: 10))
+    app.terminate()
+
+    app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    app.launch()
+    let confirmed = app.buttons["recovery.confirm.minimum"]
+    let estimated = app.buttons["recovery.confirm.maximum"]
+    XCTAssertTrue(confirmed.waitForExistence(timeout: 10))
+    XCTAssertTrue(estimated.waitForExistence(timeout: 5))
+    XCTAssertTrue(confirmed.label.contains(where: \.isNumber))
+    XCTAssertTrue(estimated.label.contains(where: \.isNumber))
+    XCTAssertFalse(app.staticTexts["session.completed"].exists)
+    confirmed.tap()
+    XCTAssertTrue(app.buttons["session.resume"].waitForExistence(timeout: 5))
+    XCTAssertFalse(estimated.exists)
+  }
+
   func testGermanFirstUseHasEquivalentPrimaryPaths() throws {
     let app = XCUIApplication()
     app.launchArguments = [
@@ -62,6 +87,7 @@ final class ArriveWithinUITests: XCTestCase {
     XCTAssertTrue(app.staticTexts["onboarding.title"].waitForExistence(timeout: 8))
     XCTAssertEqual(app.staticTexts["onboarding.title"].label, "Komm bei dir an.")
     XCTAssertTrue(app.buttons["onboarding.begin"].exists)
+    XCTAssertTrue(app.buttons["onboarding.begin"].label.contains("geführt"))
     XCTAssertTrue(app.buttons["onboarding.explore"].exists)
   }
 

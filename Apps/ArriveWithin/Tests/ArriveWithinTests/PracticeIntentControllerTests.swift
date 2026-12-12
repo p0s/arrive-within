@@ -161,6 +161,38 @@ struct PracticeIntentControllerTests {
     #expect(try await harness.ledgerCount() == 0)
   }
 
+  @Test("Foregrounding an interrupted timer cannot make its recovery choice or write an event")
+  func foregroundWaitsForTimerRecovery() async throws {
+    let startedAt = referenceDate.addingTimeInterval(-600)
+    var saved = try MeditationSession(
+      id: ArriveWithinFixtures.deterministicUUID(namespace: 0x60, ordinal: 2),
+      profileGenerationID: ArriveWithinFixtures.generationID,
+      mode: .timer,
+      targetDurationMilliseconds: 180_000,
+      preparedAt: startedAt
+    )
+    try saved.start(at: SessionMoment(monotonicMilliseconds: 500, wallClock: startedAt))
+    let harness = try IntentHarness.make(profile: savedProfile(), session: saved)
+    defer { harness.removeDirectory() }
+    await harness.model.start()
+    harness.clock.advance(milliseconds: 600_000)
+    await harness.model.updateForForeground()
+    await harness.model.finishPractice()
+    #expect(harness.model.activeSession == saved)
+    #expect(harness.model.elapsedMilliseconds == 0)
+    #expect(harness.model.recoveryAssessment?.maximumPlausibleActiveMilliseconds == 180_000)
+    #expect(await harness.sessions.savedSessionIDs.isEmpty)
+    #expect(try await harness.ledgerCount() == 0)
+
+    await harness.model.confirmRecovery(useMaximumPlausibleTime: true)
+    await harness.model.discardRecoveredSession()
+    #expect(harness.model.selectedSection == .practice)
+    #expect(harness.model.activeSession?.phase == .paused)
+    #expect(harness.model.elapsedMilliseconds == 180_000)
+    await harness.model.finishPractice()
+    #expect(try await harness.ledgerCount() == 1)
+  }
+
   @Test("A process that has not loaded state never resumes a saved paused practice")
   func unloadedProcessNeverTouchesSavedSession() async throws {
     let saved = try savedStopwatch(pausedAfterMilliseconds: 120_000)

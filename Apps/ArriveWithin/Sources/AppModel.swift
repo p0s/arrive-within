@@ -141,6 +141,7 @@ final class AppModel {
   var timerEndAlertAuthorization: TimerEndAlertAuthorization = .notDetermined
   var completionPresentation: CompletionPresentation?
   var recoveryAssessment: SessionRecoveryAssessment?
+  private(set) var isResolvingRecovery = false
   var forceNativeGarden = false
   var rendererIsReady = false
   var rendererFailureMessage: String?
@@ -740,7 +741,8 @@ final class AppModel {
   func dismissReminderNotice() { reminderNotice = nil }
 
   func pausePractice() async {
-    guard var session = activeSession, session.phase == .running else { return }
+    guard recoveryAssessment == nil, !isCompleting,
+      var session = activeSession, session.phase == .running else { return }
     do {
       try session.pause(at: dependencies.clock.now())
       try await dependencies.sessionRepository.save(session)
@@ -784,6 +786,7 @@ final class AppModel {
   }
 
   func finishPractice() async {
+    guard recoveryAssessment == nil else { return }
     if var session = activeSession, session.phase == .prepared {
       preparationTask?.cancel()
       do {
@@ -1347,7 +1350,9 @@ final class AppModel {
   func dismissDataNotice() { dataNotice = nil }
 
   func confirmRecovery(useMaximumPlausibleTime: Bool) async {
-    guard var session = activeSession, let recoveryAssessment else { return }
+    guard !isResolvingRecovery, var session = activeSession, let recoveryAssessment else { return }
+    isResolvingRecovery = true
+    defer { isResolvingRecovery = false }
     let confirmed =
       useMaximumPlausibleTime
       ? recoveryAssessment.maximumPlausibleActiveMilliseconds
@@ -1361,6 +1366,7 @@ final class AppModel {
       activeSession = session
       elapsedMilliseconds = confirmed
       updateIntervalBellOrdinal(for: confirmed, session: session)
+      selectedSection = .practice
       self.recoveryAssessment = nil
       await synchronizeLiveActivity(for: session)
     } catch {
@@ -1369,7 +1375,11 @@ final class AppModel {
   }
 
   func discardRecoveredSession() async {
-    guard var session = activeSession else { return }
+    guard !isResolvingRecovery, recoveryAssessment != nil, var session = activeSession else {
+      return
+    }
+    isResolvingRecovery = true
+    defer { isResolvingRecovery = false }
     do {
       try session.abandon(at: Date())
       try await dependencies.sessionRepository.save(session)
@@ -2002,7 +2012,10 @@ final class AppModel {
   }
 
   private func tick() async {
-    guard let session = activeSession, session.phase == .running else { return }
+    // The previous process's clock cannot decide how much time to recover.
+    guard recoveryAssessment == nil, let session = activeSession, session.phase == .running else {
+      return
+    }
     do {
       let moment = dependencies.clock.now()
       let elapsed = try session.elapsedMilliseconds(at: moment)
@@ -2175,7 +2188,9 @@ final class AppModel {
   }
 
   private func resumeAudioForRunningPractice() async {
-    guard let session = activeSession, session.phase == .running else { return }
+    guard recoveryAssessment == nil, let session = activeSession, session.phase == .running else {
+      return
+    }
     do {
       let elapsed = try session.elapsedMilliseconds(at: dependencies.clock.now())
       try dependencies.audioController.resume(

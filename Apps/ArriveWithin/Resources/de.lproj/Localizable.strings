@@ -13,7 +13,7 @@
 "onboarding.title" = "Komm bei dir an.";
 "onboarding.subtitle" = "Meditiere, und dein lebendiger Garten wächst mit dir.";
 "onboarding.privacy" = "Kein Konto. Keine Werbung. Deine Praxis bleibt privat.";
-"onboarding.begin" = "3-Minuten-Praxis beginnen";
+"onboarding.begin" = "3 Minuten geführt üben";
 "onboarding.explore" = "Den Garten entdecken";
 
 "garden.title" = "Dein Garten";
@@ -289,9 +289,9 @@
 "data.action.sessionActive" = "Beende die aktive Praxis oder Sprachreflexion, bevor du Daten exportierst, zurücksetzt oder löschst.";
 
 "recovery.title" = "Praxis fortsetzen?";
-"recovery.body" = "Arrive Within rät nicht, wie lange du während der Unterbrechung aktiv warst. Wähle die Zeit, die wirklich stimmt.";
+"recovery.body" = "Wähle, wie viel Übungszeit du behalten möchtest. Deine Praxis bleibt pausiert.";
 "recovery.confirm.minimum" = "Bestätigte Zeit behalten";
-"recovery.confirm.maximum" = "Zeit bis zum Schließen mitzählen";
+"recovery.confirm.maximum" = "Unterbrechung mitzählen";
 "recovery.discard" = "Ohne Speichern beenden";
 
 "audio.notice.guided.pending" = "Diese geführte Meditation ist in diesem Build nicht verfügbar. Wähle eine andere Meditation oder nutze Timer oder Stoppuhr.";

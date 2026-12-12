@@ -200,39 +200,67 @@ private struct SeedMark: View {
 
 private struct RecoveryView: View {
   let model: AppModel
+  @Environment(\.locale) private var locale
 
   var body: some View {
-    NavigationStack {
+    ScrollView {
       VStack(alignment: .leading, spacing: AppTheme.Spacing.generous) {
         Image(systemName: "pause.circle")
           .font(.system(size: 48, weight: .light))
           .foregroundStyle(.tint)
+          .accessibilityHidden(true)
         Text("recovery.title")
           .font(.title.bold())
         Text("recovery.body")
           .foregroundStyle(.secondary)
 
-        Button("recovery.confirm.minimum") {
-          Task { await model.confirmRecovery(useMaximumPlausibleTime: false) }
-        }
-        .accessibilityIdentifier("recovery.confirm.minimum")
-        .prominentActionButton()
-        .frame(maxWidth: .infinity, alignment: .leading)
+        if let assessment = model.recoveryAssessment {
+          Button {
+            Task { await model.confirmRecovery(useMaximumPlausibleTime: false) }
+          } label: {
+            choice(
+              "recovery.confirm.minimum", milliseconds: assessment.lastConfirmedActiveMilliseconds)
+          }
+          .accessibilityIdentifier("recovery.confirm.minimum")
+          .prominentActionButton()
 
-        Button("recovery.confirm.maximum") {
-          Task { await model.confirmRecovery(useMaximumPlausibleTime: true) }
+          if assessment.maximumPlausibleActiveMilliseconds
+            > assessment.lastConfirmedActiveMilliseconds
+          {
+            Button {
+              Task { await model.confirmRecovery(useMaximumPlausibleTime: true) }
+            } label: {
+              choice(
+                "recovery.confirm.maximum",
+                milliseconds: assessment.maximumPlausibleActiveMilliseconds)
+            }
+            .accessibilityIdentifier("recovery.confirm.maximum")
+            .buttonStyle(.bordered)
+          }
         }
-        .accessibilityIdentifier("recovery.confirm.maximum")
-        .buttonStyle(.bordered)
 
         Button("recovery.discard", role: .destructive) {
           Task { await model.discardRecoveredSession() }
         }
         .accessibilityIdentifier("recovery.discard")
-        Spacer()
       }
+      .frame(maxWidth: .infinity, alignment: .leading)
       .padding(AppTheme.Spacing.generous)
+      .disabled(model.isResolvingRecovery)
     }
     .presentationDetents([.medium, .large])
+  }
+
+  private func choice(_ title: LocalizedStringKey, milliseconds: Int64) -> some View {
+    VStack(alignment: .leading) {
+      Text(title)
+      Text(
+        Duration.milliseconds(milliseconds).formatted(
+          .units(allowed: [.hours, .minutes, .seconds], width: .abbreviated).locale(locale)
+        )
+      )
+      .monospacedDigit()
+    }
+    .fixedSize(horizontal: false, vertical: true)
   }
 }

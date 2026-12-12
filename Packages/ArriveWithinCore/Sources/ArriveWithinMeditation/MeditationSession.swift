@@ -192,9 +192,13 @@ public struct MeditationSession: Codable, Equatable, Identifiable, Sendable {
     guard phase == .running, let runningSinceWallClock else { return nil }
     let wallDelta = max(
       0, Int64((wallClock.timeIntervalSince(runningSinceWallClock) * 1_000).rounded(.down)))
+    // A late relaunch cannot extend a timed practice. Preserve already confirmed
+    // time even for a session saved by an older version beyond its target.
+    let plausible = activeMilliseconds.addingClamped(wallDelta)
+    let maximum = max(activeMilliseconds, min(plausible, targetDurationMilliseconds ?? plausible))
     return SessionRecoveryAssessment(
       lastConfirmedActiveMilliseconds: activeMilliseconds,
-      maximumPlausibleActiveMilliseconds: activeMilliseconds.addingClamped(wallDelta),
+      maximumPlausibleActiveMilliseconds: maximum,
       runningSinceWallClock: runningSinceWallClock,
       assessedAt: wallClock
     )
