@@ -1,3 +1,4 @@
+import { CAPTURE_BUILD, CAPTURE_VERSION } from "./capture-build";
 import type { CaptureSet, CurrentDeviceId } from "./contracts";
 
 export const SELECTED_CAPTURE_IDS = [
@@ -25,12 +26,12 @@ export function assertCaptureSetSourceBinding(
     source.source_revision !== current.source_revision ||
     source.source_manifest_path !== current.source_manifest_path ||
     source.source_manifest_sha256 !== current.source_manifest_sha256 ||
-    source.app_version !== "1.0.2" ||
-    source.build_number !== "19" ||
+    source.app_version !== CAPTURE_VERSION ||
+    source.build_number !== CAPTURE_BUILD ||
     JSON.stringify(source.bound_capture_ids) !== JSON.stringify(SELECTED_CAPTURE_IDS) ||
     source.missing_capture_ids.length !== 0
   ) {
-    throw new Error(`${set.device}: capture set is not bound to the current 1.0.2 (19) source manifest`);
+    throw new Error(`${set.device}: capture set is not bound to the current source manifest and build`);
   }
 }
 

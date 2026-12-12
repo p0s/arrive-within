@@ -1,3 +1,4 @@
+import { CAPTURE_BUILD, CAPTURE_VERSION } from "./capture-build";
 import type {
   CaptureAppearance,
   CaptureRole,
@@ -58,8 +59,8 @@ export type CaptureBuildProof = {
   capture_id: CaptureId;
   locale: LocaleId;
   bundle_id: "com.philipps.arrivewithin.ios";
-  marketing_version: "1.0.2";
-  build_number: "19";
+  marketing_version: typeof CAPTURE_VERSION;
+  build_number: typeof CAPTURE_BUILD;
   appearance: CaptureAppearance;
   source_commit: string;
   source_revision: string;
@@ -131,7 +132,7 @@ export function parseCaptureBuildProof(
     value.schema !== "arrive-within-capture-build-proof/v2" ||
     value.capture_id !== expected.capture_id || value.locale !== expected.locale ||
     value.bundle_id !== "com.philipps.arrivewithin.ios" ||
-    value.marketing_version !== "1.0.2" || value.build_number !== "19" ||
+    value.marketing_version !== CAPTURE_VERSION || value.build_number !== CAPTURE_BUILD ||
     value.appearance !== expectedCaptureAppearance(expected.capture_id) ||
     value.source_commit !== expected.source_commit || value.source_revision !== expected.source_revision ||
     typeof value.source_commit !== "string" || !/^[a-f0-9]{40}$/.test(value.source_commit) ||

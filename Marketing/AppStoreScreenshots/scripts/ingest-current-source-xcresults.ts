@@ -1,4 +1,5 @@
 #!/usr/bin/env tsx
+import { CAPTURE_BUILD, CAPTURE_MANIFEST, CAPTURE_VERSION } from "./capture-build";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
@@ -49,7 +50,7 @@ import {
 } from "./marketing-clock-fixtures";
 
 const PROJECT_ROOT = path.resolve(ROOT, "../..");
-const SOURCE_MANIFEST_PATH = "capture-source-manifest-v1.0.2-build-19.json";
+const SOURCE_MANIFEST_PATH = CAPTURE_MANIFEST;
 const SELECTED_TESTS: Record<LocaleId, string> = {
   "en-US": expectedCaptureTestIdentifier("en-US", "garden-seed"),
   "de-DE": expectedCaptureTestIdentifier("de-DE", "garden-seed"),
@@ -417,8 +418,11 @@ async function ingestDevice(
     throw new Error(`${device}: selected and Garden-day evidence must be separate exact result bundles`);
   }
   const appConfig = await readFile(path.join(PROJECT_ROOT, "Config/Base.xcconfig"), "utf8");
-  if (!/^MARKETING_VERSION\s*=\s*1\.0\.2\s*$/m.test(appConfig) || !/^CURRENT_PROJECT_VERSION\s*=\s*19\s*$/m.test(appConfig)) {
-    throw new Error("capture source is not the expected App Store build 1.0.2 (19)");
+  const versions = Array.from(appConfig.matchAll(/^MARKETING_VERSION[ \t]*=[ \t]*(\S+)[ \t]*$/gm));
+  const builds = Array.from(appConfig.matchAll(/^CURRENT_PROJECT_VERSION[ \t]*=[ \t]*(\S+)[ \t]*$/gm));
+  if (versions.length !== 1 || versions[0]?.[1] !== CAPTURE_VERSION ||
+      builds.length !== 1 || builds[0]?.[1] !== CAPTURE_BUILD) {
+    throw new Error("capture source does not match the expected App Store version and build");
   }
 
   const selectedExport = await exportAttachments(selected.result);
@@ -447,8 +451,8 @@ async function ingestDevice(
           source_revision: currentSource.source_revision,
           source_manifest_path: currentSource.source_manifest_path,
           source_manifest_sha256: currentSource.source_manifest_sha256,
-          app_version: "1.0.2",
-          build_number: "19",
+          app_version: CAPTURE_VERSION,
+          build_number: CAPTURE_BUILD,
           bound_capture_ids: [...SELECTED_CAPTURE_IDS],
           missing_capture_ids: [],
         },
