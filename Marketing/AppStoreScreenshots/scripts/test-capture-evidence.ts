@@ -19,7 +19,7 @@ import type { DeviceId, LocaleId } from "./contracts";
 const source = {
   source_commit: "4".repeat(40),
   source_revision: "1".repeat(64),
-  source_manifest_path: "capture-source-manifest-v1.0.4-build-21.json",
+  source_manifest_path: "capture-source-manifest-v1.0.5-build-22.json",
   source_manifest_sha256: "2".repeat(64),
 };
 const devices: DeviceId[] = ["iphone-6.9", "ipad-13"];
@@ -55,8 +55,8 @@ function proofFor(expected: CaptureEvidenceExpectation): CaptureBuildProof {
     capture_id: expected.capture_id,
     locale: expected.locale,
     bundle_id: "com.philipps.arrivewithin.ios",
-    marketing_version: "1.0.4",
-    build_number: "21",
+    marketing_version: "1.0.5",
+    build_number: "22",
     appearance: expectedCaptureAppearance(expected.capture_id),
     source_commit: source.source_commit,
     source_revision: source.source_revision,
@@ -102,7 +102,7 @@ for (const device of devices) {
         source_commit: source.source_commit,
         source_revision: source.source_revision,
       }), proof);
-      for (const stale of [{ marketing_version: "1.0.2" }, { build_number: "19" }]) {
+      for (const stale of [{ marketing_version: "1.0.4" }, { build_number: "21" }]) {
         assert.throws(() => parseCaptureBuildProof({ ...proof, ...stale }, {
           capture_id: captureID,
           locale,

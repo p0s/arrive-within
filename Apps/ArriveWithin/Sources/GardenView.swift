@@ -63,9 +63,9 @@ struct GardenView: View {
       }
     }
     .toolbar(.hidden, for: .navigationBar)
-    .toolbarBackground(.ultraThinMaterial, for: .tabBar)
+    .toolbarColorScheme(.dark, for: .tabBar)
+    .toolbarBackground(AppTheme.forest, for: .tabBar)
     .toolbarBackground(.visible, for: .tabBar)
-    .toolbarColorScheme(overlayColorSchemeOverride, for: .tabBar)
     .task { await model.updateReduceMotion(effectiveReduceMotion) }
     .animation(AppMotion.gentle(reduceMotion: effectiveReduceMotion), value: usesNativeFallback)
     .onChange(of: reduceMotion) { _, value in
@@ -126,12 +126,13 @@ struct GardenView: View {
       Button {
         model.selectedSection = .practice
       } label: {
-        Label("garden.meditate", systemImage: "circle.hexagongrid.fill")
+        Label("garden.meditate", systemImage: "play.fill")
           .frame(maxWidth: 300)
           .foregroundStyle(.white)
       }
       .prominentActionButton()
       .controlSize(.large)
+      .overlay { Capsule().stroke(.white.opacity(0.42), lineWidth: 1) }
       .accessibilityIdentifier("garden.meditate")
 
       if horizontalSizeClass == .regular {

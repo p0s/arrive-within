@@ -9,7 +9,7 @@ import type { CaptureSet } from "./contracts";
 
 const current: CurrentCaptureSourceBinding = {
   source_revision: "1".repeat(64),
-  source_manifest_path: "capture-source-manifest-v1.0.4-build-21.json",
+  source_manifest_path: "capture-source-manifest-v1.0.5-build-22.json",
   source_manifest_sha256: "2".repeat(64),
 };
 
@@ -19,8 +19,8 @@ function currentSet(device: "iphone-6.9" | "ipad-13") {
     capture_source: {
       state: "current" as const,
       ...current,
-      app_version: "1.0.4",
-      build_number: "21",
+      app_version: "1.0.5",
+      build_number: "22",
       bound_capture_ids: [...SELECTED_CAPTURE_IDS],
       missing_capture_ids: [],
     },

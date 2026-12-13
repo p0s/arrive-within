@@ -145,8 +145,9 @@ export class GardenStyleMaterialFactory {
     // Keep the authored surface pattern on the hero tree and ground; smaller
     // props retain their palette and lighting without unique GPU textures.
     if (role !== "canopy" && role !== "trunk" && role !== "ground") return false;
-    if (this.qualityHint !== "low") return true;
-    return true;
+    // The canopy carries the signature pattern at every tier. Drop the two
+    // supporting maps before sacrificing the silhouette or its surface.
+    return this.qualityHint !== "low" || role === "canopy";
   }
 }
 

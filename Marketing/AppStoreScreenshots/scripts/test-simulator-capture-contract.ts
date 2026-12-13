@@ -21,7 +21,7 @@ import {
 const current = {
   source_commit: "4".repeat(40),
   source_revision: "1".repeat(64),
-  source_manifest_path: "capture-source-manifest-v1.0.4-build-21.json",
+  source_manifest_path: "capture-source-manifest-v1.0.5-build-22.json",
   source_manifest_sha256: "2".repeat(64),
 };
 

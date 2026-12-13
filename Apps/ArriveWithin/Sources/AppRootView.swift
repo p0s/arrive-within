@@ -90,37 +90,31 @@ private struct FirstUseView: View {
       GeometryReader { proxy in
         ScrollView {
           VStack(alignment: .leading, spacing: AppTheme.Spacing.generous) {
-            Spacer(minLength: max(28, proxy.size.height * 0.1))
-
-            SeedMark()
-              .frame(width: AppTheme.Size.primaryMark, height: AppTheme.Size.primaryMark)
+            ValleyIllustration()
+              .frame(height: min(310, max(138, proxy.size.height * 0.34)))
+              .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
               .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: AppTheme.Spacing.compact) {
               Text("onboarding.eyebrow")
-                .font(.subheadline.weight(.semibold))
+                .font(.footnote.weight(.semibold))
+                .tracking(1.6)
                 .foregroundStyle(.tint)
                 .textCase(.uppercase)
-                .padding(.vertical, 2)
               Text("onboarding.title")
-                .font(AppTheme.Typography.display)
+                .font(.system(.largeTitle, design: .serif, weight: .medium))
                 .accessibilityIdentifier("onboarding.title")
               Text("onboarding.subtitle")
                 .font(.title3)
-                .foregroundStyle(.primary)
                 .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(AppTheme.Spacing.standard)
-            .background(
-              Color("LaunchBackground"),
-              in: RoundedRectangle(cornerRadius: AppTheme.Radius.generous)
-            )
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             VStack(spacing: AppTheme.Spacing.standard) {
               Button {
                 Task { await model.beginFirstPractice() }
               } label: {
-                Label("onboarding.begin", systemImage: "circle.hexagongrid.fill")
+                Label("onboarding.begin", systemImage: "play.fill")
                   .frame(maxWidth: .infinity)
               }
               .prominentActionButton()
@@ -135,7 +129,7 @@ private struct FirstUseView: View {
                   .foregroundStyle(.primary)
                   .frame(maxWidth: .infinity)
                   .padding(.vertical, 10)
-                  .background(Color("LaunchBackground"), in: Capsule())
+                  .background(.primary.opacity(0.04), in: Capsule())
                   .overlay {
                     Capsule().stroke(.primary.opacity(0.2), lineWidth: 1)
                   }
@@ -147,9 +141,8 @@ private struct FirstUseView: View {
             Label("onboarding.privacy", systemImage: "lock")
               .font(.footnote)
               .foregroundStyle(.primary)
-              .padding(.horizontal, 12)
-              .padding(.vertical, 8)
-              .background(Color("LaunchBackground"), in: Capsule())
+              .fixedSize(horizontal: false, vertical: true)
+              .frame(maxWidth: .infinity)
 
             if model.dataNotice == .deletionComplete {
               Label("data.delete.complete", systemImage: "checkmark.shield")
@@ -171,30 +164,6 @@ private struct FirstUseView: View {
       ),
       value: model.launchPhase
     )
-  }
-}
-
-private struct SeedMark: View {
-  var body: some View {
-    ZStack {
-      Circle()
-        .fill(AppTheme.forest.opacity(0.1))
-      Circle()
-        .stroke(AppTheme.forest.opacity(0.22), lineWidth: 1)
-        .padding(10)
-      Capsule()
-        .fill(AppTheme.forest)
-        .frame(width: 16, height: 42)
-        .offset(y: 18)
-      Circle()
-        .fill(AppTheme.amber)
-        .frame(width: 34, height: 34)
-        .offset(y: -18)
-      Image(systemName: "leaf.fill")
-        .font(.title3)
-        .foregroundStyle(AppTheme.sage)
-        .offset(x: 21, y: -3)
-    }
   }
 }
 

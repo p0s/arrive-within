@@ -236,8 +236,8 @@ final class ArriveWithinMarketingCaptureUITests: XCTestCase {
       fields[key] = String(parts[1])
     }
     XCTAssertEqual(fields["bundle_id"], "com.philipps.arrivewithin.ios")
-    XCTAssertEqual(fields["marketing_version"], "1.0.4")
-    XCTAssertEqual(fields["build_number"], "21")
+    XCTAssertEqual(fields["marketing_version"], "1.0.5")
+    XCTAssertEqual(fields["build_number"], "22")
     XCTAssertEqual(fields["appearance"], expectedAppearance, "Captured app color scheme must match the selected screenshot state")
     XCTAssertTrue(fields["source_commit"].map { $0.range(of: "^[a-f0-9]{40}$", options: .regularExpression) != nil } ?? false)
     XCTAssertTrue(fields["source_revision"].map { $0.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil } ?? false)

@@ -6,6 +6,37 @@ final class ArriveWithinVerificationUITests: XCTestCase {
     continueAfterFailure = false
   }
 
+  #if targetEnvironment(simulator)
+    func testGardenCompositionAndPracticeEntry() throws {
+      for (day, phase, language) in [(0, "dusk", "en"), (30, "dusk", "en"), (30, "day", "de")] {
+        let app = XCUIApplication()
+        app.launchArguments = namespaceArguments() + [
+          "-ui-test-reset", "-ui-test-seed", "424242", "-ui-test-reduce-motion",
+          "-ui-test-language", language, "-ui-test-capture-provenance",
+          "-ui-test-marketing-clock", "\(phase)-v1",
+          phase == "day" ? "-ui-test-light-appearance" : "-ui-test-dark-appearance",
+        ]
+        if day > 0 { app.launchArguments += ["-ui-test-journey-day", String(day)] }
+        app.launch()
+        defer { app.terminate() }
+        let explore = app.buttons["onboarding.explore"]
+        XCTAssertTrue(explore.waitForExistence(timeout: 10))
+        if day == 0 { attach(app, name: "welcome") }
+        explore.tap()
+        XCTAssertTrue(app.webViews["garden.renderer.ready"].waitForExistence(timeout: 15))
+        let meditate = app.buttons["garden.meditate"]
+        XCTAssertTrue(meditate.isHittable)
+        attach(app, name: "garden-\(day)-\(phase)")
+        if day == 30 {
+          meditate.tap()
+          XCTAssertTrue(app.textFields["guided.search"].waitForExistence(timeout: 8))
+          XCTAssertTrue(app.buttons["guided.row.G01"].waitForExistence(timeout: 5))
+          attach(app, name: "practice-\(language)")
+        }
+      }
+    }
+  #endif
+
   func testIsolatedPracticePersistsAndNativeFallbackRemainsOperable() throws {
     let app = XCUIApplication()
     let isolated = namespaceArguments()
@@ -16,6 +47,8 @@ final class ArriveWithinVerificationUITests: XCTestCase {
     XCTAssertTrue(app.buttons["onboarding.begin"].waitForExistence(timeout: 8))
     app.buttons["onboarding.begin"].tap()
     XCTAssertTrue(app.staticTexts["session.timer"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["session.pause"].isHittable)
+    attach(app, name: "timer")
     XCTAssertTrue(app.staticTexts["session.completed"].waitForExistence(timeout: 25))
     app.buttons["session.return.garden"].tap()
     XCTAssertTrue(app.webViews["garden.renderer.ready"].waitForExistence(timeout: 8))

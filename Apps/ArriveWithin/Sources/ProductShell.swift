@@ -46,6 +46,7 @@ struct ProductShell: View {
 
 private struct PhoneShell: View {
   @Bindable var model: AppModel
+  @Environment(\.colorScheme) private var colorScheme
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
@@ -53,6 +54,7 @@ private struct PhoneShell: View {
       ForEach(AppSection.allCases) { section in
         NavigationStack {
           SectionDestination(section: section, model: model)
+            .tint(AppTheme.accent(for: colorScheme))
             .environment(\.dynamicTypeSize, dynamicTypeSize)
         }
         .tabItem {
@@ -63,6 +65,7 @@ private struct PhoneShell: View {
         .tag(section)
       }
     }
+    .tint(model.selectedSection == .garden ? AppTheme.amber : AppTheme.accent(for: colorScheme))
     .accessibilityIdentifier("navigation.tabs")
   }
 }
