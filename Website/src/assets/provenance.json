@@ -4,7 +4,7 @@
   "rights": "First-party Arrive Within rendered app UI; public redistribution is intended under the repository media license after final repository licensing review.",
   "capture_state": "Guarded iOS 26.5 simulator UI from app version 1.0.2 build 19 with deterministic safe synthetic product data; not physical-device, CloudKit, signed-candidate, or App Store evidence.",
   "public_media_source_state": "current-source-renderer-media-generated-review-pending",
-  "public_media_source_revision": "14b4e5a31adaf2789c47ac8ba67bffaf25c12d5cf5475f1632adff6df6741dcc",
+  "public_media_source_revision": "68a5abe814e9b7634ae897a70d9f0fa4db0fb0efa37caa3413b3bfc136f20817",
   "public_media_review": "Regenerated from the current renderer with external requests blocked; owner visual review is pending.",
   "public_media_next_action": "Complete owner visual review before any website deployment; regenerate after future renderer changes.",
   "assets": [
@@ -59,19 +59,19 @@
     {
       "file": "garden-growth-v1.mp4",
       "source": "Marketing/PublicMedia/output/garden-growth-v1.mp4",
-      "sha256": "277a73ce4dbcdb18034289399201a28958abb93fd330ee227c07592db0c892be",
+      "sha256": "e54a24514c1004f2234240d81f9946841ecc03f4cea98d9eeb75e52d71a744f7",
       "alt": "Silent deterministic progression of the real Arrive Within garden from before the first practice to practice day 30."
     },
     {
       "file": "garden-growth-poster.png",
       "source": "Marketing/PublicMedia/output/garden-growth-poster.png",
-      "sha256": "a288415e0a063bd20faab2a7685ba2b01c87039241503ce19b282b4fe75bc200",
+      "sha256": "9d5604e1398072a1734f8b91cd9ffea4231c4f471088f1222f5d6b9ccffe126b",
       "alt": "The mature deterministic Arrive Within garden used as the growth-film poster."
     },
     {
       "file": "social-preview.png",
       "source": "Marketing/PublicMedia/output/social-preview.png",
-      "sha256": "e6654d17dcba353ff90e78bf61888e34c28a30949af8f7ed37859a63e094a4d8",
+      "sha256": "d3e1c8ffd380f622f3149dd8e12c88b2c8bc6d78a65b14937bdab4273aca1a4e",
       "alt": "Arrive Within social preview with the mature deterministic garden and the words Meditation that grows."
     }
   ],
