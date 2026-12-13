@@ -629,11 +629,10 @@ function buildWorld(model: GardenWorldModel, direction: GardenVisualDirection): 
     : 1;
   const particles = new THREE.Points(
     particleGeometry,
-    new THREE.PointsMaterial({
+    glowMaterial({
       color: twilight ? "#ffe286" : visual.accentColor,
       opacity: (twilight ? 1 : direction.composition.particleOpacity) * particleVisibility,
       size: direction.composition.particleSize * (twilight ? 9 : 7),
-      map: model.quality.particleCount ? fireflyTexture() : null,
       depthWrite: false,
       fog: false,
       toneMapped: false,
@@ -1822,19 +1821,19 @@ function paintedWater(model: GardenWorldModel, breezeTime: THREE.Uniform<number>
   });
 }
 
-function fireflyTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 48;
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("Firefly canvas unavailable.");
-  const halo = context.createRadialGradient(24, 24, 0, 24, 24, 24);
-  halo.addColorStop(0, "#fff");
-  halo.addColorStop(0.16, "#fff");
-  halo.addColorStop(0.28, "#ffffff73");
-  halo.addColorStop(1, "#ffffff00");
-  context.fillStyle = halo;
-  context.fillRect(0, 0, 48, 48);
-  return new THREE.CanvasTexture(canvas);
+// Evaluate the same radial falloff for both lanterns and fireflies in point
+// coordinates. Neither group needs to upload or sample a separate glow map.
+function glowMaterial(options: THREE.PointsMaterialParameters): THREE.PointsMaterial {
+  const material = new THREE.PointsMaterial(options);
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace("#include <map_particle_fragment>", `
+      float radius = 2.0 * length(gl_PointCoord - vec2(0.5));
+      float inner = clamp((radius - 0.16) / 0.12, 0.0, 1.0);
+      float outer = clamp((radius - 0.28) / 0.72, 0.0, 1.0);
+      diffuseColor.a *= mix(1.0, 115.0 / 255.0, inner) * (1.0 - outer);
+    `);
+  };
+  return material;
 }
 
 function createMoonTexture(crescent: boolean): THREE.CanvasTexture {
@@ -1906,8 +1905,8 @@ function gardenLanterns(model: GardenWorldModel): THREE.Group {
   if (model.dayPhase !== "day") {
     const points = new THREE.BufferGeometry();
     points.setAttribute("position", new THREE.Float32BufferAttribute(centers, 3));
-    const halo = new THREE.Points(points, new THREE.PointsMaterial({
-      map: fireflyTexture(), color: "#ff9d3c", blending: THREE.AdditiveBlending,
+    const halo = new THREE.Points(points, glowMaterial({
+      color: "#ff9d3c", blending: THREE.AdditiveBlending,
       size: 2.25, depthWrite: false, toneMapped: false, opacity: 0.58, transparent: true,
     }));
     // Move only the glow just in front of the paper, along the camera direction.

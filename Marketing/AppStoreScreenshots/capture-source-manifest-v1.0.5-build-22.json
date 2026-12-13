@@ -28,7 +28,7 @@
     "Marketing/AppStoreScreenshots/scripts/physical-capture-provenance.ts",
     "Marketing/AppStoreScreenshots/scripts/physical-report-validators"
   ],
-  "source_revision": "1756d6f7a5826a291002610ae8352eacbbbed57db6dfc6fd7741d009721412aa",
+  "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
   "files": [
     {
       "path": "Apps/ArriveWithin/Resources/AppIcon.icon/Assets/living-shoot.png",
@@ -2338,12 +2338,12 @@
     {
       "path": "Renderer/dist/renderer-manifest.json",
       "bytes": 389,
-      "sha256": "4779b8524eec3cec13aeef17aac6bad00e516ff4b923a3705ddc57d1b037939f"
+      "sha256": "468b48a3324b9dce8faa25e49f167f7d5b8d5ae3410476697b3ecbe83d742f20"
     },
     {
       "path": "Renderer/dist/renderer.js",
-      "bytes": 795500,
-      "sha256": "6a96ddf45415f50dfb35c957f48cd9528484236568e295edcde5ec1dd161e725"
+      "bytes": 796076,
+      "sha256": "986128d8215a190c8c6ca41fab9029749d0c537e43aac0b5b39b0955fb7ca172"
     },
     {
       "path": "docs/qa/verification-profile.json",

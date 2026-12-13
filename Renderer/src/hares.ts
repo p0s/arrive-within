@@ -7,7 +7,40 @@ import type { GardenGroundAnimal, GardenWorldModel } from "./world-model";
 type Section = [x: number, y: number, z: number, rx: number, rz: number];
 type Pigment = (t: number, front: number, side: number) => THREE.Color;
 
-function hareGeometry(animal: GardenGroundAnimal, model: GardenWorldModel): THREE.BufferGeometry {
+// Only one ear moves. Keep its contiguous vertex range instead of allocating
+// a floating-point morph texture for every vertex of each animal.
+class HareGeometry extends THREE.BufferGeometry {
+  private readonly vertices: THREE.Float32BufferAttribute;
+  private readonly rest: Float32Array;
+  private weight = 0;
+
+  constructor(positions: number[], private readonly start: number, private readonly delta: number[]) {
+    super();
+    this.vertices = new THREE.Float32BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage);
+    this.setAttribute("position", this.vertices);
+    this.rest = new Float32Array(positions.slice(start, start + delta.length));
+    this.computeBoundingSphere();
+    const point = new THREE.Vector3();
+    for (let i = 0; i < delta.length; i += 3) {
+      point.set(this.rest[i]! + delta[i]!, this.rest[i + 1]! + delta[i + 1]!, this.rest[i + 2]!);
+      this.boundingSphere!.expandByPoint(point);
+    }
+  }
+
+  poseEar(amount: number): void {
+    const weight = amount < 0.0001 ? 0 : amount;
+    if (this.weight === weight) return;
+    this.weight = weight;
+    for (let i = 0; i < this.delta.length; i++) {
+      this.vertices.array[this.start + i] = this.rest[i]! + weight * this.delta[i]!;
+    }
+    this.vertices.clearUpdateRanges();
+    this.vertices.addUpdateRange(this.start, this.delta.length);
+    this.vertices.needsUpdate = true;
+  }
+}
+
+function hareGeometry(animal: GardenGroundAnimal, model: GardenWorldModel): HareGeometry {
   const seated = animal.pose === "seated";
   const moonlit = model.dayPhase === "night";
   const ink = new THREE.Color(moonlit ? "#352b45" : "#513039");
@@ -19,10 +52,12 @@ function hareGeometry(animal: GardenGroundAnimal, model: GardenWorldModel): THRE
   const rose = new THREE.Color(moonlit ? "#b57387" : "#e88378");
   const eye = new THREE.Color("#241728");
   const positions: number[] = [], colors: number[] = [], twitch: number[] = [], indices: number[] = [];
+  let earStart = 0;
   const segments = model.quality.pixelRatioLimit === 1 ? 8 : 12;
 
   function surface(sections: Section[], pigment: Pigment, mobileEar = false, sides = segments) {
     const root = sections[0]!;
+    if (mobileEar) earStart = positions.length;
     for (const [i, [x, y, z, rx, rz]] of sections.entries()) {
       const start = positions.length / 3;
       const t = i / (sections.length - 1);
@@ -33,7 +68,7 @@ function hareGeometry(animal: GardenGroundAnimal, model: GardenWorldModel): THRE
         positions.push(px, y, z + side * rz);
         pigment(t, front, side).toArray(colors, colors.length);
         // A small swivel about the ear base. The muzzle and paws stay still.
-        twitch.push(mobileEar ? (root[1] - y) * 0.24 : 0, mobileEar ? (px - root[0]) * 0.24 : 0, 0);
+        if (mobileEar) twitch.push((root[1] - y) * 0.24, (px - root[0]) * 0.24, 0);
         if (!i) continue;
         const a = start + j, b = start + (j + 1) % sides;
         if (i > 1) indices.push(a - sides, a, b - sides);
@@ -111,12 +146,9 @@ function hareGeometry(animal: GardenGroundAnimal, model: GardenWorldModel): THRE
     }, seated ? s === -1 : s === 1);
   }
 
-  const geometry = new THREE.BufferGeometry();
+  const geometry = new HareGeometry(positions, earStart, twitch);
   geometry.setIndex(indices);
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-  geometry.morphTargetsRelative = true;
-  geometry.morphAttributes.position = [new THREE.Float32BufferAttribute(twitch, 3)];
   geometry.computeVertexNormals();
   return geometry;
 }
@@ -140,7 +172,6 @@ export function buildGroundWildlife(model: GardenWorldModel, styles: GardenStyle
     if (styles.hasInkOutline()) {
       const outline = new THREE.Mesh(mesh.geometry, styles.outline("wildlife"));
       outline.scale.setScalar(1.035);
-      outline.morphTargetInfluences = mesh.morphTargetInfluences;
       mesh.add(outline);
     }
     group.add(mesh);
@@ -150,11 +181,11 @@ export function buildGroundWildlife(model: GardenWorldModel, styles: GardenStyle
 
 export function poseGroundWildlife(group: THREE.Group, now?: number): void {
   for (const hare of group.children) {
-    if (!(hare instanceof THREE.Mesh)) continue;
+    if (!(hare instanceof THREE.Mesh) || !(hare.geometry instanceof HareGeometry)) continue;
     const time = (now ?? 0) * 0.001 + hare.rotation.y * 3;
     const breath = now === undefined ? 0 : Math.sin(time * 1.45) * 0.013;
     hare.scale.y = hare.scale.x * (1 + breath);
     // One small ear flick between long periods of rest.
-    hare.morphTargetInfluences![0] = now === undefined ? 0 : Math.max(0, Math.cos(time * 0.52)) ** 70;
+    hare.geometry.poseEar(now === undefined ? 0 : Math.max(0, Math.cos(time * 0.52)) ** 70);
   }
 }

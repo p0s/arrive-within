@@ -31,17 +31,10 @@ describe("Sanctuary hares", () => {
       expect(g.getAttribute("color").count).toBe(p.count);
       expect(g.index!.array.every(i => i < p.count)).toBe(true);
       expect(g.index!.count / 3).toBeLessThan(1500);
-      // Bounding boxes expand by the full relative morph range, even
-      // though the vertices near the ground never move with the ear.
-      const ear = g.morphAttributes.position![0]!;
-      expect(ear.count).toBe(p.count);
-      for (const amount of [0, 1]) {
-        let lowest = Infinity;
-        for (let i = 0; i < p.count; i++) {
-          lowest = Math.min(lowest, p.getY(i) + amount * ear.getY(i));
-        }
-        expect(lowest).toBeCloseTo(0);
-      }
+      expect(g.morphAttributes.position).toBeUndefined();
+      expect(g.boundingSphere).not.toBeNull();
+      g.computeBoundingBox();
+      expect(g.boundingBox!.min.y).toBeCloseTo(0);
     }
   });
 
@@ -68,12 +61,26 @@ describe("Sanctuary hares", () => {
       const scale = h.scale.clone();
       const anchor = h.position.clone();
       const atFlick = (2 * Math.PI / 0.52 - h.rotation.y * 3) * 1000;
+      const position = h.geometry.getAttribute("position") as THREE.BufferAttribute;
+      const rest = position.array.slice();
       poseGroundWildlife(pair, atFlick);
-      expect(h.morphTargetInfluences![0]).toBeCloseTo(1);
+      const range = position.updateRanges[0]!;
+      expect(range.count).toBe(8 * 12 * 3);
+      expect(position.array).not.toEqual(rest);
+      for (let i = 0; i < position.count; i++) {
+        const point = new THREE.Vector3().fromBufferAttribute(position, i);
+        expect(h.geometry.boundingSphere.containsPoint(point)).toBe(true);
+        if (i * 3 < range.start || i * 3 >= range.start + range.count) {
+          expect(point.toArray()).toEqual(Array.from(rest.slice(i * 3, i * 3 + 3)));
+        }
+      }
       expect(h.scale.y).not.toBe(scale.y);
       expect(h.position).toEqual(anchor);
       poseGroundWildlife(pair);
-      expect(h.morphTargetInfluences![0]).toBe(0);
+      expect(position.array).toEqual(rest);
+      const settledVersion = position.version;
+      poseGroundWildlife(pair);
+      expect(position.version).toBe(settledVersion);
       expect(h.scale).toEqual(scale);
       expect(h.position).toEqual(anchor);
     }
