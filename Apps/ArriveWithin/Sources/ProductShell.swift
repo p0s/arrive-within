@@ -46,6 +46,7 @@ struct ProductShell: View {
 
 private struct PhoneShell: View {
   @Bindable var model: AppModel
+  @Environment(\.colorScheme) private var colorScheme
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
@@ -53,6 +54,7 @@ private struct PhoneShell: View {
       ForEach(AppSection.allCases) { section in
         NavigationStack {
           SectionDestination(section: section, model: model)
+            .tint(AppTheme.accent(for: colorScheme))
             .environment(\.dynamicTypeSize, dynamicTypeSize)
         }
         .tabItem {
@@ -63,6 +65,7 @@ private struct PhoneShell: View {
         .tag(section)
       }
     }
+    .tint(model.selectedSection == .garden ? AppTheme.amber : AppTheme.accent(for: colorScheme))
     .accessibilityIdentifier("navigation.tabs")
   }
 }
@@ -93,7 +96,7 @@ private struct TabletShell: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .background(
-              section == model.selectedSection ? AppTheme.forest : Color.clear,
+              section == model.selectedSection ? AppTheme.forest : Color(uiColor: .secondarySystemBackground),
               in: RoundedRectangle(cornerRadius: AppTheme.Radius.standard, style: .continuous)
             )
             .accessibilityIdentifier("navigation.sidebar.\(section.rawValue)")
@@ -104,6 +107,8 @@ private struct TabletShell: View {
         .listRowBackground(Color.clear)
       }
       .listStyle(.sidebar)
+      .scrollContentBackground(.hidden)
+      .background(Color(uiColor: .secondarySystemBackground))
       .navigationTitle("Arrive Within")
       .navigationSplitViewColumnWidth(
         min: dynamicTypeSize.isAccessibilitySize ? 300 : 190,

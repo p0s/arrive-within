@@ -1,6 +1,7 @@
 import ArriveWithinDomain
 import Foundation
 import Testing
+import WebKit
 
 @testable import ArriveWithin
 
@@ -229,5 +230,69 @@ struct RendererDiagnosticsTests {
     #expect(recorder.latestInventory?.direction == "twilight-refuge")
     #expect(recorder.latestInventory?.rebuildCount == 21)
     #expect(recorder.latestInventory?.context == "available")
+  }
+}
+
+@MainActor
+@Suite("Renderer readiness waits for the app's applied state")
+struct RendererReadinessTests {
+  private final class Recorder {
+    var ready = 0
+  }
+
+  private func makeCoordinator(_ recorder: Recorder) -> GardenWebView.Coordinator {
+    GardenWebView.Coordinator(
+      onReady: { recorder.ready += 1 },
+      onFailure: { _ in },
+      onObservation: { _ in }
+    )
+  }
+
+  @Test("Ready is published once, only after the renderer reports applying the app's state")
+  func readyAfterAppliedState() {
+    let recorder = Recorder()
+    let coordinator = makeCoordinator(recorder)
+    coordinator.handle(.observation(.diagnostic(.snapshotApplied)))
+    #expect(recorder.ready == 0)
+    coordinator.handle(.ready)
+    #expect(recorder.ready == 0)
+    coordinator.handle(.observation(.diagnostic(.snapshotApplied)))
+    #expect(recorder.ready == 1)
+    coordinator.handle(.observation(.diagnostic(.snapshotApplied)))
+    #expect(recorder.ready == 1)
+    coordinator.stop()
+  }
+
+  @Test("Navigation, process exit, stop, errors and lost contexts end the wait without publishing")
+  func endedLoadsPublishNothing() {
+    let endings: [(String, (GardenWebView.Coordinator) -> Void)] = [
+      ("navigation", { $0.webView(WKWebView(), didStartProvisionalNavigation: nil) }),
+      ("process exit", { $0.webViewWebContentProcessDidTerminate(WKWebView()) }),
+      ("stop", { $0.stop() }),
+      ("renderer error", { $0.handle(.observation(.error(.snapshotDisplayFailed))) }),
+      ("context lost", { $0.handle(.observation(.diagnostic(.contextLost))) }),
+    ]
+    for (name, end) in endings {
+      let recorder = Recorder()
+      let coordinator = makeCoordinator(recorder)
+      coordinator.handle(.ready)
+      end(coordinator)
+      coordinator.handle(.observation(.diagnostic(.snapshotApplied)))
+      #expect(recorder.ready == 0, "\(name) must end the load's wait")
+      coordinator.stop()
+    }
+  }
+
+  @Test("A new renderer ready after an ended load waits for the next applied-state report")
+  func newLoadWaitsAgain() {
+    let recorder = Recorder()
+    let coordinator = makeCoordinator(recorder)
+    coordinator.handle(.ready)
+    coordinator.webView(WKWebView(), didStartProvisionalNavigation: nil)
+    coordinator.handle(.ready)
+    #expect(recorder.ready == 0)
+    coordinator.handle(.observation(.diagnostic(.snapshotApplied)))
+    #expect(recorder.ready == 1)
+    coordinator.stop()
   }
 }

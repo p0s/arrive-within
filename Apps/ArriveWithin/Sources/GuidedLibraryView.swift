@@ -1,17 +1,9 @@
 import ArriveWithinContent
 import SwiftUI
 
-struct GuidedLibraryInlineView: View {
+struct GuidedLibraryInlineView<Header: View>: View {
   @Bindable var model: AppModel
-
-  var body: some View {
-    GuidedLibraryContent(model: model)
-      .accessibilityIdentifier("guided.library")
-  }
-}
-
-private struct GuidedLibraryContent: View {
-  @Bindable var model: AppModel
+  @ViewBuilder let header: () -> Header
   @State private var searchText = ""
   @State private var selectedCategory: GuidedCategory?
   @State private var durationFilter: DurationFilter = .all
@@ -59,26 +51,25 @@ private struct GuidedLibraryContent: View {
   var body: some View {
     let visiblePractices = filteredPractices
     let recentPracticeIDs = Set(recentPracticeRanks.keys)
-    VStack(alignment: .leading, spacing: AppTheme.Spacing.standard) {
-      VStack(alignment: .leading, spacing: AppTheme.Spacing.standard) {
-        TextField("guided.search.prompt", text: $searchText)
+    List {
+      VStack(alignment: .leading, spacing: AppTheme.Spacing.generous) {
+        header()
+      }
+      .listRowBackground(Color.clear)
+      .listRowSeparator(.hidden)
+
+      Section {
+        TextField(
+          "guided.search.prompt",
+          text: $searchText,
+          prompt: Text("guided.search.prompt").foregroundColor(.primary.opacity(0.72))
+        )
           .textFieldStyle(.roundedBorder)
           .accessibilityIdentifier("guided.search")
-
-        ViewThatFits(in: .horizontal) {
-          HStack(spacing: AppTheme.Spacing.standard) {
-            categoryPicker
-            durationPicker
-          }
-          VStack(alignment: .leading, spacing: AppTheme.Spacing.compact) {
-            categoryPicker
-            durationPicker
-          }
-        }
-
+        categoryPicker
+        durationPicker
         Toggle("guided.filter.favorites", isOn: $favoritesOnly)
       }
-      .quietCard()
 
       Text(
         String(
@@ -88,74 +79,68 @@ private struct GuidedLibraryContent: View {
         )
       )
       .font(.subheadline.weight(.semibold))
-      .accessibleSecondaryText()
+      .foregroundStyle(.primary)
       .accessibilityIdentifier("guided.results.count")
 
       if visiblePractices.isEmpty {
-        ContentUnavailableView(
-          "guided.empty.title",
-          systemImage: "leaf",
-          description: Text("guided.empty.body")
-        )
+        ContentUnavailableView {
+          Label("guided.empty.title", systemImage: "leaf")
+        } description: {
+          Text("guided.empty.body")
+            .foregroundStyle(.primary)
+        }
         .frame(maxWidth: .infinity)
         .quietCard()
       } else {
-        LazyVStack(spacing: 0) {
-          ForEach(visiblePractices) { practice in
-            NavigationLink {
-              GuidedPracticeDetailView(
-                model: model,
-                practice: practice,
-                initialLanguage: language
-              )
-            } label: {
-              HStack(spacing: AppTheme.Spacing.standard) {
-                GuidedPracticeRow(
-                  practice: practice,
-                  language: language,
-                  favorite: model.favoriteGuidedPracticeIDs.contains(practice.id),
-                  recent: recentPracticeIDs.contains(practice.id)
-                )
-                Image(systemName: "chevron.forward")
-                  .font(.caption.weight(.semibold))
-                  .foregroundStyle(.tertiary)
-                  .accessibilityHidden(true)
-              }
-            }
-            .buttonStyle(.plain)
-            .contentShape(Rectangle())
-            .padding(.vertical, AppTheme.Spacing.compact)
-            .accessibilityIdentifier("guided.row.\(practice.id)")
-
-            if practice.id != visiblePractices.last?.id {
-              Divider()
-            }
+        ForEach(visiblePractices) { practice in
+          NavigationLink {
+            GuidedPracticeDetailView(
+              model: model,
+              practice: practice,
+              initialLanguage: language
+            )
+          } label: {
+            GuidedPracticeRow(
+              practice: practice,
+              language: language,
+              favorite: model.favoriteGuidedPracticeIDs.contains(practice.id),
+              recent: recentPracticeIDs.contains(practice.id)
+            )
           }
+          .accessibilityIdentifier("guided.row.\(practice.id)")
         }
-        .quietCard()
       }
     }
+    .listStyle(.insetGrouped)
+    .scrollContentBackground(.hidden)
+    .accessibilityIdentifier("guided.library")
   }
 
   private var categoryPicker: some View {
-    Picker("guided.filter.category", selection: $selectedCategory) {
+    Picker(selection: $selectedCategory) {
       Text("guided.filter.all.categories").tag(GuidedCategory?.none)
       ForEach(GuidedCategory.allCases, id: \.rawValue) { category in
         Text(categoryTitle(category)).tag(GuidedCategory?.some(category))
       }
+    } label: {
+      Text("guided.filter.category")
+        .font(.body)
+        .fixedSize(horizontal: false, vertical: true)
     }
     .pickerStyle(.menu)
-    .frame(maxWidth: .infinity, alignment: .leading)
   }
 
   private var durationPicker: some View {
-    Picker("guided.filter.duration", selection: $durationFilter) {
+    Picker(selection: $durationFilter) {
       ForEach(DurationFilter.allCases) { filter in
         Text(filter.title).tag(filter)
       }
+    } label: {
+      Text("guided.filter.duration")
+        .font(.body)
+        .fixedSize(horizontal: false, vertical: true)
     }
     .pickerStyle(.menu)
-    .frame(maxWidth: .infinity, alignment: .leading)
   }
 
   private func categoryTitle(_ category: GuidedCategory) -> LocalizedStringKey {
@@ -179,6 +164,7 @@ private struct GuidedPracticeRow: View {
   let favorite: Bool
   let recent: Bool
   @Environment(\.locale) private var locale
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
     let text = practice.localized[language]
@@ -188,9 +174,10 @@ private struct GuidedPracticeRow: View {
           .font(.headline)
         Text(text.purpose)
           .font(.subheadline)
-          .foregroundStyle(.secondary)
-          .lineLimit(2)
-        HStack(spacing: 10) {
+        let metadataLayout = dynamicTypeSize.isAccessibilitySize
+          ? AnyLayout(VStackLayout(alignment: .leading, spacing: 3))
+          : AnyLayout(HStackLayout(spacing: 10))
+        metadataLayout {
           Label(
             String(
               format: AppLocalization.string("practice.minutes.format", locale: locale),
@@ -202,19 +189,22 @@ private struct GuidedPracticeRow: View {
           Text(categoryTitle(practice.category))
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
       }
-      Spacer(minLength: 4)
-      VStack(spacing: AppTheme.Spacing.compact) {
-        if favorite {
-          Image(systemName: "heart.fill")
-            .foregroundStyle(AppTheme.amber)
-            .accessibilityLabel("guided.favorite.on")
-        }
-        if recent {
-          Image(systemName: "clock.arrow.circlepath")
-            .foregroundStyle(.secondary)
-            .accessibilityLabel("guided.recent")
+      .foregroundStyle(.primary)
+      .lineLimit(nil)
+      .fixedSize(horizontal: false, vertical: true)
+      .frame(maxWidth: .infinity, alignment: .leading)
+      if favorite || recent {
+        VStack(spacing: AppTheme.Spacing.compact) {
+          if favorite {
+            Image(systemName: "heart.fill")
+              .foregroundStyle(AppTheme.amber)
+              .accessibilityLabel("guided.favorite.on")
+          }
+          if recent {
+            Image(systemName: "clock.arrow.circlepath")
+              .accessibilityLabel("guided.recent")
+          }
         }
       }
     }

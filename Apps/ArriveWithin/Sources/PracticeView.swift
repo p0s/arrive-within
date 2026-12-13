@@ -38,7 +38,7 @@ struct PracticeView: View {
         )
       }
     }
-    .navigationTitle("practice.title")
+    .navigationTitle(model.activeSession == nil && model.completionPresentation == nil ? LocalizedStringKey("") : "practice.title")
     .navigationBarTitleDisplayMode(.inline)
     .onAppear {
       let preferences = model.timerPreferences
@@ -91,43 +91,97 @@ private struct PracticeChooserView: View {
   }
 
   var body: some View {
-    ScrollView {
-      VStack(alignment: .leading, spacing: AppTheme.Spacing.generous) {
-        VStack(alignment: .leading, spacing: 6) {
-          Text("practice.title")
-            .font(.system(.largeTitle, design: .rounded, weight: .bold))
-            .fixedSize(horizontal: false, vertical: true)
-          Text("practice.subtitle")
-            .font(.title3)
-            .accessibleSecondaryText()
-            .fixedSize(horizontal: false, vertical: true)
+    Group {
+      if selectedMode == .guided && !model.guidedPractices.isEmpty {
+        GuidedLibraryInlineView(model: model) {
+          chooserHeader
+          audioNotice
         }
+        .frame(maxWidth: AppTheme.maximumReadableWidth)
+        .frame(maxWidth: .infinity)
+      } else {
+        settingsScrollView
+      }
+    }
+    .background { GardenBackdrop() }
+    .safeAreaInset(edge: .bottom, spacing: 0) {
+      if selectedMode != .guided {
+        VStack(spacing: AppTheme.Spacing.compact) {
+          if let notice = model.practiceNotice {
+            Label(practiceNoticeTitle(notice), systemImage: "exclamationmark.triangle")
+              .font(.footnote)
+              .foregroundStyle(.secondary)
+              .frame(maxWidth: .infinity, alignment: .leading)
+              .accessibilityIdentifier("practice.start.notice")
+          }
+          Button {
+            Task { await startSelectedPractice() }
+          } label: {
+            Label("practice.start", systemImage: "play.fill")
+              .frame(maxWidth: .infinity)
+          }
+          .prominentActionButton()
+          .controlSize(.large)
+          .accessibilityIdentifier("practice.start")
+        }
+        .padding(.horizontal, AppTheme.Spacing.generous)
+        .padding(.top, AppTheme.Spacing.standard)
+        .padding(.bottom, AppTheme.Spacing.compact)
+        .frame(maxWidth: AppTheme.maximumReadableWidth)
+        .frame(maxWidth: .infinity)
+        .background(.regularMaterial)
+      }
+    }
+    .onAppear {
+      if !guidedNarrationIsAvailable { selectedMode = .timer }
+    }
+  }
 
-        if dynamicTypeSize.isAccessibilitySize {
-          modePicker
-            .pickerStyle(.menu)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        } else {
-          modePicker
-            .pickerStyle(.segmented)
-        }
+  @ViewBuilder
+  private var chooserHeader: some View {
+    Text("practice.title")
+      .font(.system(.largeTitle, design: .serif, weight: .medium))
+      .fixedSize(horizontal: false, vertical: true)
+
+    if selectedMode == .guided && !dynamicTypeSize.isAccessibilitySize {
+      ValleyIllustration(compact: true)
+        .frame(height: 118)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.standard, style: .continuous))
+        .accessibilityHidden(true)
+    }
+
+    if dynamicTypeSize.isAccessibilitySize {
+      modePicker
+        .pickerStyle(.menu)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    } else {
+      modePicker
+        .pickerStyle(.segmented)
+    }
+  }
+
+  @ViewBuilder
+  private var audioNotice: some View {
+    if let audioNotice = model.audioNotice {
+      AudioNoticeView(notice: audioNotice)
+    }
+  }
+
+  private var settingsScrollView: some View {
+    ScrollView {
+      VStack(alignment: .leading, spacing: AppTheme.Spacing.standard) {
+        chooserHeader
 
         if selectedMode != .guided {
           ModePortrait(mode: selectedMode)
         }
 
-        if let audioNotice = model.audioNotice {
-          AudioNoticeView(notice: audioNotice)
-        }
+        audioNotice
 
         if selectedMode == .guided {
-          if model.guidedPractices.isEmpty {
-            Label("guided.catalog.unavailable", systemImage: "exclamationmark.triangle")
-              .accessibleSecondaryText()
-              .quietCard()
-          } else {
-            GuidedLibraryInlineView(model: model)
-          }
+          Label("guided.catalog.unavailable", systemImage: "exclamationmark.triangle")
+            .accessibleSecondaryText()
+            .quietCard()
         } else if selectedMode == .timer {
           VStack(alignment: .leading, spacing: AppTheme.Spacing.generous) {
             Text("practice.duration")
@@ -221,43 +275,10 @@ private struct PracticeChooserView: View {
           }
           .quietCard()
         }
-
       }
       .padding(AppTheme.Spacing.generous)
       .frame(maxWidth: AppTheme.maximumReadableWidth)
       .frame(maxWidth: .infinity)
-    }
-    .background(Color("LaunchBackground").ignoresSafeArea())
-    .safeAreaInset(edge: .bottom, spacing: 0) {
-      if selectedMode != .guided {
-        VStack(spacing: AppTheme.Spacing.compact) {
-          if let notice = model.practiceNotice {
-            Label(practiceNoticeTitle(notice), systemImage: "exclamationmark.triangle")
-              .font(.footnote)
-              .foregroundStyle(.secondary)
-              .frame(maxWidth: .infinity, alignment: .leading)
-              .accessibilityIdentifier("practice.start.notice")
-          }
-          Button {
-            Task { await startSelectedPractice() }
-          } label: {
-            Label("practice.start", systemImage: "play.fill")
-              .frame(maxWidth: .infinity)
-          }
-          .prominentActionButton()
-          .controlSize(.large)
-          .accessibilityIdentifier("practice.start")
-        }
-        .padding(.horizontal, AppTheme.Spacing.generous)
-        .padding(.top, AppTheme.Spacing.standard)
-        .padding(.bottom, AppTheme.Spacing.compact)
-        .frame(maxWidth: AppTheme.maximumReadableWidth)
-        .frame(maxWidth: .infinity)
-        .background(.regularMaterial)
-      }
-    }
-    .onAppear {
-      if !guidedNarrationIsAvailable { selectedMode = .timer }
     }
   }
 
@@ -469,140 +490,149 @@ private struct ActivePracticeView: View {
       } else {
         GeometryReader { proxy in
           ScrollView {
-            VStack(spacing: AppTheme.Spacing.spacious) {
-              Spacer(minLength: AppTheme.Spacing.generous)
-          Label(modeTitle(session.mode), systemImage: modeIcon(session.mode))
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .accessibilityIdentifier("session.mode")
-          ZStack {
-            Circle()
-              .stroke(AppTheme.forest.opacity(0.12), lineWidth: 13)
-            Circle()
-              .trim(from: 0, to: progress)
-              .stroke(
-                qualifies ? AppTheme.amber : AppTheme.moss,
-                style: StrokeStyle(lineWidth: 13, lineCap: .round)
-              )
-              .rotationEffect(.degrees(-90))
-            VStack(spacing: 6) {
-              Text(timerLabel)
-                .font(.caption)
+            VStack(spacing: AppTheme.Spacing.generous) {
+              Spacer(minLength: AppTheme.Spacing.compact)
+              Label(modeTitle(session.mode), systemImage: modeIcon(session.mode))
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
-                .textCase(.uppercase)
-              Text(Self.timeString(displayedMilliseconds))
-                .font(.system(size: 48, weight: .medium, design: .rounded).monospacedDigit())
-                .contentTransition(.numericText(countsDown: session.targetDurationMilliseconds != nil))
-                .accessibilityIdentifier("session.timer")
-                .accessibilityLabel(Text(timerLabel))
-                .accessibilityValue(
-                  Self.accessibilityTimeString(displayedMilliseconds, locale: locale)
-                )
-            }
-          }
-          .frame(width: 236, height: 236)
-
-          Group {
-            if qualifies {
-              Label("session.qualifies", systemImage: "leaf.fill")
-                .foregroundStyle(.tint)
-                .accessibilityIdentifier("session.qualifies")
-            } else {
-              let remaining = PracticeEvent.qualificationMilliseconds - model.elapsedMilliseconds
-              Text(
-                String(
-                  format: AppLocalization.string("session.qualifies.in.format", locale: locale),
-                  locale: locale,
-                  Self.timeString(remaining)
-                )
-              )
-              .foregroundStyle(.secondary)
-            }
-          }
-          .font(.subheadline.weight(.semibold))
-
-          if session.mode == .guided, let captionTimeline {
-            VStack(spacing: AppTheme.Spacing.compact) {
-              if let cue = captionTimeline.cue(at: model.elapsedMilliseconds) {
-                Text(cue.text)
-                  .font(.title3)
-                  .multilineTextAlignment(.center)
-                  .fixedSize(horizontal: false, vertical: true)
-                  .accessibilityIdentifier("session.caption")
+                .accessibilityIdentifier("session.mode")
+              ZStack {
+                Circle()
+                  .fill(Color(uiColor: .secondarySystemBackground))
+                  .overlay(alignment: .bottom) {
+                    ValleyIllustration()
+                      .frame(height: 80)
+                      .mask(LinearGradient(colors: [.clear, .black, .black], startPoint: .top, endPoint: .bottom))
+                  }
+                  .clipShape(Circle())
+                  .padding(7)
+                Circle()
+                  .stroke(.secondary.opacity(0.25), lineWidth: 5)
+                Circle()
+                  .trim(from: 0, to: progress)
+                  .stroke(
+                    qualifies ? AppTheme.amber : AppTheme.moss,
+                    style: StrokeStyle(lineWidth: 5, lineCap: .round)
+                  )
+                  .rotationEffect(.degrees(-90))
+                VStack(spacing: 6) {
+                  Text(timerLabel)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .textCase(.uppercase)
+                  Text(Self.timeString(displayedMilliseconds))
+                    .font(.system(size: 48, weight: .medium, design: .rounded).monospacedDigit())
+                    .contentTransition(.numericText(countsDown: session.targetDurationMilliseconds != nil))
+                    .accessibilityIdentifier("session.timer")
+                    .accessibilityLabel(Text(timerLabel))
+                    .accessibilityValue(
+                      Self.accessibilityTimeString(displayedMilliseconds, locale: locale)
+                    )
+                }
               }
-              Button {
-                presentedTranscript = captionTimeline
-              } label: {
-                Label("session.transcript", systemImage: "captions.bubble")
+              .frame(width: 248, height: 248)
+
+              Group {
+                if qualifies {
+                  Label("session.qualifies", systemImage: "leaf.fill")
+                    .foregroundStyle(.tint)
+                    .accessibilityIdentifier("session.qualifies")
+                } else {
+                  let remaining = PracticeEvent.qualificationMilliseconds - model.elapsedMilliseconds
+                  Text(
+                    String(
+                      format: AppLocalization.string("session.qualifies.in.format", locale: locale),
+                      locale: locale,
+                      Self.timeString(remaining)
+                    )
+                  )
+                  .foregroundStyle(.secondary)
+                }
+              }
+              .font(.subheadline.weight(.semibold))
+
+              HStack(spacing: AppTheme.Spacing.standard) {
+                if session.phase == .paused {
+                  Button {
+                    Task { await model.resumePractice() }
+                  } label: {
+                    Label("session.resume", systemImage: "play.fill")
+                      .frame(maxWidth: .infinity)
+                  }
+                  .accessibilityIdentifier("session.resume")
+                } else {
+                  Button {
+                    Task { await model.pausePractice() }
+                  } label: {
+                    Label("session.pause", systemImage: "pause.fill")
+                      .frame(maxWidth: .infinity)
+                  }
+                  .accessibilityIdentifier("session.pause")
+                }
+
+                Button {
+                  if qualifies {
+                    Task { await model.finishPractice() }
+                  } else {
+                    showsEndEarlyConfirmation = true
+                  }
+                } label: {
+                  Text(qualifies ? "session.finish" : "session.end.early")
+                    .frame(maxWidth: .infinity)
+                }
+                .accessibilityIdentifier("session.finish")
               }
               .buttonStyle(.bordered)
-              .accessibilityIdentifier("session.transcript")
-            }
-            .frame(maxWidth: 520)
-          }
-
-          if session.mode == .guided || session.configuration.audio.ambienceID != nil {
-            VStack(alignment: .leading, spacing: AppTheme.Spacing.standard) {
-              if session.mode == .guided {
-                audioSlider(
-                  title: "session.voice.volume",
-                  systemImage: "waveform",
-                  value: $narrationVolume,
-                  identifier: "session.voice.volume"
-                ) { model.setNarrationVolume($0) }
-              }
-              if session.configuration.audio.ambienceID != nil {
-                audioSlider(
-                  title: "session.ambience.volume",
-                  systemImage: "wind",
-                  value: $ambienceVolume,
-                  identifier: "session.ambience.volume"
-                ) { model.setAmbienceVolume($0) }
-              }
-            }
-            .frame(maxWidth: 460)
-            .quietCard()
-          }
-
-          if let notice = model.audioNotice {
-            AudioNoticeView(notice: notice)
+              .controlSize(.large)
               .frame(maxWidth: 460)
-          }
 
-          HStack(spacing: AppTheme.Spacing.standard) {
-            if session.phase == .paused {
-              Button {
-                Task { await model.resumePractice() }
-              } label: {
-                Label("session.resume", systemImage: "play.fill")
-                  .frame(maxWidth: .infinity)
+              if session.mode == .guided, let captionTimeline {
+                VStack(spacing: AppTheme.Spacing.compact) {
+                  if let cue = captionTimeline.cue(at: model.elapsedMilliseconds) {
+                    Text(cue.text)
+                      .font(.title3)
+                      .multilineTextAlignment(.center)
+                      .fixedSize(horizontal: false, vertical: true)
+                      .accessibilityIdentifier("session.caption")
+                  }
+                  Button {
+                    presentedTranscript = captionTimeline
+                  } label: {
+                    Label("session.transcript", systemImage: "captions.bubble")
+                  }
+                  .buttonStyle(.bordered)
+                  .accessibilityIdentifier("session.transcript")
+                }
+                .frame(maxWidth: 520)
               }
-              .accessibilityIdentifier("session.resume")
-            } else {
-              Button {
-                Task { await model.pausePractice() }
-              } label: {
-                Label("session.pause", systemImage: "pause.fill")
-                  .frame(maxWidth: .infinity)
-              }
-              .accessibilityIdentifier("session.pause")
-            }
 
-            Button {
-              if qualifies {
-                Task { await model.finishPractice() }
-              } else {
-                showsEndEarlyConfirmation = true
+              if session.mode == .guided || session.configuration.audio.ambienceID != nil {
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.standard) {
+                  if session.mode == .guided {
+                    audioSlider(
+                      title: "session.voice.volume",
+                      systemImage: "waveform",
+                      value: $narrationVolume,
+                      identifier: "session.voice.volume"
+                    ) { model.setNarrationVolume($0) }
+                  }
+                  if session.configuration.audio.ambienceID != nil {
+                    audioSlider(
+                      title: "session.ambience.volume",
+                      systemImage: "wind",
+                      value: $ambienceVolume,
+                      identifier: "session.ambience.volume"
+                    ) { model.setAmbienceVolume($0) }
+                  }
+                }
+                .frame(maxWidth: 460)
+                .quietCard()
               }
-            } label: {
-              Text(qualifies ? "session.finish" : "session.end.early")
-                .frame(maxWidth: .infinity)
-            }
-            .accessibilityIdentifier("session.finish")
-          }
-          .buttonStyle(.bordered)
-          .controlSize(.large)
-          .frame(maxWidth: 460)
+
+              if let notice = model.audioNotice {
+                AudioNoticeView(notice: notice)
+                  .frame(maxWidth: 460)
+              }
               Spacer(minLength: AppTheme.Spacing.generous)
             }
             .padding(AppTheme.Spacing.generous)

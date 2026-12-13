@@ -71,6 +71,10 @@ function exportPass(baseUrl: string, plan: ScreenshotPlan, narrative: string | n
       "--out", narrative ? `exports/alternatives/${narrative}/${locale}/${device.id}` : `exports/${locale}/${device.id}`,
     ];
     if (narrative) args.unshift("--narrative", narrative);
+    if (process.argv.includes("--match-candidate")) {
+      if (narrative) throw new Error("only the selected narrative has a candidate manifest");
+      args.push("--match-candidate");
+    }
     run("scripts/export-playwright.ts", args);
   }
   run("scripts/validate-export-matrix.ts", narrative ? ["--narrative", narrative] : []);
@@ -114,8 +118,23 @@ async function main(): Promise<void> {
   assertPlan(plan);
   const captures = await loadSourceCaptures();
 
-  exportPass(baseUrl.href, plan, narrative);
+  // Reuse a completed first export only by exact inventory. Always rerender
+  // every set for the comparison, including sets from an interrupted pass.
+  const baselineIndex = process.argv.indexOf("--compare-to");
+  const baseline = process.argv[baselineIndex + 1];
+  if (baselineIndex >= 0) {
+    if (narrative || !process.argv.includes("--match-candidate") || !/^[0-9a-f]{64}$/.test(baseline ?? "")) {
+      throw new Error("--compare-to requires a complete selected candidate and its 64-character tree hash");
+    }
+    if ((await snapshot(plan)).sha256 !== baseline) throw new Error("first export inventory mismatch");
+    const matrix = JSON.parse(await readFile(path.join(ROOT, "exports", "_matrix-manifest.json"), "utf8"));
+    if (matrix.sourceRevision !== captures.source_revision) throw new Error("first export source mismatch");
+    run("scripts/validate-export-matrix.ts");
+  } else {
+    exportPass(baseUrl.href, plan, narrative);
+  }
   const first = await snapshot(plan, narrative);
+  if (baselineIndex >= 0 && first.sha256 !== baseline) throw new Error("first export changed during validation");
   exportPass(baseUrl.href, plan, narrative);
   const second = await snapshot(plan, narrative);
   if (!snapshotsMatch(first, second)) {
@@ -131,6 +150,7 @@ async function main(): Promise<void> {
     product: "Arrive Within",
     source_revision: captures.source_revision,
     passes: 2,
+    ...(baselineIndex >= 0 ? { verified_first_export_sha256: first.sha256 } : {}),
     sets_per_pass: plan.locales.length * plan.devices.length,
     images_per_pass: plan.expected_final_images,
     external_network_policy: "Each exporter blocks non-local requests and fails if any are attempted.",

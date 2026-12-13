@@ -14,35 +14,46 @@
       "colorType": 2,
       "opaqueRgb": true,
       "errors": [],
+      "renderContent": {
+        "status": "pass",
+        "channelStandardDeviations": [
+          63.600455,
+          60.477593,
+          61.96472
+        ],
+        "entropy": 3.412939,
+        "sharpness": 2.610146,
+        "errors": []
+      },
       "geometry": {
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
@@ -54,36 +65,47 @@
       "colorType": 2,
       "opaqueRgb": true,
       "errors": [],
+      "renderContent": {
+        "status": "pass",
+        "channelStandardDeviations": [
+          89.57999,
+          78.348098,
+          74.595821
+        ],
+        "entropy": 6.972478,
+        "sharpness": 1.873053,
+        "errors": []
+      },
       "geometry": {
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 0,
-          "y": 553.515625,
+          "y": 553.5234375,
           "width": 1320,
-          "height": 2144
+          "height": 2144.0234375
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625,
-            553.515625
+            553.5234375,
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2144,
-        "proofHeightRatio": 0.7475592747559274,
-        "proofLowerEdge": 2697.515625,
-        "proofLowerEdgeRatio": 0.9405563546025104
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2144.0234375,
+        "proofHeightRatio": 0.7475674468270572,
+        "proofLowerEdge": 2697.546875,
+        "proofLowerEdgeRatio": 0.94056725069735
       }
     },
     {
@@ -95,35 +117,46 @@
       "colorType": 2,
       "opaqueRgb": true,
       "errors": [],
+      "renderContent": {
+        "status": "pass",
+        "channelStandardDeviations": [
+          91.513909,
+          83.127498,
+          77.321971
+        ],
+        "entropy": 6.405078,
+        "sharpness": 1.779264,
+        "errors": []
+      },
       "geometry": {
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
@@ -135,35 +168,46 @@
       "colorType": 2,
       "opaqueRgb": true,
       "errors": [],
+      "renderContent": {
+        "status": "pass",
+        "channelStandardDeviations": [
+          59.575506,
+          56.549852,
+          57.973932
+        ],
+        "entropy": 3.268822,
+        "sharpness": 2.274782,
+        "errors": []
+      },
       "geometry": {
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
@@ -175,35 +219,46 @@
       "colorType": 2,
       "opaqueRgb": true,
       "errors": [],
+      "renderContent": {
+        "status": "pass",
+        "channelStandardDeviations": [
+          63.186322,
+          59.978628,
+          61.137741
+        ],
+        "entropy": 3.302754,
+        "sharpness": 2.3896,
+        "errors": []
+      },
       "geometry": {
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     },
     {
@@ -215,35 +270,46 @@
       "colorType": 2,
       "opaqueRgb": true,
       "errors": [],
+      "renderContent": {
+        "status": "pass",
+        "channelStandardDeviations": [
+          91.080178,
+          82.924635,
+          77.13931
+        ],
+        "entropy": 6.561885,
+        "sharpness": 1.862271,
+        "errors": []
+      },
       "geometry": {
         "headlineBounds": {
           "x": 118.796875,
           "y": 85.796875,
-          "width": 1082.390625,
+          "width": 1082.3984375,
           "height": 268.625
         },
         "proofBounds": {
           "x": 107.578125,
-          "y": 553.515625,
-          "width": 1104.828125,
-          "height": 2331.578125
+          "y": 553.5234375,
+          "width": 1104.8359375,
+          "height": 2331.6015625
         },
         "primaryMockupAnchor": {
           "expectedTopPercent": 19.3,
-          "actualTop": 553.515625,
-          "actualTopPercent": 19.299707984658298,
+          "actualTop": 553.5234375,
+          "actualTopPercent": 19.29998038702929,
           "frameTops": [
-            553.515625
+            553.5234375
           ],
           "maxFrameTopDelta": 0,
           "tolerancePixels": 1
         },
-        "headlineToProofGap": 199.09375,
-        "headlineToProofGapRatio": 0.06941902022315202,
-        "proofHeight": 2331.578125,
-        "proofHeightRatio": 0.8129630840306834,
-        "proofLowerEdge": 2885.09375,
-        "proofLowerEdgeRatio": 1.0059601638772664
+        "headlineToProofGap": 199.1015625,
+        "headlineToProofGapRatio": 0.06942174424686193,
+        "proofHeight": 2331.6015625,
+        "proofHeightRatio": 0.8129712561018131,
+        "proofLowerEdge": 2885.125,
+        "proofLowerEdgeRatio": 1.005971059972106
       }
     }
   ]

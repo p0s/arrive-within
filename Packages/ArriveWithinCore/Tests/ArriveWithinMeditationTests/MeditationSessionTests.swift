@@ -30,7 +30,13 @@ struct MeditationSessionTests {
     let assessment = try #require(session.recoveryAssessment(at: base.addingTimeInterval(300)))
 
     #expect(assessment.lastConfirmedActiveMilliseconds == 0)
-    #expect(assessment.maximumPlausibleActiveMilliseconds == 300_000)
+    #expect(assessment.maximumPlausibleActiveMilliseconds == 180_000)
+    #expect(throws: MeditationSessionError.invalidRecoveryDuration) {
+      try session.recoverAfterTermination(
+        confirmedActiveMilliseconds: 180_001,
+        at: base.addingTimeInterval(300)
+      )
+    }
 
     try session.recoverAfterTermination(
       confirmedActiveMilliseconds: 120_000,

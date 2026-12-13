@@ -79,6 +79,7 @@ export interface GardenWorldModel {
   foliage: FoliageCluster[];
   groundPlants: GroundPlant[];
   features: GardenFeature[];
+  alternateFeatures: GardenFeature[];
   details: GardenDetail[];
   birds: GardenBird[];
   groundAnimals: GardenGroundAnimal[];
@@ -233,6 +234,7 @@ export function deriveWorldModel(state: GardenState): GardenWorldModel {
     foliage,
     groundPlants,
     features,
+    alternateFeatures: features.filter((_, i) => state.activeCustomization[String(i + 1)]?.endsWith("-b")),
     details,
     birds,
     groundAnimals,
@@ -358,9 +360,9 @@ function deriveDetails(
     { x: 3.62, z: -1.73, scale: 0.86, y: 0.044 },
   ], "#b7d4c8");
   addAuthored("warm-light", [
-    { x: -3.25, z: -1.48, scale: 0.82 },
+    { x: -2.18, z: -0.64, scale: 0.82 },
     { x: 0.86, z: -0.5, scale: 0.7 },
-    { x: 2.7, z: -1.08, scale: 0.9 },
+    { x: 1.14, z: -2.15, scale: 0.9 },
   ], "#f3bd71");
   addRadial("fireflies", quality.particleCount, 1.2, 4.7, "#f3d47a", 0.035, 0.07, 1.1);
   if (features.includes("blossoms")) {
@@ -473,16 +475,16 @@ function deriveWildlife(
   if (features.includes("sanctuary")) {
     const random = makeDeterministicRandom(state.gardenSeed, "space-iii-grass-hares-v1");
     const positions = [
-      { x: 2.06, z: -0.58, rotation: -1.02, pose: "seated" as const },
-      { x: -1.52, z: 1.18, rotation: 1.22, pose: "grazing" as const },
+      { x: 1.6, z: -0.28, rotation: -2.27, pose: "seated" as const },
+      { x: -1.31, z: 1.31, rotation: 0.35, pose: "grazing" as const },
     ];
     for (const position of positions.slice(0, quality.groundAnimalCount)) {
       groundAnimals.push({
         kind: "hare",
         pose: position.pose,
-        x: position.x + random.signed(0.16),
-        z: position.z + random.signed(0.14),
-        scale: random.range(0.43, 0.53),
+        x: position.x + random.signed(0.065),
+        z: position.z + random.signed(0.065),
+        scale: random.range(0.46, 0.50),
         rotation: position.rotation + random.signed(0.1),
         color: random.next() > 0.5 ? "#77736a" : "#666b64",
       });

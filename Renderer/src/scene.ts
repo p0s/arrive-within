@@ -13,6 +13,11 @@ import {
   type GardenWorldModel,
 } from "./world-model";
 import { GardenStyleMaterialFactory } from "./style-material";
+import { buildMeadow, buildPaintedTree } from "./painted-tree";
+import { streamCurve, streamWidth, wetGround } from "./shore";
+import { buildGroundWildlife, poseGroundWildlife } from "./hares";
+import { paintClearing } from "./painted-ground";
+import { paintSprigAtlas } from "./sprig-atlas";
 
 export interface GardenSceneEvents {
   contextLost(): void;
@@ -69,6 +74,7 @@ export function configureAnimatedWildlifeMesh(mesh: THREE.InstancedMesh): THREE.
   return mesh;
 }
 
+const clearingRadius = 6.2;
 const baseCameraPosition = new THREE.Vector3(5.7, 4.4, 8.6);
 
 export function createGardenScene(
@@ -275,13 +281,16 @@ export function createGardenScene(
     }
     if (!state.reduceMotion) {
       const motionNow = Math.floor(now / (1_000 / styleCadence)) * (1_000 / styleCadence);
+      world.breezeTime.value = motionNow / 1000;
       const breeze = Math.sin(motionNow * 0.00042) * model.windStrength;
-      world.canopy.rotation.z = breeze * visualDirection.motion.canopyAmplitude;
+      const canopyWind = model.alternateFeatures.includes("wind") && visualDirection.id === "twilight-refuge"
+        ? 1.55 : 1;
+      world.canopy.rotation.z = breeze * visualDirection.motion.canopyAmplitude * canopyWind;
       world.canopy.rotation.x = breeze * visualDirection.motion.canopyAmplitude * 0.42;
       applyStyleMotion(world, motionNow);
       world.particles.rotation.y = motionNow * 0.000025 * visualDirection.motion.particleSpeed;
       animateBirds(world.birds, model, motionNow);
-      animateGroundWildlife(world.groundWildlife, motionNow);
+      poseGroundWildlife(world.groundWildlife, motionNow);
     }
     renderer.render(scene, camera);
     const frameMilliseconds = Math.min(100, performance.now() - renderStarted);
@@ -505,14 +514,16 @@ interface BuiltWorld {
   groundWildlife: THREE.Group;
   styleMaterials: GardenStyleMaterialFactory;
   styleTargets: THREE.Object3D[];
+  breezeTime: THREE.Uniform<number>;
 }
 
 function settleGardenMotionPose(world: BuiltWorld, model: GardenWorldModel): void {
   world.canopy.rotation.x = 0;
   world.canopy.rotation.z = 0;
   world.particles.rotation.y = 0;
+  world.breezeTime.value = 0;
   settleBirds(world.birds, model);
-  settleGroundWildlife(world.groundWildlife);
+  poseGroundWildlife(world.groundWildlife);
   settleStyleMotion(world);
 }
 
@@ -523,30 +534,45 @@ function disposeWorld(world: BuiltWorld): void {
 
 function buildWorld(model: GardenWorldModel, direction: GardenVisualDirection): BuiltWorld {
   const root = new THREE.Group();
+  const breezeTime = new THREE.Uniform(0);
   root.name = "deterministic-garden-world";
   const styleMaterials = new GardenStyleMaterialFactory(direction, root, qualityHintFor(model));
   const visual = resolveVisualModel(model, direction);
   const twilight = direction.id === "twilight-refuge";
+  const wet = twilight ? wetGround(model) : undefined;
   const groundTexture = twilight
-    ? createProceduralGroundTexture(direction.id)
+    ? paintClearing(model, clearingRadius)
     : styleMaterials.texture("ground");
 
   root.add(buildGroundLayers(direction, visual.groundColor, groundTexture, styleMaterials, twilight));
-
-  root.add(twilight
-    ? buildHeroClearing(visual.groundColor)
-    : buildHeroClearing(visual.groundColor, styleMaterials));
+  if (twilight) {
+    if (model.features.includes("fireflies") && !model.alternateFeatures.includes("fireflies")) {
+      root.add(gardenLanterns(model));
+    }
+    const shadows = new THREE.Mesh(new THREE.CircleGeometry(clearingRadius - 0.25, 48),
+      new THREE.ShadowMaterial({ opacity: 0.38, color: "#11132b", depthWrite: false }));
+    shadows.name = "shadows-on-the-clearing";
+    shadows.rotation.x = -Math.PI / 2;
+    shadows.position.y = 0.004;
+    shadows.receiveShadow = true;
+    root.add(shadows, buildMeadow(model, breezeTime, wet));
+  } else {
+    root.add(buildHeroClearing(visual.groundColor, styleMaterials));
+  }
   if (model.features.includes("stones")) {
     root.add(twilight
       ? buildGardenPath(visual.groundColor)
       : buildGardenPath(visual.groundColor, styleMaterials));
   }
 
-  const canopy = buildCanopy(model, visual.foliageColors, direction, styleMaterials);
+  const painted = twilight
+    ? buildPaintedTree(model, model.foliage.length > 1 ? paintSprigAtlas() : undefined)
+    : undefined;
+  const canopy = painted?.canopy ?? buildCanopy(model, visual.foliageColors, direction, styleMaterials);
   root.add(canopy);
   const foliageAccents = buildFoliageAccents(model, visual.foliageColors, direction);
   if (foliageAccents !== null) root.add(foliageAccents);
-  const branches = buildInstancedBranches(model, direction, styleMaterials);
+  const branches = painted?.wood ?? buildInstancedBranches(model, direction, styleMaterials);
   if (branches !== null) root.add(branches);
 
   const plantGeometry = groundPlantGeometry(direction.foliageForm);
@@ -559,13 +585,14 @@ function buildWorld(model: GardenWorldModel, direction: GardenVisualDirection): 
       side: THREE.DoubleSide,
     })
     : styleMaterials.standard("grass", { side: THREE.DoubleSide });
-  const plants = new THREE.InstancedMesh(plantGeometry, plantMaterial, model.groundPlants.length);
+  const groundPlants = wet ? model.groundPlants.filter(p => !wet(p.x, p.z, 0.09)) : model.groundPlants;
+  const plants = new THREE.InstancedMesh(plantGeometry, plantMaterial, groundPlants.length);
   const transform = new THREE.Object3D();
-  model.groundPlants.forEach((plant, index) => {
+  groundPlants.forEach((plant, index) => {
     transform.position.set(plant.x, direction.foliageForm === "paper-relief" ? 0.16 : 0.025, plant.z);
     transform.scale.set(
       plant.scale * (direction.foliageForm === "twilight-silhouette" ? 0.7 : 0.86),
-      plant.scale,
+      plant.scale * (twilight ? 0.54 : 1),
       plant.scale * (direction.foliageForm === "paper-relief" ? 0.38 : 0.72),
     );
     transform.rotation.y = index * 2.399963;
@@ -602,21 +629,25 @@ function buildWorld(model: GardenWorldModel, direction: GardenVisualDirection): 
     : 1;
   const particles = new THREE.Points(
     particleGeometry,
-    new THREE.PointsMaterial({
-      color: visual.accentColor,
-      opacity: direction.composition.particleOpacity * particleVisibility,
-      size: direction.composition.particleSize,
+    glowMaterial({
+      color: twilight ? "#ffe286" : visual.accentColor,
+      opacity: (twilight ? 1 : direction.composition.particleOpacity) * particleVisibility,
+      size: direction.composition.particleSize * (twilight ? 9 : 7),
+      depthWrite: false,
+      fog: false,
+      toneMapped: false,
       transparent: true,
+      blending: twilight ? THREE.AdditiveBlending : THREE.NormalBlending,
     }),
   );
   root.add(particles);
 
-  for (const detailObject of buildDetailObjects(model, direction, styleMaterials)) {
+  for (const detailObject of buildDetailObjects(model, direction, styleMaterials, breezeTime, wet)) {
     root.add(detailObject);
   }
 
   const birds = buildBirds(model, direction, styleMaterials);
-  const groundWildlife = buildGroundWildlife(model, direction, styleMaterials);
+  const groundWildlife = buildGroundWildlife(model, styleMaterials);
   root.add(birds, groundWildlife);
 
   const styleTargets = [
@@ -628,7 +659,7 @@ function buildWorld(model: GardenWorldModel, direction: GardenVisualDirection): 
     target.userData.styleBaseRotation = [target.rotation.x, target.rotation.y, target.rotation.z];
     target.userData.styleBaseScale = target.scale.toArray();
   }
-  return { root, canopy, particles, birds, groundWildlife, styleMaterials, styleTargets };
+  return { root, canopy, particles, birds, groundWildlife, styleMaterials, styleTargets, breezeTime };
 }
 
 function buildGroundLayers(
@@ -640,20 +671,14 @@ function buildGroundLayers(
 ): THREE.InstancedMesh {
   const count = direction.composition.groundLayers;
   const geometry = singleMaterialGeometry(organicGroundGeometry(
-    6.2,
+    clearingRadius,
     6.65,
     0.5,
     direction.foliageForm === "paper-relief" ? 36 : 48,
     0,
   ));
   const material = twilight
-    ? new THREE.MeshStandardMaterial({
-      color: "#ffffff",
-      map: texture,
-      roughness: 1,
-      metalness: 0,
-      flatShading: direction.foliageForm !== "painted-botanical",
-    })
+    ? new THREE.MeshBasicMaterial({ map: texture, toneMapped: false, fog: false })
     : styleMaterials.standard("ground", { color: "#ffffff" });
   const mesh = new THREE.InstancedMesh(geometry, material, count);
   mesh.name = "garden-ground-layers";
@@ -666,7 +691,7 @@ function buildGroundLayers(
     mesh.setMatrixAt(layer, transform.matrix);
     mesh.setColorAt(
       layer,
-      new THREE.Color(color).offsetHSL(
+      twilight ? new THREE.Color("#ffffff") : new THREE.Color(color).offsetHSL(
         0,
         0,
         layer * (direction.foliageForm === "paper-relief" ? 0.028 : -0.014),
@@ -743,11 +768,17 @@ function buildDetailObjects(
   model: GardenWorldModel,
   direction: GardenVisualDirection,
   styleMaterials: GardenStyleMaterialFactory,
+  breezeTime: THREE.Uniform<number>,
+  wet?: ReturnType<typeof wetGround>,
 ): THREE.Object3D[] {
   const visual = resolveVisualModel(model, direction);
   const details = model.details.filter((detail) => {
+    if (detail.kind === "undergrowth" && wet?.(detail.x, detail.z, 0.08)) return false;
     if (detail.kind === "twilight-stars") return visual.starOpacity > 0.01;
     if (detail.kind === "fireflies") return false;
+    if (detail.kind === "wind" && direction.id === "twilight-refuge") return false;
+    // Twilight blossoms grow on the outside of the moving crown itself.
+    if (detail.kind === "blossoms" && direction.id === "twilight-refuge") return false;
     if (!styleMaterials.hasStyleDetail()) {
       return !["undergrowth", "ripples", "blossoms", "wind", "drifting-life", "clouds"].includes(detail.kind);
     }
@@ -763,7 +794,7 @@ function buildDetailObjects(
 
   for (const detail of details) {
     if (detail.kind !== "roots" && !instancedDetailKinds.has(detail.kind)) {
-      objects.push(buildDetail(detail, direction, model, styleMaterials));
+      objects.push(buildDetail(detail, direction, model, styleMaterials, breezeTime));
     }
   }
   return objects;
@@ -893,6 +924,7 @@ function buildInstancedDetailKind(
       transform.scale.set(detail.scale, detail.scale * 0.36, detail.scale * 0.72);
       break;
     case "ripples":
+      transform.position.y += pondLift;
       transform.rotation.set(-Math.PI / 2, detail.rotation, 0);
       transform.scale.set(detail.scale * 1.38, detail.scale, detail.scale);
       break;
@@ -1189,19 +1221,11 @@ function buildCanopy(
       ? new THREE.IcosahedronGeometry(1, 2)
       : organicCanopyLobeGeometry();
   }
-  const material = direction.id === "twilight-refuge"
-    ? new THREE.MeshStandardMaterial({
-      map: createProceduralSurfaceTexture(direction.id),
-      roughness: 0.9,
-      metalness: 0,
-      flatShading: true,
-      side: THREE.FrontSide,
-    })
-    : styleMaterials.standard("canopy", {
-      side: treatment === "cel-stepped" || direction.foliageForm === "paper-relief"
-        ? THREE.DoubleSide
-        : THREE.FrontSide,
-    });
+  const material = styleMaterials.standard("canopy", {
+    side: treatment === "cel-stepped" || direction.foliageForm === "paper-relief"
+      ? THREE.DoubleSide
+      : THREE.FrontSide,
+  });
   const leaves = new THREE.InstancedMesh(geometry, material, model.foliage.length * leafCount);
   const cutEdges = styleMaterials.hasInkOutline() || direction.foliageForm === "paper-relief"
     ? new THREE.InstancedMesh(
@@ -1362,223 +1386,6 @@ function buildFoliageAccents(
   return accents;
 }
 
-function createProceduralSurfaceTexture(
-  direction: GardenVisualDirection["id"],
-): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 128;
-  canvas.height = 128;
-  const context = canvas.getContext("2d");
-  if (context === null) throw new Error("Garden surface texture context is unavailable.");
-  context.fillStyle = "#ffffff";
-  context.fillRect(0, 0, 128, 128);
-  const treatment = materialTreatmentFor(direction);
-  let randomState = directionSeed(direction, 0xc1743);
-  const random = (): number => {
-    randomState ^= randomState << 13;
-    randomState ^= randomState >>> 17;
-    randomState ^= randomState << 5;
-    return (randomState >>> 0) / 0xffff_ffff;
-  };
-
-  if (treatment === "inked-paper" || direction === "paper-sanctuary") {
-    context.lineWidth = 0.65;
-    for (let index = 0; index < 86; index += 1) {
-      const y = random() * 128;
-      context.strokeStyle = `rgba(108, 92, 65, ${0.018 + random() * 0.045})`;
-      context.beginPath();
-      context.moveTo(0, y);
-      context.bezierCurveTo(34, y + random() * 3, 92, y - random() * 3, 128, y + random() * 2);
-      context.stroke();
-    }
-    context.strokeStyle = "rgba(82, 73, 52, 0.12)";
-    context.lineWidth = 1.1;
-    context.beginPath();
-    context.moveTo(64, 10);
-    context.bezierCurveTo(60, 42, 69, 84, 64, 118);
-    context.stroke();
-    context.strokeStyle = "rgba(45, 48, 43, 0.16)";
-    context.lineWidth = 0.72;
-    for (let index = 0; index < 18; index += 1) {
-      const offset = index * 8 + random() * 3;
-      context.beginPath();
-      context.moveTo(-8, offset);
-      context.lineTo(136, offset - 38);
-      context.stroke();
-    }
-  } else if (treatment === "crochet-yarn") {
-    context.strokeStyle = "rgba(75, 68, 58, 0.18)";
-    context.lineWidth = 1.5;
-    for (let row = 4; row < 132; row += 10) {
-      for (let column = 4; column < 132; column += 10) {
-        context.beginPath();
-        context.arc(column + (row % 20 === 4 ? 0 : 5), row, 3.8, 0.2, Math.PI * 1.82);
-        context.stroke();
-      }
-    }
-  } else if (treatment === "clay") {
-    context.strokeStyle = "rgba(79, 63, 56, 0.1)";
-    context.lineWidth = 0.85;
-    for (let radius = 12; radius < 78; radius += 6) {
-      context.beginPath();
-      context.ellipse(66, 64, radius, radius * 0.72, 0.18, 0.2, Math.PI * 1.84);
-      context.stroke();
-    }
-  } else {
-    const count = direction === "verdant-atelier" ? 120 : 72;
-    for (let index = 0; index < count; index += 1) {
-      const radius = 1 + random() * (direction === "verdant-atelier" ? 5 : 2.4);
-      context.fillStyle = direction === "verdant-atelier"
-        ? `rgba(67, 91, 48, ${0.015 + random() * 0.055})`
-        : `rgba(223, 181, 105, ${0.01 + random() * 0.035})`;
-      context.beginPath();
-      context.ellipse(random() * 128, random() * 128, radius * 1.8, radius, random() * Math.PI, 0, Math.PI * 2);
-      context.fill();
-    }
-    if (direction === "verdant-atelier") {
-      context.strokeStyle = "rgba(236, 244, 206, 0.1)";
-      context.lineWidth = 1;
-      for (let index = 0; index < 16; index += 1) {
-        const x = random() * 128;
-        const y = random() * 128;
-        context.beginPath();
-        context.moveTo(x - 8, y + 4);
-        context.quadraticCurveTo(x, y - 4, x + 11, y - 6);
-        context.stroke();
-      }
-    }
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(1.8, 1.8);
-  texture.repeat.setScalar(direction === "twilight-refuge" ? 1.8 : (gardenDirectionTextureScale(direction)));
-  texture.needsUpdate = true;
-  return texture;
-}
-
-function createProceduralGroundTexture(
-  direction: GardenVisualDirection["id"],
-): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 192;
-  canvas.height = 192;
-  const context = canvas.getContext("2d");
-  if (context === null) throw new Error("Garden ground texture context is unavailable.");
-  context.fillStyle = "#f5f3e8";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  const treatment = materialTreatmentFor(direction);
-  let randomState = directionSeed(direction, 0x9a2f7);
-  const random = (): number => {
-    randomState ^= randomState << 13;
-    randomState ^= randomState >>> 17;
-    randomState ^= randomState << 5;
-    return (randomState >>> 0) / 0xffff_ffff;
-  };
-  const markCount = treatment === "crochet-yarn" ? 96 : direction === "paper-sanctuary" ? 105 : 150;
-  for (let index = 0; index < markCount; index += 1) {
-    const alpha = direction === "twilight-refuge" ? 0.035 : 0.028 + random() * 0.042;
-    context.fillStyle = direction === "twilight-refuge"
-      ? `rgba(42, 57, 71, ${alpha})`
-      : `rgba(88, 86, 57, ${alpha})`;
-    context.beginPath();
-    const radius = 0.7 + random() * (direction === "paper-sanctuary" ? 1.5 : 2.8);
-    context.ellipse(
-      random() * canvas.width,
-      random() * canvas.height,
-      radius * (1.4 + random()),
-      radius,
-      random() * Math.PI,
-      0,
-      Math.PI * 2,
-    );
-    context.fill();
-  }
-  if (direction === "paper-sanctuary") {
-    context.strokeStyle = "rgba(94, 79, 55, 0.055)";
-    context.lineWidth = 0.8;
-    for (let row = 18; row < canvas.height; row += 24) {
-      context.beginPath();
-      context.moveTo(0, row);
-      context.bezierCurveTo(48, row + 2, 132, row - 2, canvas.width, row + 1);
-      context.stroke();
-    }
-  }
-  if (treatment === "inked-paper") {
-    context.strokeStyle = "rgba(57, 57, 50, 0.11)";
-    context.lineWidth = 0.7;
-    for (let row = 0; row < canvas.height + 48; row += 14) {
-      context.beginPath();
-      context.moveTo(0, row);
-      context.lineTo(canvas.width, row - 46);
-      context.stroke();
-    }
-  } else if (treatment === "crochet-yarn") {
-    context.strokeStyle = "rgba(67, 62, 53, 0.14)";
-    context.lineWidth = 1.5;
-    for (let row = 5; row < canvas.height; row += 12) {
-      for (let column = 5; column < canvas.width; column += 12) {
-        context.beginPath();
-        context.arc(column + (row % 24 === 5 ? 0 : 6), row, 4.5, 0, Math.PI * 1.82);
-        context.stroke();
-      }
-    }
-  } else if (treatment === "clay") {
-    context.strokeStyle = "rgba(72, 62, 55, 0.07)";
-    context.lineWidth = 1;
-    for (let radius = 16; radius < 136; radius += 10) {
-      context.beginPath();
-      context.arc(96, 96, radius, 0.18, Math.PI * 1.84);
-      context.stroke();
-    }
-  } else if (treatment === "miniature-stop-motion") {
-    context.fillStyle = "rgba(76, 65, 54, 0.1)";
-    for (let index = 0; index < 58; index += 1) {
-      context.fillRect(random() * canvas.width, random() * canvas.height, 1.2, 1.2);
-    }
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.setScalar(direction === "twilight-refuge" ? 3.6 : gardenDirectionTextureScale(direction));
-  texture.needsUpdate = true;
-  return texture;
-}
-
-function directionSeed(direction: GardenVisualDirection["id"], fallback: number): number {
-  const seeds: Partial<Record<GardenVisualDirection["id"], number>> = {
-    "verdant-atelier": 0x4a31b,
-    "paper-sanctuary": 0x8f21d,
-    "hand-drawn": 0x51c3d,
-    "stop-motion": 0x72f19,
-    crochet: 0xa41e7,
-    claymation: 0xd29b3,
-  };
-  return seeds[direction] ?? fallback;
-}
-
-function materialTreatmentFor(direction: GardenVisualDirection["id"]): NonNullable<GardenVisualDirection["material"]>["treatment"] {
-  switch (direction) {
-  case "hand-drawn": return "inked-paper";
-  case "stop-motion": return "miniature-stop-motion";
-  case "crochet": return "crochet-yarn";
-  case "claymation": return "clay";
-  default: return "natural";
-  }
-}
-
-function gardenDirectionTextureScale(direction: GardenVisualDirection["id"]): number {
-  switch (direction) {
-  case "hand-drawn": return 2.4;
-  case "stop-motion": return 1.7;
-  case "crochet": return 3.2;
-  case "claymation": return 1.5;
-  default: return 1.8;
-  }
-}
-
 function organicGroundGeometry(
   topRadius: number,
   bottomRadius: number,
@@ -1606,7 +1413,7 @@ function organicGroundGeometry(
 
 function buildHeroClearing(
   groundColor: string,
-  styleMaterials?: GardenStyleMaterialFactory,
+  styleMaterials: GardenStyleMaterialFactory,
 ): THREE.Mesh {
   const shape = new THREE.Shape();
   const segments = 40;
@@ -1621,15 +1428,8 @@ function buildHeroClearing(
   shape.closePath();
   const clearing = new THREE.Mesh(
     new THREE.ShapeGeometry(shape, 8),
-    styleMaterials?.standard("ground", {
+    styleMaterials.standard("ground", {
       color: new THREE.Color(groundColor).lerp(new THREE.Color("#9da58c"), 0.13),
-      transparent: true,
-      opacity: 0.7,
-      side: THREE.DoubleSide,
-    }) ?? new THREE.MeshStandardMaterial({
-      color: new THREE.Color(groundColor).lerp(new THREE.Color("#9da58c"), 0.13),
-      roughness: 1,
-      metalness: 0,
       transparent: true,
       opacity: 0.7,
       side: THREE.DoubleSide,
@@ -1748,6 +1548,7 @@ function buildDetail(
   direction: GardenVisualDirection,
   model: GardenWorldModel,
   styleMaterials: GardenStyleMaterialFactory,
+  breezeTime: THREE.Uniform<number>,
 ): THREE.Object3D {
   const position = new THREE.Vector3(detail.x, detail.y, detail.z);
   const color = resolveDetailColor(detail.color, detail.kind, direction);
@@ -1777,43 +1578,27 @@ function buildDetail(
     return plant;
   }
   case "stream": {
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-5.9, 0.04, 2.92),
-      new THREE.Vector3(-4.48, 0.042, 2.56),
-      new THREE.Vector3(-3.12, 0.043, 2.86),
-      new THREE.Vector3(-1.62, 0.046, 2.34),
-      new THREE.Vector3(-0.34, 0.048, 2.53),
-      new THREE.Vector3(0.86, 0.049, 1.7),
-      new THREE.Vector3(1.82, 0.048, 1.08),
-      new THREE.Vector3(2.58, 0.046, 0.28),
-      new THREE.Vector3(3.16, 0.044, -0.68),
-      new THREE.Vector3(3.58, 0.043, -1.52),
-    ]);
-    const widthProfile = (progress: number): number =>
-      0.61 + Math.sin(progress * Math.PI) * 0.34 + Math.sin(progress * 8.2 + 0.8) * 0.065;
+    const curve = streamCurve;
+    const widthProfile = streamWidth;
     const visual = resolveVisualModel(model, direction);
     const water = new THREE.Mesh(
-      streamRibbonGeometry(curve, 64, 0.22, widthProfile),
-      styleMaterials.standard("water", {
-        color: direction.id === "twilight-refuge"
-          ? new THREE.Color(color).lerp(new THREE.Color(visual.groundColor), 0.12)
-          : new THREE.Color(color)
+      streamRibbonGeometry(curve, 64, 0.36, widthProfile),
+      direction.id === "twilight-refuge" ? paintedWater(model, breezeTime)
+        : styleMaterials.standard("water", {
+          color: new THREE.Color(color)
             .lerp(new THREE.Color(styleMaterials.profile.waterAccents.tint), 0.26)
             .lerp(new THREE.Color(visual.groundColor), 0.12),
-        transparent: true,
-        opacity: direction.composition.waterOpacity * 0.72
-          * (direction.id === "twilight-refuge" ? 1 : styleMaterials.profile.waterAccents.opacity),
-        roughness: direction.id === "twilight-refuge"
-          ? 0.3
-          : styleMaterials.profile.materialRoles.water.roughness,
-        side: THREE.DoubleSide,
-      }),
+          transparent: true,
+          opacity: direction.composition.waterOpacity * 0.72 * styleMaterials.profile.waterAccents.opacity,
+          roughness: styleMaterials.profile.materialRoles.water.roughness,
+          side: THREE.DoubleSide,
+        }),
     );
     water.name = "water-ii-meandering-stream";
     water.receiveShadow = true;
 
     const bank = new THREE.Mesh(
-      streamRibbonGeometry(curve, 64, 0.32, widthProfile),
+      streamRibbonGeometry(curve, 64, 0.44, widthProfile),
       styleMaterials.standard("ground", {
         color: new THREE.Color(visual.groundColor).lerp(new THREE.Color("#475d55"), 0.32),
         transparent: true,
@@ -1834,20 +1619,17 @@ function buildDetail(
   case "pond": {
     const pond = new THREE.Mesh(
       organicPondGeometry(1.45 * detail.scale),
-      styleMaterials.standard("water", {
-        color: direction.id === "twilight-refuge"
-          ? color
-          : new THREE.Color(color).lerp(new THREE.Color(styleMaterials.profile.waterAccents.tint), 0.26),
-        transparent: true,
-        opacity: direction.composition.waterOpacity
-          * (direction.id === "twilight-refuge" ? 1 : styleMaterials.profile.waterAccents.opacity),
-        roughness: direction.id === "twilight-refuge"
-          ? 0.28
-          : styleMaterials.profile.materialRoles.water.roughness,
-        side: THREE.DoubleSide,
-      }),
+      direction.id === "twilight-refuge" ? paintedWater(model, breezeTime)
+        : styleMaterials.standard("water", {
+          color: new THREE.Color(color).lerp(new THREE.Color(styleMaterials.profile.waterAccents.tint), 0.26),
+          transparent: true,
+          opacity: direction.composition.waterOpacity * styleMaterials.profile.waterAccents.opacity,
+          roughness: styleMaterials.profile.materialRoles.water.roughness,
+          side: THREE.DoubleSide,
+        }),
     );
     pond.position.copy(position);
+    pond.position.y += pondLift;
     pond.rotation.x = -Math.PI / 2;
     pond.receiveShadow = true;
     return pond;
@@ -1962,15 +1744,24 @@ function buildDetail(
   case "moon": {
     const visual = resolveVisualModel(model, direction);
     const moon = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: createMoonTexture(),
+      map: createMoonTexture(model.alternateFeatures.includes("moon")),
       color: "#ffffff",
       transparent: true,
       opacity: visual.moonOpacity,
+      toneMapped: false,
+      fog: false,
       depthWrite: false,
     }));
     moon.name = "space-ii-moon-and-halo";
-    moon.scale.setScalar(detail.scale * 3.25);
+    moon.scale.setScalar(detail.scale * 8.4);
     moon.position.copy(position);
+    // Leave room for the native day label above the moon on tall screens.
+    moon.position.y -= 1.32;
+    if (model.alternateFeatures.includes("moon")) {
+      // Reflect the pearl's bearing about the initial camera, so both
+      // choices stay inside the phone's narrow field of view.
+      moon.position.set(-2.64, moon.position.y, -7.51);
+    }
     return moon;
   }
   case "sanctuary": {
@@ -1981,39 +1772,148 @@ function buildDetail(
   }
 }
 
-function createMoonTexture(): THREE.CanvasTexture {
+// The inlet bank tops out at 0.041. Raise pond and ripples together so the
+// bank cannot draw two dark rails through the middle of the reflection.
+const pondLift = 0.028;
+
+function paintedWater(model: GardenWorldModel, breezeTime: THREE.Uniform<number>): THREE.ShaderMaterial {
+  const colors = { dawn: "#285476", day: "#1c7d8b", dusk: "#273952", night: "#12223d" };
+  const highlights = { dawn: "#f4cea0", day: "#b6e2d2", dusk: "#ffbf95", night: "#88b8d7" };
+  return new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    toneMapped: false,
+    uniforms: {
+      breezeTime,
+      deep: { value: new THREE.Color(colors[model.dayPhase]).multiplyScalar(
+        model.alternateFeatures.includes("ripples") ? 0.52 : 1) },
+      sheen: { value: new THREE.Color(highlights[model.dayPhase]) },
+    },
+    vertexShader: `
+      varying vec2 surface;
+      void main() {
+        vec4 world = modelMatrix * vec4(position, 1.0);
+        surface = world.xz;
+        gl_Position = projectionMatrix * viewMatrix * world;
+      }
+    `,
+    fragmentShader: `
+      varying vec2 surface;
+      uniform vec3 deep;
+      uniform vec3 sheen;
+      uniform float breezeTime;
+      void main() {
+        // Continuous, world-anchored ripples across both meshes.
+        float u = dot(surface, vec2(0.834, -0.552));
+        float v = dot(surface, vec2(0.552, 0.834));
+        float t = breezeTime * 0.68;
+        float wave = sin(v*62.0 + 1.4*sin(u*3.4) + t) + sin(v*29.0 - u*2.3 - t);
+        float facets = sin(v*136.0 + 2.0*sin(u*13.4) + t);
+        // Broad, broken bands of sky reflected between the shaded banks.
+        float sky = 0.5 + 0.45*sin(v*3.0 - u*0.6 + wave*0.45);
+        float gleam = pow(max(0.0, cos(2.0*u + wave*0.6 - 0.7)), 6.0);
+        float sparkle = smoothstep(1.15, 1.9, wave + facets*0.6);
+        vec3 color = mix(deep, sheen, 0.02 + 0.22*sky + 0.09*gleam);
+        color += (sheen + 0.15) * sparkle * (0.20 + gleam * 0.95);
+        gl_FragColor = vec4(color, 1.0);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+}
+
+// Evaluate the same radial falloff for both lanterns and fireflies in point
+// coordinates. Neither group needs to upload or sample a separate glow map.
+function glowMaterial(options: THREE.PointsMaterialParameters): THREE.PointsMaterial {
+  const material = new THREE.PointsMaterial(options);
+  material.onBeforeCompile = shader => {
+    shader.fragmentShader = shader.fragmentShader.replace("#include <map_particle_fragment>", `
+      float radius = 2.0 * length(gl_PointCoord - vec2(0.5));
+      float inner = clamp((radius - 0.16) / 0.12, 0.0, 1.0);
+      float outer = clamp((radius - 0.28) / 0.72, 0.0, 1.0);
+      diffuseColor.a *= mix(1.0, 115.0 / 255.0, inner) * (1.0 - outer);
+    `);
+  };
+  return material;
+}
+
+function createMoonTexture(crescent: boolean): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 160;
-  canvas.height = 160;
-  const context = canvas.getContext("2d");
-  if (context === null) throw new Error("Garden moon halo texture context is unavailable.");
-  const halo = context.createRadialGradient(80, 80, 24, 80, 80, 79);
-  halo.addColorStop(0, "rgba(255, 246, 216, 0.12)");
-  halo.addColorStop(0.48, "rgba(255, 229, 178, 0.13)");
-  halo.addColorStop(0.76, "rgba(238, 188, 126, 0.055)");
-  halo.addColorStop(1, "rgba(238, 188, 126, 0)");
-  context.fillStyle = halo;
-  context.fillRect(0, 0, 160, 160);
-  const disc = context.createRadialGradient(68, 58, 8, 80, 80, 61);
-  disc.addColorStop(0, "rgba(255, 250, 226, 0.98)");
-  disc.addColorStop(0.72, "rgba(235, 227, 201, 0.96)");
-  disc.addColorStop(1, "rgba(198, 207, 201, 0.9)");
-  context.fillStyle = disc;
-  context.beginPath();
-  context.arc(80, 80, 60, 0, Math.PI * 2);
-  context.fill();
-  context.fillStyle = "rgba(111, 126, 127, 0.11)";
-  for (const [x, y, radius] of [[54, 62, 9], [101, 48, 6], [104, 94, 11], [65, 110, 5]] as const) {
-    context.beginPath();
-    context.arc(x, y, radius, 0, Math.PI * 2);
-    context.fill();
+  canvas.width = canvas.height = 256;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Garden moon halo texture context is unavailable.");
+  ctx.translate(128, 128);
+  const halo = ctx.createRadialGradient(0, 0, 27, 0, 0, 128);
+  halo.addColorStop(0, "#ffe4a8d6");
+  halo.addColorStop(0.22, "#ffcc824d");
+  halo.addColorStop(0.55, "#ffb9801f");
+  halo.addColorStop(1, "#ffd09b00");
+  ctx.fillStyle = halo;
+  ctx.fillRect(-128, -128, 256, 256);
+  const disc = ctx.createLinearGradient(0, -33, 0, 33);
+  disc.addColorStop(0, "#fffef2");
+  disc.addColorStop(1, "#ffe5ad");
+  ctx.fillStyle = disc;
+  ctx.beginPath();
+  ctx.arc(0, 0, 33, 0, Math.PI * 2);
+  ctx.fill();
+  if (crescent) {
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(12, -9, 32, 0, Math.PI * 2);
+    ctx.fill();
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.minFilter = THREE.LinearFilter;
-  texture.magFilter = THREE.LinearFilter;
-  texture.needsUpdate = true;
   return texture;
+}
+
+// Low lanterns share geometry, a glow texture and the same light
+// positions as the pools painted into the clearing. No additional shadow pass.
+function gardenLanterns(model: GardenWorldModel): THREE.Group {
+  const lanterns = new THREE.Group();
+  lanterns.name = "low-lanterns";
+  const locations = model.details.filter(d => d.kind === "warm-light");
+  const parts = mergeStaticGeometry([
+    { geometry: new THREE.CylinderGeometry(0.135, 0.19, 0.12, 6), position: [0, 0.06, 0] },
+    { geometry: new THREE.CylinderGeometry(0.055, 0.088, 0.25, 6), position: [0, 0.23, 0] },
+    { geometry: new THREE.CylinderGeometry(0.19, 0.11, 0.085, 6), position: [0, 0.38, 0] },
+    ...[-0.094, 0.094].flatMap(x => [-0.094, 0.094].map(z => ({
+      geometry: new THREE.BoxGeometry(0.022, 0.226, 0.022),
+      position: [x, 0.53, z] as [number, number, number],
+    }))),
+    { geometry: new THREE.CylinderGeometry(0.048, 0.25, 0.12, 6), position: [0, 0.69, 0] },
+    { geometry: new THREE.SphereGeometry(0.047, 6, 4), position: [0, 0.778, 0] },
+  ]);
+  const stone = new THREE.InstancedMesh(parts,
+    new THREE.MeshStandardMaterial({ color: "#66545b", roughness: 1 }), locations.length);
+  const paper = new THREE.InstancedMesh(new THREE.BoxGeometry(0.174, 0.207, 0.174),
+    new THREE.MeshBasicMaterial({ color: "#ffecae", toneMapped: false }), locations.length);
+  const pose = new THREE.Object3D();
+  const centers: number[] = [];
+  locations.forEach((place, index) => {
+    pose.position.set(place.x, 0.016, place.z);
+    pose.scale.setScalar(place.scale);
+    pose.rotation.y = place.rotation;
+    pose.updateMatrix();
+    stone.setMatrixAt(index, pose.matrix);
+    pose.position.y += 0.53 * place.scale;
+    pose.updateMatrix();
+    paper.setMatrixAt(index, pose.matrix);
+    centers.push(...pose.position.toArray());
+  });
+  lanterns.add(stone, paper);
+  if (model.dayPhase !== "day") {
+    const points = new THREE.BufferGeometry();
+    points.setAttribute("position", new THREE.Float32BufferAttribute(centers, 3));
+    const halo = new THREE.Points(points, glowMaterial({
+      color: "#ff9d3c", blending: THREE.AdditiveBlending,
+      size: 2.25, depthWrite: false, toneMapped: false, opacity: 0.58, transparent: true,
+    }));
+    // Move only the glow just in front of the paper, along the camera direction.
+    halo.position.set(0.092, 0.045, 0.139);
+    lanterns.add(halo);
+  }
+  return lanterns;
 }
 
 interface GardenPartTransform {
@@ -2069,6 +1969,26 @@ export function mergeStaticGeometry(parts: Array<GardenPartTransform & { geometr
   }
 }
 
+function pavilionScreen(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 128;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Pavilion window texture unavailable.");
+  const light = ctx.createRadialGradient(64, 42, 5, 64, 42, 70);
+  light.addColorStop(0, "#fff8be");
+  light.addColorStop(0.6, "#ffac58");
+  light.addColorStop(1, "#963f3d");
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, 128, 64);
+  ctx.fillStyle = "#482335";
+  for (let i = 0; i <= 8; i++) ctx.fillRect(i * 16 - 1, 0, i % 4 === 0 ? 4 : 2, 64);
+  for (let i = 0; i <= 4; i++) ctx.fillRect(0, i * 16 - 1, 128, 2);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 function buildGardenPavilion(
   detail: GardenDetail,
   direction: GardenVisualDirection,
@@ -2103,6 +2023,7 @@ function buildGardenPavilion(
   const roofMaterial = twilight
     ? new THREE.MeshStandardMaterial({
       color: visual.dayPhase === "day" ? "#3c4b4d" : "#2b393e",
+      emissive: "#152432",
       map: null,
       roughness: 0.94,
       metalness: 0,
@@ -2204,12 +2125,14 @@ function buildGardenPavilion(
   pavilion.add(fascia);
 
   const interiorWarmth = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.25, 0.72),
+    twilight ? new THREE.PlaneGeometry(1.74, 1.18) : new THREE.PlaneGeometry(1.25, 0.72),
     twilight
       ? new THREE.MeshBasicMaterial({
-        color: visual.celestialGlowColor,
+        map: pavilionScreen(),
+        toneMapped: false,
+        fog: false,
         transparent: true,
-        opacity: visual.dayPhase === "day" ? 0.045 : 0.18,
+        opacity: visual.dayPhase === "day" ? 0.46 : 1,
         depthWrite: false,
         side: THREE.DoubleSide,
       })
@@ -2222,7 +2145,7 @@ function buildGardenPavilion(
       }),
   );
   interiorWarmth.name = "pavilion-quiet-interior-warmth";
-  interiorWarmth.position.set(0, 0.98, -0.53);
+  interiorWarmth.position.set(0, twilight ? 0.94 : 0.98, -0.53);
   pavilion.add(interiorWarmth);
 
   pavilion.position.set(detail.x, detail.y, detail.z);
@@ -2469,148 +2392,6 @@ function birdWingGeometry(side: 1 | -1): THREE.BufferGeometry {
   return geometry;
 }
 
-function buildGroundWildlife(
-  model: GardenWorldModel,
-  direction: GardenVisualDirection,
-  styleMaterials: GardenStyleMaterialFactory,
-): THREE.Group {
-  return buildInstancedGroundWildlife(model, direction, styleMaterials);
-}
-
-interface InstancedHareParts {
-  bodyParts: THREE.InstancedMesh;
-  bodyOutline: THREE.InstancedMesh | null;
-  tails: THREE.InstancedMesh;
-}
-
-const instancedHareParts = new WeakMap<THREE.Group, InstancedHareParts>();
-
-function buildInstancedGroundWildlife(
-  model: GardenWorldModel,
-  direction: GardenVisualDirection,
-  styleMaterials: GardenStyleMaterialFactory,
-): THREE.Group {
-  const wildlife = new THREE.Group();
-  wildlife.name = "space-iii-grass-wildlife";
-  if (model.groundAnimals.length === 0) return wildlife;
-  const treatment = styleMaterials.profile.geometryTreatment;
-  const bodyGeometry = treatment === "faceted-miniature"
-    ? new THREE.DodecahedronGeometry(1, 0)
-    : new THREE.SphereGeometry(1, treatment === "rounded-inflated" || treatment === "moulded-clay" ? 12 : 9, 6);
-  const bodyMaterial = direction.id === "twilight-refuge"
-    ? new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.96, metalness: 0, flatShading: true })
-    : styleMaterials.standard("wildlife", { color: "#ffffff" });
-  const tailMaterial = direction.id === "twilight-refuge"
-    ? new THREE.MeshStandardMaterial({ color: "#a69b8b", roughness: 0.98, metalness: 0, flatShading: true })
-    : styleMaterials.standard("wildlife", { color: "#a69b8b" });
-  const bodyParts = configureAnimatedWildlifeMesh(
-    new THREE.InstancedMesh(bodyGeometry, bodyMaterial, model.groundAnimals.length * 5),
-  );
-  const bodyOutline = styleMaterials.hasInkOutline()
-    ? configureAnimatedWildlifeMesh(
-      new THREE.InstancedMesh(bodyGeometry, styleMaterials.outline("wildlife"), model.groundAnimals.length),
-    )
-    : null;
-  const tails = configureAnimatedWildlifeMesh(new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.11, 7, 5), tailMaterial, model.groundAnimals.length,
-  ));
-  bodyParts.name = "space-iii-hare-body-parts";
-  tails.name = "space-iii-hare-tails";
-  if (bodyOutline !== null) bodyOutline.name = "space-iii-hare-body-edges";
-  if (bodyOutline !== null) wildlife.add(bodyOutline);
-  wildlife.add(bodyParts, tails);
-  for (const [index, animal] of model.groundAnimals.entries()) {
-    const color = new THREE.Color(animal.color);
-    for (let part = 0; part < 5; part += 1) bodyParts.setColorAt(index * 5 + part, color);
-  }
-  for (const mesh of [bodyParts, bodyOutline, tails]) {
-    if (mesh?.instanceColor !== null && mesh?.instanceColor !== undefined) {
-      mesh.instanceColor.needsUpdate = true;
-    }
-    if (mesh !== null) mesh.castShadow = true;
-  }
-  instancedHareParts.set(wildlife, { bodyParts, bodyOutline, tails });
-  wildlife.userData.gardenWorldModel = model;
-  setHareInstanceMatrices(wildlife, model);
-  return wildlife;
-}
-
-function animateGroundWildlife(wildlife: THREE.Group, now: number): void {
-  const model = wildlife.userData.gardenWorldModel as GardenWorldModel | undefined;
-  if (model !== undefined) setHareInstanceMatrices(wildlife, model, now);
-}
-
-function settleGroundWildlife(wildlife: THREE.Group): void {
-  const model = wildlife.userData.gardenWorldModel as GardenWorldModel | undefined;
-  if (model !== undefined) setHareInstanceMatrices(wildlife, model);
-}
-
-function setHareInstanceMatrices(
-  wildlife: THREE.Group,
-  model: GardenWorldModel,
-  now?: number,
-): void {
-  const parts = instancedHareParts.get(wildlife);
-  if (parts === undefined) return;
-  wildlife.userData.gardenWorldModel = model;
-  const parent = new THREE.Object3D();
-  const part = new THREE.Object3D();
-  const matrix = new THREE.Matrix4();
-  const write = (
-    mesh: THREE.InstancedMesh,
-    index: number,
-    position: [number, number, number],
-    rotation: [number, number, number],
-    scale: [number, number, number],
-  ): void => {
-    part.position.set(...position);
-    part.rotation.set(...rotation);
-    part.scale.set(...scale);
-    part.updateMatrix();
-    matrix.multiplyMatrices(parent.matrix, part.matrix);
-    mesh.setMatrixAt(index, matrix);
-  };
-
-  for (const [index, animal] of model.groundAnimals.entries()) {
-    const phase = index * 2.41 + animal.rotation;
-    const bounce = now === undefined ? 0 : Math.sin(now * 0.0011 + phase) * 0.012;
-    const earYaw = now === undefined ? 0 : Math.sin(now * 0.0008 + phase) * 0.1;
-    parent.position.set(animal.x, 0.08, animal.z);
-    parent.rotation.set(0, animal.rotation, 0);
-    parent.scale.set(animal.scale, animal.scale * (1 + bounce), animal.scale);
-    parent.updateMatrix();
-
-    const seated = animal.pose === "seated";
-    const bodyPosition: [number, number, number] = [0, seated ? 0.38 : 0.27, 0];
-    const bodyScale: [number, number, number] = seated ? [0.25, 0.43, 0.23] : [0.41, 0.25, 0.24];
-    const haunchPosition: [number, number, number] = seated ? [-0.18, 0.23, 0] : [-0.28, 0.25, 0];
-    const haunchScale: [number, number, number] = seated ? [0.34, 0.27, 0.29] : [0.3, 0.28, 0.28];
-    const headPosition: [number, number, number] = seated ? [0.02, 0.73, 0] : [0.38, 0.25, 0];
-    const bodyIndex = index * 5;
-    write(parts.bodyParts, bodyIndex, bodyPosition, [0, 0, 0], bodyScale);
-    write(parts.bodyParts, bodyIndex + 1, haunchPosition, [0, 0, 0], haunchScale);
-    write(parts.bodyParts, bodyIndex + 2, headPosition, [0, 0, 0], [0.2, 0.22, 0.2]);
-    if (parts.bodyOutline !== null) {
-      write(parts.bodyOutline, index, bodyPosition, [0, 0, 0], [
-        bodyScale[0] * 1.045, bodyScale[1] * 1.045, bodyScale[2] * 1.045,
-      ]);
-    }
-    for (const [earIndex, z] of [-0.075, 0.075].entries()) {
-      write(
-        parts.bodyParts,
-        bodyIndex + 3 + earIndex,
-        [seated ? 0 : 0.39, seated ? 1.02 : 0.48, z],
-        [0, earIndex === 1 ? earYaw : 0, seated ? -0.08 + earIndex * 0.12 : -0.72 + earIndex * 0.1],
-        [0.07, 0.25, 0.055],
-      );
-    }
-    write(parts.tails, index, [-0.45, 0.32, 0], [0, 0, 0], [1, 1, 1]);
-  }
-  for (const mesh of [parts.bodyParts, parts.bodyOutline, parts.tails]) {
-    if (mesh !== null) mesh.instanceMatrix.needsUpdate = true;
-  }
-}
-
 function configureQuality(
   renderer: THREE.WebGLRenderer,
   sun: THREE.DirectionalLight,
@@ -2629,6 +2410,11 @@ function configureQuality(
   renderer.shadowMap.needsUpdate = true;
 }
 
+function cloudStrength(model: GardenWorldModel): number {
+  if (!model.features.includes("clouds")) return 0;
+  return model.alternateFeatures.includes("clouds") ? 1.4 : 0.65;
+}
+
 function buildSkyDome(
   model: GardenWorldModel,
   direction: GardenVisualDirection,
@@ -2644,19 +2430,17 @@ function buildSkyDome(
       lowerColor: { value: new THREE.Color(visual.skyLowerColor) },
       glowColor: { value: new THREE.Color(visual.celestialGlowColor) },
       glowStrength: { value: visual.celestialGlowStrength },
-      glowDirection: { value: new THREE.Vector3(-0.46, 0.34, -0.82).normalize() },
+      veil: { value: cloudStrength(model) },
+      glowDirection: { value: new THREE.Vector3(-0.64, -0.01, -0.77).normalize() },
     },
     vertexShader: `
-      varying float gardenHeight;
       varying vec3 gardenDirection;
       void main() {
-        gardenDirection = normalize(position);
-        gardenHeight = gardenDirection.y;
+        gardenDirection = (modelMatrix * vec4(position, 1.0)).xyz - cameraPosition;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }
     `,
     fragmentShader: `
-      varying float gardenHeight;
       varying vec3 gardenDirection;
       uniform vec3 topColor;
       uniform vec3 horizonColor;
@@ -2664,16 +2448,49 @@ function buildSkyDome(
       uniform vec3 glowColor;
       uniform vec3 glowDirection;
       uniform float glowStrength;
+      uniform float veil;
+      // Integer frequencies close the horizon at the orbit seam. The ridges
+      // recede into the same valley mist regardless of camera distance.
+      float ridge(float x) {
+        return sin(13.0*x) * 0.024 + sin(32.0*x) * 0.011
+          + sin(71.0*x) * 0.004 + sin(151.0*x) * 0.002;
+      }
       void main() {
-        float upperMix = smoothstep(-0.02, 0.72, gardenHeight);
-        float lowerMix = smoothstep(-0.45, 0.05, gardenHeight);
-        vec3 horizonToTop = mix(horizonColor, topColor, upperMix);
-        vec3 color = mix(lowerColor, horizonToTop, lowerMix);
-        float horizonHaze = exp(-abs(gardenHeight) * 8.0) * 0.09;
-        float glow = pow(max(dot(normalize(gardenDirection), glowDirection), 0.0), 42.0) * glowStrength;
-        color = mix(color, horizonColor, horizonHaze);
-        color += glowColor * glow;
+        vec3 ray = normalize(gardenDirection);
+        float x = atan(ray.x, ray.z);
+        float y = ray.y;
+        float glow = pow(max(dot(ray, glowDirection), 0.0), 104.0);
+        float height = smoothstep(-0.025, 0.098, y);
+        vec3 sky = mix(horizonColor, topColor, height);
+        sky = mix(sky, glowColor, glow * glowStrength * 2.3);
+        // The gradient washes down the sides of the ridges. The mist layers
+        // overlap in the low valleys rather than tracing a second outline.
+        vec3 haze = mix(horizonColor, glowColor, glow * glowStrength);
+        float farEdge = -0.041 + ridge(x + 0.31);
+        float midEdge = -0.091 + ridge(x + 1.53);
+        float nearEdge = -0.141 + ridge(x - 0.96);
+        float pineHeight = 0.003 + 0.012 * abs(sin(x*89.0)*sin(x*377.0));
+        float pines = pineHeight * pow(abs(sin(x*875.0 + sin(x*316.0))), 3.0);
+        vec3 farHill = mix(haze, lowerColor, 0.61 - 0.35*smoothstep(0.0, 0.08, farEdge-y));
+        vec3 midHill = mix(lowerColor, haze, 0.13 + 0.27*smoothstep(0.0, 0.066, midEdge-y));
+        vec3 nearHill = mix(lowerColor * 0.68, haze, 0.13*smoothstep(0.0, 0.06, nearEdge-y));
+        vec3 color = mix(sky, farHill, smoothstep(-0.001, 0.001, farEdge-y));
+        color = mix(color, midHill, smoothstep(-0.001, 0.001, midEdge+pines*0.48-y));
+        color = mix(color, nearHill, smoothstep(-0.001, 0.001, nearEdge+pines-y));
+        float bank = y + 0.094 + 0.005*sin(24.0*x) + 0.004*sin(53.0*x);
+        float layers = 0.24*exp(-abs(bank)*120.0) + 0.11*exp(-abs(bank+0.055)*180.0);
+        color = mix(color, haze, layers);
+        // The earned cloud veil casts ribbons of light into the valley.
+        if (veil > 0.0) {
+          float u = x - y*0.56;
+          float shafts = 0.5 + 0.25*sin(110.0*u) + 0.18*sin(173.0*u) + 0.07*sin(470.0*u);
+          float cloud = y - 0.044 + 0.01*sin(x*36.0) + 0.004*sin(124.0*x);
+          float streaks = exp(-abs(cloud)*116.0) + 0.5*exp(-abs(cloud+0.012)*380.0);
+          color = mix(color, glowColor, veil * glowStrength * (streaks * 0.65 +
+            shafts*shafts * (0.19 + glow) * smoothstep(-0.26, 0.012, y)));
+        }
         gl_FragColor = vec4(color, 1.0);
+        #include <colorspace_fragment>
       }
     `,
   });
@@ -2710,6 +2527,11 @@ function configureAtmosphere(
   const glowColor = shaderColorUniform(skyDome.material, "glowColor");
   topColor.set(visual.skyTopColor);
   horizonColor.set(visual.skyColor);
+  if (model.alternateFeatures.includes("twilight-stars") &&
+      (model.dayPhase === "dusk" || model.dayPhase === "night")) {
+    topColor.lerp(new THREE.Color("#532b86"), 0.64);
+    horizonColor.lerp(new THREE.Color("#ba82bd"), 0.44);
+  }
   lowerColor.set(visual.skyLowerColor);
   glowColor.set(visual.celestialGlowColor);
   const glowStrength = skyDome.material.uniforms.glowStrength;
@@ -2717,10 +2539,11 @@ function configureAtmosphere(
     throw new Error("Garden shader glow strength is unavailable.");
   }
   glowStrength.value = visual.celestialGlowStrength;
+  skyDome.material.uniforms.veil!.value = cloudStrength(model);
   scene.fog = new THREE.Fog(
     visual.fogColor,
-    direction.lighting.fogNear,
-    direction.lighting.fogFar,
+    direction.lighting.fogNear + 7,
+    direction.lighting.fogFar + 6,
   );
 }
 

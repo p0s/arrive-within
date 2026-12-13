@@ -19,8 +19,15 @@ import {
   type DeviceId,
   type LocaleId,
 } from "./contracts";
-import { normalizeOpaqueRgbPng } from "./deterministic-png";
-import { validateOpaqueRgbPng, validationText, type ImageValidation } from "./image-validation";
+import { normalizeCapturedSurfacePng } from "./captured-surface-png";
+import {
+  assertUniqueSlideImages,
+  validateOpaqueRgbPng,
+  validateRenderedScreenshotContent,
+  validationText,
+  type ImageValidation,
+} from "./image-validation";
+import { captureStableScreenshot, type StableScreenshot, UnstableSurfaceError } from "./stable-screenshot";
 import { validateCaptures } from "./validate-captures";
 
 type Options = {
@@ -66,6 +73,8 @@ type Geometry = {
   proofLowerEdge: number;
   proofLowerEdgeRatio: number;
 };
+
+const CAPTURE_DEVICE_SCALE_FACTOR = 2;
 
 function parseOptions(argv: string[]): Options {
   const value = (flag: string) => {
@@ -220,6 +229,23 @@ async function main() {
     (slide) => `${String(slide.index).padStart(2, "0")}-${slug(slide.id)}-${slug(options.locale)}-${slug(options.device)}-${options.width}x${options.height}.png`,
   );
   const unexpectedPngs = (await readdir(root)).filter((file) => file.endsWith(".png") && !expectedPngNames.includes(file));
+  const reference = new Map<string, string>();
+  if (process.argv.includes("--match-candidate")) {
+    const manifest = JSON.parse(await readFile(path.join(ROOT, "exports", "_candidate-manifest.json"), "utf8"));
+    if (narrative || manifest.sourceRevision !== captures.source_revision ||
+        !Array.isArray(manifest.slideGeometryResults) || manifest.slideGeometryResults.length !== plan.expected_final_images) {
+      throw new Error("reproduction requires a complete candidate for this exact source");
+    }
+    for (const row of manifest.slideGeometryResults) {
+      if (row.locale !== options.locale || row.device !== options.device) continue;
+      if (!expectedPngNames.includes(row.filename) || reference.has(row.filename) ||
+          typeof row.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(row.sha256)) {
+        throw new Error("invalid or duplicate candidate image identity");
+      }
+      reference.set(row.filename, row.sha256);
+    }
+    if (reference.size !== slides.length) throw new Error("incomplete candidate image identities");
+  }
   if (unexpectedPngs.length) throw new Error(`refusing output set with stale/unexpected PNGs: ${unexpectedPngs.join(", ")}`);
 
   // Use the host-verified current renderer; keep the existing reproducibility gate.
@@ -229,8 +255,8 @@ async function main() {
   let contactSheet = { height: 0, sha256: "", width: 0 };
   try {
     const page = await browser.newPage({
-      viewport: { width: options.width, height: options.height },
-      deviceScaleFactor: 1,
+      viewport: { width: options.width + 80, height: options.height + 80 },
+      deviceScaleFactor: CAPTURE_DEVICE_SCALE_FACTOR,
       colorScheme: "dark",
       reducedMotion: "reduce",
     });
@@ -243,7 +269,7 @@ async function main() {
       return route.abort();
     });
     await page.goto(target.href, { waitUntil: "networkidle" });
-    await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}" });
+    await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}html{scroll-behavior:auto!important}" });
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(
@@ -256,6 +282,12 @@ async function main() {
       );
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
     });
+    const renderedDeviceScaleFactor = await page.evaluate(() => window.devicePixelRatio);
+    if (renderedDeviceScaleFactor !== CAPTURE_DEVICE_SCALE_FACTOR) {
+      throw new Error(
+        `capture browser DPR must match the verified 2x surface; got ${renderedDeviceScaleFactor}`,
+      );
+    }
     const mainStatus = await page.locator("main").getAttribute("data-screenshot-status");
     const expectedStatus = narrative ? alternatives.status : plan.status;
     if (mainStatus !== expectedStatus) throw new Error("rendered screenshot page status mismatch");
@@ -377,23 +409,67 @@ async function main() {
       }
       const filename = expectedPngNames[index];
       const absolute = path.join(root, filename);
-      // Element screenshots round fractional document offsets differently across
-      // localized font/layout metrics. An explicit integer-sized clip preserves
-      // the contract's exact App Store dimensions while keeping the slide bounds
-      // and source UI unchanged.
-      const rawScreenshot = await page.screenshot({
-        animations: "disabled",
-        caret: "hide",
-        clip: { x: bounds.x, y: bounds.y, width: options.width, height: options.height },
-        fullPage: true,
-        omitBackground: false,
-      });
-      await writeFile(absolute, normalizeOpaqueRgbPng(rawScreenshot));
+      const slideDocumentTop = await slide.evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+      await page.evaluate((top) => window.scrollTo(0, top - 40), slideDocumentTop);
+      const waitForNextPaint = () => page.evaluate(() => new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }));
+      await waitForNextPaint();
+      const captureBounds = await slide.boundingBox();
+      if (
+        !captureBounds
+        || Math.round(captureBounds.x) !== 40
+        || Math.round(captureBounds.y) !== 40
+        || Math.round(captureBounds.width) !== options.width
+        || Math.round(captureBounds.height) !== options.height
+      ) {
+        throw new Error(`${planned.id}: screenshot viewport does not preserve the fixed 40px canvas inset`);
+      }
+      const captureClip = {
+        x: captureBounds.x,
+        y: captureBounds.y,
+        width: captureBounds.width,
+        height: captureBounds.height,
+      };
+      let stableScreenshot: StableScreenshot;
+      try {
+        stableScreenshot = await captureStableScreenshot(
+          async () => {
+            const capture = await page.screenshot({
+              clip: captureClip,
+              animations: "allow",
+              caret: "initial",
+              scale: "device",
+            });
+            return normalizeCapturedSurfacePng(capture, options.width, options.height);
+          },
+          waitForNextPaint,
+          reference.size ? (frame) => sha256(frame) === reference.get(filename) : undefined,
+        );
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        const message = `${planned.id} (${options.locale}/${options.device}): ${reason}`;
+        if (error instanceof UnstableSurfaceError) throw new UnstableSurfaceError(message);
+        throw new Error(message, { cause: error });
+      }
+      await writeFile(absolute, stableScreenshot.image);
       const validation = await validateOpaqueRgbPng(absolute, options.width, options.height);
       const data = await readFile(absolute);
+      const renderContent = await validateRenderedScreenshotContent(absolute);
+      if (renderContent.status !== "pass") {
+        throw new Error(`${planned.id}: rendered screenshot content failed: ${renderContent.errors.join("; ")}`);
+      }
+      const itemSHA256 = sha256(data);
+      assertUniqueSlideImages(
+        [
+          ...items.map((item) => ({ filename: item.filename, sha256: item.sha256 })),
+          { filename, sha256: itemSHA256 },
+        ],
+        `${options.locale}/${options.device}`,
+      );
       items.push({
         filename,
-        sha256: sha256(data),
+        sha256: itemSHA256,
         slide: planned.index,
         slideId: planned.id,
         idea: planned.idea,
@@ -401,15 +477,15 @@ async function main() {
         width: options.width,
         height: options.height,
         geometry,
-        validation: { ...validation, file: filename },
+        validation: { ...validation, file: filename, renderContent },
       });
     }
     contactSheet = await makeContactSheet(items, root);
   } finally {
     await browser.close();
+    if (blockedExternalRequests !== 0) throw new Error(`blocked ${blockedExternalRequests} attempted external request(s)`);
   }
 
-  if (blockedExternalRequests !== 0) throw new Error(`blocked ${blockedExternalRequests} attempted external request(s)`);
   if (items.some((item) => item.validation.status !== "pass")) throw new Error("one or more output PNGs failed validation");
 
   const validation = {
@@ -433,8 +509,8 @@ async function main() {
     theme: options.theme,
     width: options.width,
     height: options.height,
-    renderer: "Playwright Chromium element screenshots",
-    pixelNormalization: "Deterministic RGB PNG encoding with each RGB least-significant bit cleared",
+    renderer: "Playwright slide-locator screenshot at device scale with Sharp 0.35.3 Lanczos3 spatial resampling",
+    pixelNormalization: "Exact 1x/2x opaque RGB surface; Lanczos3 resampling to the frozen canvas, then each RGB least-significant bit cleared",
     copyState: narrative ? alternatives.status : plan.copy_state,
     narrative: narrative
       ? { id: narrative.id, title: narrative.title, ownerSelection: alternatives.owner_selection }
@@ -512,7 +588,14 @@ async function main() {
   );
 }
 
-main().catch((error) => {
+// Only for a source-bound comparison, discard an unstable browser context
+// once and render the entire six-slide set again in a fresh one. Both passes
+// still require every freshly captured image to match the locked candidate.
+main().catch(async (error) => {
+  if (!(error instanceof UnstableSurfaceError) || !process.argv.includes("--match-candidate")) throw error;
+  console.warn(error.message + ". Rebuilding this set in a fresh browser context.");
+  await main();
+}).catch((error) => {
   console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 });

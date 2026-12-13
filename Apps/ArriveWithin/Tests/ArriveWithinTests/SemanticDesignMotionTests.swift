@@ -1,3 +1,5 @@
+import ArriveWithinDomain
+import SwiftUI
 import Testing
 
 @testable import ArriveWithin
@@ -28,5 +30,18 @@ struct SemanticDesignMotionTests {
     #expect(AppTheme.Spacing.compact < AppTheme.Spacing.standard)
     #expect(AppTheme.Spacing.standard < AppTheme.Spacing.generous)
     #expect(AppTheme.Spacing.generous < AppTheme.Spacing.spacious)
+  }
+
+  @Test("Garden controls take the appearance of the phase the live renderer draws")
+  func gardenOverlayAppearance() {
+    #expect(GardenOverlayAppearance.colorScheme(for: .day, usesNativeFallback: false) == ColorScheme.light)
+    #expect(GardenOverlayAppearance.colorScheme(for: nil, usesNativeFallback: false) == ColorScheme.light)
+    for phase in [GardenDayPhase.dawn, .dusk, .night] {
+      #expect(GardenOverlayAppearance.colorScheme(for: phase, usesNativeFallback: false) == ColorScheme.dark)
+    }
+    #expect(GardenOverlayAppearance.colorScheme(for: nil, usesNativeFallback: true) == nil)
+    for phase in GardenDayPhase.allCases {
+      #expect(GardenOverlayAppearance.colorScheme(for: phase, usesNativeFallback: true) == nil)
+    }
   }
 }

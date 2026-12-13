@@ -19,12 +19,12 @@
       "expectedTopCanvasHeightPercent": 19.3,
       "tolerancePixels": 1,
       "measuredTopPixels": {
-        "min": 553.515625,
-        "max": 553.515625
+        "min": 553.5234375,
+        "max": 553.5234375
       },
       "measuredTopCanvasHeightPercent": {
-        "min": 19.299707984658298,
-        "max": 19.299707984658298
+        "min": 19.29998038702929,
+        "max": 19.29998038702929
       },
       "maximumFrameTopDeltaPixels": 0,
       "localeSets": 2,
@@ -34,12 +34,12 @@
       "expectedTopCanvasHeightPercent": 20,
       "tolerancePixels": 1,
       "measuredTopPixels": {
-        "min": 550.390625,
-        "max": 550.390625
+        "min": 550.3984375,
+        "max": 550.3984375
       },
       "measuredTopCanvasHeightPercent": {
-        "min": 19.999659338662788,
-        "max": 19.999659338662788
+        "min": 19.999943223110463,
+        "max": 19.999943223110463
       },
       "maximumFrameTopDeltaPixels": 0,
       "localeSets": 2,

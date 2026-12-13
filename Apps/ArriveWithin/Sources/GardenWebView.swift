@@ -111,6 +111,7 @@ struct GardenWebView: UIViewRepresentable {
     private var lastSentRenderStyle: GardenRenderStyle?
     private var lastSentActiveState: Bool?
     private var rendererIsReady = false
+    private var awaitsAppliedStateBeforeReady = false
     private var contextRecoveryTask: Task<Void, Never>?
     private var didInjectUITestContextCycle = false
     private var latestResetRequest = 0
@@ -136,7 +137,7 @@ struct GardenWebView: UIViewRepresentable {
       ) { [weak self] _ in
         Task { @MainActor [weak self] in
           guard let self else { return }
-          self.rendererIsReady = false
+          self.endRendererLoad()
           self.onObservation(.error(.memoryPressureFallback))
           self.onFailure("The garden switched to its native view to free memory.")
         }
@@ -144,7 +145,7 @@ struct GardenWebView: UIViewRepresentable {
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-      rendererIsReady = false
+      endRendererLoad()
       lastSentState = nil
       lastSentRenderStyle = nil
       lastSentActiveState = nil
@@ -160,7 +161,7 @@ struct GardenWebView: UIViewRepresentable {
     }
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-      rendererIsReady = false
+      endRendererLoad()
       contextRecoveryTask?.cancel()
       onObservation(.error(.webContentProcessTerminated))
       onFailure("The garden renderer process stopped.")
@@ -195,12 +196,19 @@ struct GardenWebView: UIViewRepresentable {
       else {
         return (nil, "Rejected renderer event")
       }
+      handle(event)
+      return (["accepted": true], nil)
+    }
+
+    func handle(_ event: ValidatedRendererEvent) {
       switch event {
       case .ready:
         rendererIsReady = true
         contextRecoveryTask?.cancel()
         onObservation(.diagnostic(.ready))
-        onReady()
+        // The renderer reports ready while it still shows its placeholder start state, so this load counts as ready
+        // only once the renderer reports applying the app's state (not that a frame with it was drawn).
+        awaitsAppliedStateBeforeReady = true
         sendPendingStateIfReady()
         sendPendingRenderStyleIfReady()
         sendPendingActiveStateIfReady()
@@ -211,13 +219,17 @@ struct GardenWebView: UIViewRepresentable {
       case .observation(.diagnostic(let code)):
         handleDiagnostic(code)
       case .observation(.error(let code)):
-        rendererIsReady = false
+        endRendererLoad()
         onObservation(.error(code))
         onFailure("The living garden reported a recoverable error.")
       case .observation(let observation):
         onObservation(observation)
       }
-      return (["accepted": true], nil)
+    }
+
+    private func endRendererLoad() {
+      rendererIsReady = false
+      awaitsAppliedStateBeforeReady = false
     }
 
     func sendPendingStateIfReady() {
@@ -297,6 +309,7 @@ struct GardenWebView: UIViewRepresentable {
     }
 
     func stop() {
+      endRendererLoad()
       contextRecoveryTask?.cancel()
       if let memoryWarningObserver {
         NotificationCenter.default.removeObserver(memoryWarningObserver)
@@ -335,7 +348,7 @@ struct GardenWebView: UIViewRepresentable {
       onObservation(.diagnostic(code))
       switch code {
       case .contextLost:
-        rendererIsReady = false
+        endRendererLoad()
         contextRecoveryTask?.cancel()
         contextRecoveryTask = Task { @MainActor [weak self] in
           try? await Task.sleep(for: .seconds(4))
@@ -353,6 +366,10 @@ struct GardenWebView: UIViewRepresentable {
         sendPendingRenderStyleIfReady()
         sendPendingActiveStateIfReady()
         sendPendingViewResetIfReady()
+      case .snapshotApplied:
+        guard awaitsAppliedStateBeforeReady else { return }
+        awaitsAppliedStateBeforeReady = false
+        onReady()
       default:
         break
       }

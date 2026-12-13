@@ -9,6 +9,7 @@
     "contact-sheet dimensions and SHA-256 readback",
     "ZIP contents and byte readback",
     "headline and proof bounds are recorded and meet the geometry contract for all 24 candidate images",
+    "primary mockup tops match the plan-defined device-class anchors across all slides and locales, including both slide-2 frames",
     "Garden-day iPhone and iPad 13 source captures are current, source-bound fixed-clock, opaque RGB Simulator captures",
     "The required 13-inch iPad screenshots bind the signed app-source commit, native Simulator build, clock fixture, and exact XCTest results",
     "XCTest runtime warnings are preserved by test identity; Garden-day tests have no warnings",

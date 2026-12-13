@@ -183,13 +183,27 @@ async function main() {
   const screenshotCandidate = JSON.parse(await readFile(path.join(screenshotsRoot, "exports", "_candidate-manifest.json"), "utf8"));
   const screenshotAssets = provenance.assets.filter((asset) => asset.source.startsWith("Marketing/AppStoreScreenshots/"));
   const screenshotManifestSha256 = sha256(await readFile(screenshotManifestPath));
+  // Website candidates are frozen until their own review. Bind each historical
+  // build-19 set to its signed capture revision, manifest and all eight image
+  // mappings. Validate today's App Store captures separately, even on that path.
+  const pendingDigest = sha256(JSON.stringify([
+    provenance.source_revision, provenance.capture_source_manifest_sha256,
+    screenshotAssets.map(({ file, source, sha256 }) => [file, source, sha256]),
+  ]));
+  const frozenUI = new Set([
+    "6dfab830f7922db4ff04aab37ad68da62435fc5fbaaab349f34fe632d55d6267", // 9e34fdbc
+    "fc311844fd9b5fd8339393d0f1ab985582a3131007bbac374bb792fbd9ee06c8", // bdfcb28c
+  ]).has(pendingDigest);
+  const currentUI = new Map(screenshotCaptures.sets.flatMap((set) =>
+    Object.values(set.captures).map((capture) => ["Marketing/AppStoreScreenshots/" + capture.path, capture.sha256])
+  ));
   if (
     provenance.schema_version !== 1 ||
     provenance.assets.length !== 11 ||
     screenshotAssets.length !== 8 ||
-    provenance.source_revision !== screenshotCaptures.source_revision ||
+    (!frozenUI && provenance.source_revision !== screenshotCaptures.source_revision) ||
     screenshotCaptures.source_manifest_sha256 !== screenshotManifestSha256 ||
-    provenance.capture_source_manifest_sha256 !== screenshotManifestSha256 ||
+    (!frozenUI && provenance.capture_source_manifest_sha256 !== screenshotManifestSha256) ||
     screenshotManifest.source_revision !== screenshotCaptures.source_revision ||
     screenshotCandidate.sourceRevision !== screenshotCaptures.source_revision ||
     screenshotCandidate.status !== "candidate-complete-human-review-pending" ||
@@ -204,8 +218,11 @@ async function main() {
   for (const asset of provenance.assets) {
     const canonicalSource = path.join(path.resolve(ROOT, ".."), asset.source);
     const sourceFile = path.join(ROOT, "src", "assets", asset.file);
+    const canonicalHash = sha256(await readFile(canonicalSource));
+    const isUI = screenshotAssets.includes(asset);
     if (
-      sha256(await readFile(canonicalSource)) !== asset.sha256
+      (isUI && canonicalHash !== currentUI.get(asset.source))
+      || (!(isUI && frozenUI) && canonicalHash !== asset.sha256)
       || sha256(await readFile(sourceFile)) !== asset.sha256
     ) {
       throw new Error(`${asset.file}: website asset hash mismatch`);
