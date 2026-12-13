@@ -31,12 +31,12 @@
     "method": "Four guarded XCUITest simulator result bundles for iPhone 17 Pro and iPad Pro 13-inch (M5), with source-bound day/dusk app-clock fixtures; simulator system status is captured as rendered.",
     "test": "ArriveWithinMarketingCaptureUITests: each selected/dusk and Garden-day/day bundle contains exactly the English and German test; every original screenshot is paired with source/build/clock proof from that same xcresult.",
     "statusBarProfile": "Simulator system status captured as rendered; no status-bar override.",
-    "sourceRevision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
+    "sourceRevision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
     "sourceRevisionKind": "sha256-capture-source-manifest",
-    "sourceManifestPath": "capture-source-manifest-v1.0.4-build-21.json",
+    "sourceManifestPath": "capture-source-manifest-v1.0.5-build-22.json",
     "resultBundle": {
-      "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-      "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a",
+      "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+      "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124",
       "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
       "runtime_warnings": [
         "Invalid frame dimension (negative or non-finite)."
@@ -48,19 +48,19 @@
       "back": {
         "captureId": "garden-seed",
         "path": "public/runtime-ui/en-US/ipad-13/garden-seed.png",
-        "sha256": "2b181490cdbb84855eae0fb81fbdd5c4e0ce094378a580a3dd89edbda7e807f4",
+        "sha256": "4e224ecb239c2d399e807820e22b057309d68f2352e75e1e6661fb97c615f865",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "source_evidence": {
           "device": "ipad-13",
-          "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-          "build_proof_sha256": "434bde4611c38247e6a5b3d70444381af4a8a81c8a4d0c4fdfc6d29aeb963559",
-          "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-          "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-          "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+          "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+          "build_proof_sha256": "d396de1f0a3d22bc5b2caec9dbfad5375505e9712470e82eca07fa63bb93edda",
+          "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+          "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+          "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
           "result_bundle": {
             "role": "selected",
-            "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-            "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
+            "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+            "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124"
           },
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "clock_fixture_id": "dusk-v1",
@@ -69,7 +69,7 @@
           "garden_local_time": "17:41",
           "timezone": "Asia/Singapore",
           "garden_phase": "dusk",
-          "captured_at": "2026-12-12T12:33:54.860Z",
+          "captured_at": "2026-12-13T09:43:52.834Z",
           "system_timezone": "Asia/Singapore",
           "appearance": "dark"
         }
@@ -77,19 +77,19 @@
       "front": {
         "captureId": "garden-day",
         "path": "public/runtime-ui/en-US/ipad-13/garden-day.png",
-        "sha256": "ace09217e7ea4c87ec77b05c68393fcd58fe7dddc52d6814a5335e59a2087fbb",
+        "sha256": "f2c2e198fd0d426414f35f55d3a5ed1e2f1e052e8f0ad6c5f5bb8278814d3014",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
         "source_evidence": {
           "device": "ipad-13",
-          "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-          "build_proof_sha256": "62b31e2935cb5c9c0d7f6530b9b7adfa446ffb12ed46e00fde3373b12ffd642c",
-          "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-          "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-          "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+          "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+          "build_proof_sha256": "051789af7e70fd816431b4955f452e7c970c67ac897bc0aceb8e043fefb531f5",
+          "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+          "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+          "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
           "result_bundle": {
             "role": "garden-day",
-            "name": "ipad-13-garden-day-9e117e9641178aa3.xcresult",
-            "xcresult_tree_sha256": "9e117e9641178aa3f713191ef8cc43afac19afcd0fbad6dd9c41d5000729c679"
+            "name": "ipad-13-garden-day-9a94ebfd9e1d43b3.xcresult",
+            "xcresult_tree_sha256": "9a94ebfd9e1d43b3ebd6eea1bda99d8873f5e61900c416a29f7ef0f1596d34e2"
           },
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
           "clock_fixture_id": "day-v1",
@@ -98,7 +98,7 @@
           "garden_local_time": "09:41",
           "timezone": "Asia/Singapore",
           "garden_phase": "day",
-          "captured_at": "2026-12-12T13:01:46.246Z",
+          "captured_at": "2026-12-13T09:36:42.193Z",
           "system_timezone": "Asia/Singapore",
           "appearance": "light"
         }
@@ -112,8 +112,8 @@
       "width": 2064,
       "height": 2752,
       "result_bundle": {
-        "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-        "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a",
+        "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+        "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124",
         "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
         "runtime_warnings": [
           "Invalid frame dimension (negative or non-finite)."
@@ -121,11 +121,11 @@
       },
       "capture_source": {
         "state": "current",
-        "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-        "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-        "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
-        "app_version": "1.0.4",
-        "build_number": "21",
+        "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+        "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+        "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
+        "app_version": "1.0.5",
+        "build_number": "22",
         "bound_capture_ids": [
           "garden-hero",
           "garden-day",
@@ -139,19 +139,19 @@
       "captures": {
         "garden-hero": {
           "path": "public/runtime-ui/en-US/ipad-13/garden-hero.png",
-          "sha256": "75fb6d5b37ca1613883d5282048538daabf73cc8f784fcc1f3b2435c31f32543",
+          "sha256": "aaaea7d0cb666e7e27d86902c75e00924c39beedfc6d0c53772c044b77007dba",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-            "build_proof_sha256": "b8325dda9d6258144d01ae4a5be0de2662ec45a31d891659d7a613d3aec55e3a",
-            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+            "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+            "build_proof_sha256": "997998b76fcb7e396d3b4ded5761b16c1ed81693c3ff968eed55a6224b1cd29f",
+            "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+            "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+            "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
+              "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+              "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -160,26 +160,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-12T12:34:18.788Z",
+            "captured_at": "2026-12-13T09:44:01.377Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "garden-seed": {
           "path": "public/runtime-ui/en-US/ipad-13/garden-seed.png",
-          "sha256": "2b181490cdbb84855eae0fb81fbdd5c4e0ce094378a580a3dd89edbda7e807f4",
+          "sha256": "4e224ecb239c2d399e807820e22b057309d68f2352e75e1e6661fb97c615f865",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-            "build_proof_sha256": "434bde4611c38247e6a5b3d70444381af4a8a81c8a4d0c4fdfc6d29aeb963559",
-            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+            "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+            "build_proof_sha256": "d396de1f0a3d22bc5b2caec9dbfad5375505e9712470e82eca07fa63bb93edda",
+            "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+            "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+            "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
+              "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+              "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -188,26 +188,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-12T12:33:54.860Z",
+            "captured_at": "2026-12-13T09:43:52.834Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "dark"
           }
         },
         "journey-calendar": {
           "path": "public/runtime-ui/en-US/ipad-13/journey-calendar.png",
-          "sha256": "5985b1821a5b9af777f49c00ff2ec3c66c01551ff9c43f56dbbe5fafb5014d72",
+          "sha256": "a1e83c63b6137c9f9002c4ce501b9f566355d004057495146160bc0acccc301a",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-            "build_proof_sha256": "84f8f095087841d582de517c1ef406b70c02465ed441c1937ec6d52a375b74d8",
-            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+            "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+            "build_proof_sha256": "690368849a43ae6d16ec7949e6cf1f251fb1664f116fce4150b44e738f0539aa",
+            "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+            "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+            "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
+              "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+              "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -216,26 +216,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-12T12:36:00.054Z",
+            "captured_at": "2026-12-13T09:44:18.634Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journey-milestones": {
           "path": "public/runtime-ui/en-US/ipad-13/journey-milestones.png",
-          "sha256": "202ec5b5ee6b94ed818c1cf6a982de8cd6a46724b09431dcd98081971af78ce9",
+          "sha256": "4b7419374830de3a140b11df70ca4ade0c82a141f67352a186fcb31a1057a55a",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-            "build_proof_sha256": "f10268dc13e16332f78f75e08a12db1aa72b2232fed670c3372735e357b89f5b",
-            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+            "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+            "build_proof_sha256": "6fcd130b81834004b5cea3a9820bf7dec0e4be609db2add79e5d019eb59600e4",
+            "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+            "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+            "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
+              "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+              "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -244,26 +244,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-12T12:36:48.885Z",
+            "captured_at": "2026-12-13T09:44:38.588Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "journal": {
           "path": "public/runtime-ui/en-US/ipad-13/journal.png",
-          "sha256": "426fb094c9c3cf8becc42e5e657ed72ec634114156365867091c871061ee3b90",
+          "sha256": "825e16744d4dd97f8f69dc365398afbad80955dba3448d0cbcb2e596143b871b",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-            "build_proof_sha256": "b3249d17183bd33873defe6edbcd868f914f00d7c3215d1b557a0415a34a8e5d",
-            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+            "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+            "build_proof_sha256": "73318c750e0e7a561c0dca8bae6038894da5fae67f62ba48b747572e65cacffd",
+            "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+            "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+            "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
             "result_bundle": {
               "role": "selected",
-              "name": "ipad-13-selected-8fed98fb8ad0c33d.xcresult",
-              "xcresult_tree_sha256": "8fed98fb8ad0c33d6a1d4711d6dca4c25f44fdb1e99b4eb0ab987f6e00c6e40a"
+              "name": "ipad-13-selected-c19d21c79f26f9d5.xcresult",
+              "xcresult_tree_sha256": "c19d21c79f26f9d57ebe8a44a837b260c044b8e2be8d495e6367cf7cbc204124"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureAllRequiredMarketingStatesEnglish()",
             "clock_fixture_id": "dusk-v1",
@@ -272,26 +272,26 @@
             "garden_local_time": "17:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "dusk",
-            "captured_at": "2026-12-12T12:37:14.621Z",
+            "captured_at": "2026-12-13T09:44:56.501Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
         },
         "garden-day": {
           "path": "public/runtime-ui/en-US/ipad-13/garden-day.png",
-          "sha256": "ace09217e7ea4c87ec77b05c68393fcd58fe7dddc52d6814a5335e59a2087fbb",
+          "sha256": "f2c2e198fd0d426414f35f55d3a5ed1e2f1e052e8f0ad6c5f5bb8278814d3014",
           "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
           "source_evidence": {
             "device": "ipad-13",
-            "source_commit": "31ea6985b45e538a08b1fe23614edf67e15ea28f",
-            "build_proof_sha256": "62b31e2935cb5c9c0d7f6530b9b7adfa446ffb12ed46e00fde3373b12ffd642c",
-            "source_revision": "d6fb6db5137ba40baea37ed4b9171819ff52b3b9d01a6300d7e158a3abefcea3",
-            "source_manifest_path": "capture-source-manifest-v1.0.4-build-21.json",
-            "source_manifest_sha256": "6ad9c7f184143731b4c5939bfadefdccda303aca45b943213955c87e77c351de",
+            "source_commit": "f8176596532e1a51e0084e1a794579bb0405582d",
+            "build_proof_sha256": "051789af7e70fd816431b4955f452e7c970c67ac897bc0aceb8e043fefb531f5",
+            "source_revision": "3a259dd49929d9a03aeca75e4fffa6b753efecad554559f72f5cd94a8da1ca24",
+            "source_manifest_path": "capture-source-manifest-v1.0.5-build-22.json",
+            "source_manifest_sha256": "47731997ac1378ab117ce017a79b4087ce45b96dcc6fb42677f76416d1e5dd64",
             "result_bundle": {
               "role": "garden-day",
-              "name": "ipad-13-garden-day-9e117e9641178aa3.xcresult",
-              "xcresult_tree_sha256": "9e117e9641178aa3f713191ef8cc43afac19afcd0fbad6dd9c41d5000729c679"
+              "name": "ipad-13-garden-day-9a94ebfd9e1d43b3.xcresult",
+              "xcresult_tree_sha256": "9a94ebfd9e1d43b3ebd6eea1bda99d8873f5e61900c416a29f7ef0f1596d34e2"
             },
             "test_identifier": "ArriveWithinMarketingCaptureUITests/testCaptureGardenDayEnglish()",
             "clock_fixture_id": "day-v1",
@@ -300,7 +300,7 @@
             "garden_local_time": "09:41",
             "timezone": "Asia/Singapore",
             "garden_phase": "day",
-            "captured_at": "2026-12-12T13:01:46.246Z",
+            "captured_at": "2026-12-13T09:36:42.193Z",
             "system_timezone": "Asia/Singapore",
             "appearance": "light"
           }
@@ -316,7 +316,7 @@
   },
   "contactSheet": {
     "filename": "_contact-sheet.jpg",
-    "sha256": "ccbef087dd3df3f43f23809a20608315938467311c7c6ace324f764a9d2a2e6b",
+    "sha256": "dc740312765a263f850ce142427d2fa650f9a87133e1e94cff291792980be6c1",
     "width": 1440,
     "height": 1890,
     "encoding": "sharp 0.35.3 JPEG quality 92, 4:4:4 chroma subsampling, no metadata"
@@ -324,7 +324,7 @@
   "items": [
     {
       "filename": "01-growth-rhythm-en-us-ipad-13-2064x2752.png",
-      "sha256": "06367da363b5823652b39a93e302f64acdc303e51c65af14dcc900ae3bdb7e53",
+      "sha256": "963a645f86950b2bce0e5ec9f55c00573b81eef28f7131943fc4e46261398ec1",
       "slide": 1,
       "slideId": "growth-rhythm",
       "idea": "Browse a private monthly practice rhythm without pressure",
@@ -364,7 +364,7 @@
     },
     {
       "filename": "02-growth-take-root-en-us-ipad-13-2064x2752.png",
-      "sha256": "c2170fac48a8fffe921468ce3dbe6893387a15cf5fb60718b76f2c3354d5ca1f",
+      "sha256": "01bd239a768196f31de41fe931f4a4bfb0eb7af6866a2ad6ce6823f926acf69b",
       "slide": 2,
       "slideId": "growth-take-root",
       "idea": "A qualifying practice becomes lasting visible growth",
@@ -405,7 +405,7 @@
     },
     {
       "filename": "03-growth-arrive-en-us-ipad-13-2064x2752.png",
-      "sha256": "92748d9f441634dddb702c1e0cbe51312874eb21b1189044653faac6072c3a39",
+      "sha256": "3d310f0a045293d5722897ab345d3ca4e7a7c895067be04062d2bf3fab0b69bc",
       "slide": 3,
       "slideId": "growth-arrive",
       "idea": "Arrive in the present through the living Garden",
@@ -445,7 +445,7 @@
     },
     {
       "filename": "04-growth-stays-en-us-ipad-13-2064x2752.png",
-      "sha256": "3c3289fc6a34b0f788825ae506a828f9dd1f89d46e77283db5d3f3c98ae908b4",
+      "sha256": "c337cbdf45b403d0725b5e0f5362816695dd5e974c4ac67c96b4f99659f76c28",
       "slide": 4,
       "slideId": "growth-stays",
       "idea": "Milestones remain as a nonpunitive record of practice",
@@ -485,7 +485,7 @@
     },
     {
       "filename": "05-growth-reflect-en-us-ipad-13-2064x2752.png",
-      "sha256": "18b3dc86cf6e05e8e61dc7b44a51bed82855eeaf249d5bd12d97def3bff0667c",
+      "sha256": "f1d4b5397f1b761e34fb459db6c30052cae2f95691dcf9ce8dfe731a3eb3c760",
       "slide": 5,
       "slideId": "growth-reflect",
       "idea": "Private reflection gives practice personal meaning",
@@ -525,7 +525,7 @@
     },
     {
       "filename": "06-growth-refuge-en-us-ipad-13-2064x2752.png",
-      "sha256": "aa922a51078720827235d4b0dc1d568931d91ac993e2230cc039572f3004fdb6",
+      "sha256": "8613c5f279407f831a752d1d140f9d164bb91c87570a059dd3e49a984d8ad168",
       "slide": 6,
       "slideId": "growth-refuge",
       "idea": "The mature Garden remembers consistent practice",
