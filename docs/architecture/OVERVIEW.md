@@ -73,3 +73,13 @@ Physical lock, interruption, Bluetooth/route, phone-call, notification, and exac
 - Physical iPhone/iPad, future real CloudKit, TestFlight, and App Store evidence are never inferred from local checks.
 
 The public acceptance map is `docs/product/TRACEABILITY.md`; current proof and blockers are in `docs/product/ACCEPTANCE_MATRIX.md`.
+
+## Regional age requirements
+
+On iOS and iPadOS 26.4 or later, check Apple's eligibility signal and required regulatory features before showing the main app. Request the 13, 16 and 18 age bands only when the system explicitly requires Declared Age Range. A purchase, a change to the app, language, storefront or location alone cannot trigger that request. Older systems skip it. Retry unresolved mandatory checks without a custom age form.
+
+When Apple requires it, use PermissionKit for a minor's significant update and the system acknowledgment for an adult. Use the returned range only during the check. Never record or send a birth date, age range or declaration method. Store only the rating and change-specific approval state in a protected local file excluded from backups. This may include a pending system question and a digest scoped to the app transaction and change.
+
+Review each version for material changes to data use, terms, functionality, purchases or ratings. Add a localized change description and a verified transition for affected installs. Automatic rating comparison needs a prior local baseline. Verify the app identifier, provisioning profile and signed main executable include Declared Age Range. Check Apple’s current regional support and any services that keep running after consent withdrawal.
+
+Check a normal launch and return from background with no mandatory flag and verify zero age requests. In Apple's sandbox, test each required band, declined sharing, service failure, an account switch, a changed rating, approval, denial, relaunch with a pending question, stale answers and revoked access. Confirm the main app waits for required approval and resumes after a matching decision. Verify fresh installs skip changes already present.
