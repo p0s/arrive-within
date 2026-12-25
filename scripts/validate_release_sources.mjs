@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { createHash } from "node:crypto";
+import { ageStoreKitOnly, entitlementPath, gatePath, hasOnlyAgeRange } from "./lib/age-range-contract.mjs";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
   existsSync,
@@ -141,8 +142,8 @@ equal("metadata.urls-bound", {
   privacy_url: shared.privacy_url,
 }, {
   marketing_url: "https://arrivewithin.com/",
-  support_url: "https://psapps.xyz/arrive-within/#support",
-  privacy_url: "https://psapps.xyz/arrive-within/#privacy",
+  support_url: "https://plomsen.com/apps/arrive-within/#support",
+  privacy_url: "https://plomsen.com/apps/arrive-within/#privacy",
 });
 record(
   "metadata.url-binding",
@@ -219,7 +220,9 @@ const premiumStoreKitSource = read(premiumStoreKitSourcePath);
 const storeKitImportFiles = sourceFiles
   .filter((path) => /\bimport\s+StoreKit\b/.test(readFileSync(path, "utf8")))
   .map((path) => relative(root, path));
-equal("source.storekit.import-files", storeKitImportFiles, [premiumStoreKitSourcePath]);
+equal("source.storekit.import-files", storeKitImportFiles, [premiumStoreKitSourcePath, gatePath]);
+record("source.storekit.age-only", ageStoreKitOnly(read(gatePath)),
+  "The age gate reads the app transaction and age rating without purchase operations.");
 const storeKitAPIFiles = sourceFiles
   .filter((path) => /\b(Product\.products|Transaction\.(?:updates|currentEntitlements)|AppStore\.sync)\b/.test(readFileSync(path, "utf8")))
   .map((path) => relative(root, path));
@@ -316,10 +319,10 @@ record(
   "privacy.public-signing-unbound",
   /^DEVELOPMENT_TEAM\s*=\s*$/m.test(baseConfiguration)
     && /^ARRIVE_WITHIN_CODE_SIGN_ENTITLEMENTS\s*=\s*$/m.test(baseConfiguration)
-    && !projectSpecification.includes("CODE_SIGN_ENTITLEMENTS:")
+    && hasOnlyAgeRange(projectSpecification, baseConfiguration, read(entitlementPath))
     && !baseConfiguration.includes(".entitlements.local")
     && !projectSpecification.includes(".entitlements.local"),
-  "public and release source contain no entitlement binding; private identifiers stay ignored",
+  "Only the application binds the Declared Age Range entitlement. Private signing settings remain unbound.",
 );
 record("privacy.worksheet", privacyWorksheet.tracking === false && privacyWorksheet.att_prompt === false && privacyWorksheet.custom_product_data_backend === false && privacyWorksheet.current_candidate_user_initiated_feedback_receiver === false && privacyWorksheet.automatic_support_upload === false && privacyWorksheet.data_inventory.length === 5, "App Privacy worksheet must bind the exact local-only Data Not Collected candidate");
 record("privacy.data-not-collected", privacyWorksheet.current_candidate_app_privacy_answer === "Data Not Collected" && privacyWorksheet.final_gate?.status === "build7-source-binary-and-owner-publication-reconciled", "Current candidate App Privacy answer must remain Data Not Collected and bind the inspected build-7 binary plus owner-confirmed publication");

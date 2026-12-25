@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { entitlementPath, gatePath, hasOnlyAgeRange } from "./lib/age-range-contract.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,6 +43,9 @@ function combinedSourceHash(entries) {
 
 async function main() {
   const relativeFiles = [
+    entitlementPath,
+    gatePath,
+    "scripts/lib/age-range-contract.mjs",
     "Apps/ArriveWithin/Resources/PrivacyInfo.xcprivacy",
     "Apps/ArriveWithin/Resources/Info.plist",
     "Apps/ArriveWithin/Sources/AppDependencies.swift",
@@ -252,10 +256,10 @@ async function main() {
       && /^DEVELOPMENT_TEAM =\s*$/m.test(baseConfiguration)
       && !infoPlist.includes("ArriveWithinCloudKitContainerIdentifier")
       && !infoPlist.includes("remote-notification")
-      && !project.includes("CODE_SIGN_ENTITLEMENTS")
+      && hasOnlyAgeRange(project, baseConfiguration, byName.get(entitlementPath))
       && dependencies.includes("return .localOnly")
       && /<key>NSPrivacyTracking<\/key>\s*<false\/>/.test(privacyManifest),
-    "V1 is local-only with no feedback endpoint, CloudKit container/entitlement/runtime activation, remote notification, signing identity, or tracking.",
+    "The only app entitlement is Declared Age Range. No CloudKit, push notifications, private signing identity or tracking.",
   );
 
   const prospectiveHelper = byName.get("scripts/lib/prospective-public-files.mjs");

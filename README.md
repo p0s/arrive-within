@@ -8,7 +8,7 @@ Arrive Within is a free, bilingual meditation app for iPhone and iPad. A configu
   <img src="Marketing/AppStoreScreenshots/exports/en-US/iphone-6.9/02-growth-take-root-en-us-iphone-6.9-1320x2868.png" width="31%" alt="Arrive Within practice becoming lasting Garden growth">
 </p>
 
-[Watch the silent garden-growth film](Marketing/PublicMedia/output/garden-growth-v1.mp4) · [Source](https://github.com/p0s/arrive-within) · [Architecture](docs/architecture/OVERVIEW.md) · [Contributing](CONTRIBUTING.md) · [Privacy](https://psapps.xyz/arrive-within/#privacy)
+[Watch the silent garden-growth film](Marketing/PublicMedia/output/garden-growth-v1.mp4) · [Source](https://github.com/p0s/arrive-within) · [Architecture](docs/architecture/OVERVIEW.md) · [Contributing](CONTRIBUTING.md) · [Privacy](https://plomsen.com/apps/arrive-within/#privacy)
 
 ## Project status
 
@@ -30,7 +30,7 @@ Version 1.0.1 is currently available at the country-neutral URL above. Any follo
 
 ## Privacy in one paragraph
 
-The app has no account, ads, analytics, attribution, tracking, custom backend, cloud sync, or runtime AI. Product data stays on the device unless the user deliberately shares an export through Apple's system share sheet; a selected restore archive is read locally and is not uploaded. Journal transcription is on device. Read the [published privacy policy](https://psapps.xyz/arrive-within/#privacy).
+The app has no account, ads, analytics, attribution, tracking, custom backend, cloud sync, or runtime AI. Product data stays on the device unless the user deliberately shares an export through Apple's system share sheet; a selected restore archive is read locally and is not uploaded. Journal transcription is on device. Read the [published privacy policy](https://plomsen.com/apps/arrive-within/#privacy).
 
 ## Build locally
 
