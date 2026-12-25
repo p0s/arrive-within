@@ -39,6 +39,7 @@ print "== Privacy and data-flow boundary =="
 node scripts/validate_privacy_data_flows.mjs
 
 print "== Manual security review boundary =="
+node --test scripts/test_age_range_contract.mjs
 node scripts/validate_manual_security_review.mjs
 
 print "== Siri and Shortcuts boundary =="
