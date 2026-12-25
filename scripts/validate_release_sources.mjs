@@ -141,8 +141,8 @@ equal("metadata.urls-bound", {
   privacy_url: shared.privacy_url,
 }, {
   marketing_url: "https://arrivewithin.com/",
-  support_url: "https://psapps.xyz/arrive-within/#support",
-  privacy_url: "https://psapps.xyz/arrive-within/#privacy",
+  support_url: "https://plomsen.com/apps/arrive-within/#support",
+  privacy_url: "https://plomsen.com/apps/arrive-within/#privacy",
 });
 record(
   "metadata.url-binding",

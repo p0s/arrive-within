@@ -97,8 +97,8 @@ struct SettingsView: View {
 }
 
 private enum ProductWebLinks {
-  static let privacy = URL(string: "https://psapps.xyz/arrive-within/#privacy")!
-  static let support = URL(string: "https://psapps.xyz/arrive-within/#support")!
+  static let privacy = URL(string: "https://plomsen.com/apps/arrive-within/#privacy")!
+  static let support = URL(string: "https://plomsen.com/apps/arrive-within/#support")!
 }
 
 private struct DataAndSyncView: View {
