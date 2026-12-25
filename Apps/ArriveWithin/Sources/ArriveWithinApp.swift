@@ -25,6 +25,7 @@ struct ArriveWithinApp: App {
           guard newPhase == .active else { return }
           Task { await model.updateForForeground() }
         }
+        .regionAgeGate()
     }
     .commands {
       CommandMenu("commands.navigation") {

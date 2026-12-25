@@ -70,6 +70,7 @@ targets:
         basedOnDependencyAnalysis: false
     settings:
       base:
+        CODE_SIGN_ENTITLEMENTS: Apps/ArriveWithin/ArriveWithin.entitlements
         PRODUCT_BUNDLE_IDENTIFIER: com.philipps.arrivewithin.ios
         PRODUCT_NAME: Arrive Within
         EXECUTABLE_NAME: ArriveWithin
